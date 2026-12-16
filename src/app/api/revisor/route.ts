@@ -8,18 +8,24 @@ import type { QuoteReviewInput, QuoteReviewResponse, TrafficLightStatus } from "
 
 const MAX_QUOTE_TEXT_CHARS = 3500;
 
-function ensureDisclaimerPresent(markdown: string): string {
-  if (markdown.includes(QUOTE_PRICE_DISCLAIMER)) {
-    return markdown;
+function ensureRequiredFormatting(markdown: string): string {
+  let result = markdown;
+  if (!result.includes(QUOTE_PRICE_DISCLAIMER)) {
+    if (result.includes("**Pregúntale a tu mecánico:**")) {
+      result = result.replace(
+        "**Pregúntale a tu mecánico:**",
+        `${QUOTE_PRICE_DISCLAIMER}\n\n**Pregúntale a tu mecánico:**`
+      );
+    } else {
+      result = `${result}\n\n${QUOTE_PRICE_DISCLAIMER}`;
+    }
   }
-  // Garantiza que nunca falte la advertencia en la sección de rango aproximado
-  if (markdown.includes("**Pregúntale a tu mecánico:**")) {
-    return markdown.replace(
-      "**Pregúntale a tu mecánico:**",
-      `${QUOTE_PRICE_DISCLAIMER}\n\n**Pregúntale a tu mecánico:**`
-    );
+
+  if (!result.includes("**Semáforo:**")) {
+    result = result.replace(/(^|\n)([-*•]\s*)?(🟢|🟡|🔴)/, "$1**Semáforo:**\n$2$3");
   }
-  return `${markdown}\n\n${QUOTE_PRICE_DISCLAIMER}`;
+
+  return result;
 }
 
 function detectSemaphore(markdown: string): {
@@ -157,12 +163,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(payload);
     }
 
-    const withDisclaimer = ensureDisclaimerPresent(rawText);
-    const { semaphore, verdict } = detectSemaphore(withDisclaimer);
+    const withFormatting = ensureRequiredFormatting(rawText);
+    const { semaphore, verdict } = detectSemaphore(withFormatting);
 
     const payload: QuoteReviewResponse = {
       needsMoreInfo: false,
-      formattedMarkdown: withDisclaimer,
+      formattedMarkdown: withFormatting,
       semaphore,
       verdict,
     };
