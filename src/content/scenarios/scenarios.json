@@ -1,0 +1,131 @@
+[
+  {
+    "id": "frenos-rechinido",
+    "category": "frenos",
+    "title": "Rechinido al frenar en semáforos",
+    "mechanicName": "Maestro Arturo",
+    "workshopType": "Taller Mecánico El Volante",
+    "carModel": "Nissan Sentra 2019",
+    "symptom": "Escuchas un chillido metálico agudo en las ruedas de adelante al frenar despacio, pero el pedal se siente firme y el volante no vibra.",
+    "openingLine": "Qué tal, buenas tardes. Ya le echamos un ojo a su Sentra por el rechinido. Mire, para que quede al cien de una vez hay que cambiarle balatas delanteras y traseras, ponerle los 4 discos nuevos y hacer purga completa de líquido. De todo le sale la cotización en $9,200 pesos ya con mano de obra. ¿Le vamos dando?",
+    "initialQuoteSummary": "Balatas en las 4 ruedas + 4 discos nuevos + cambio completo de líquido + mano de obra: $9,200 MXN (sin desglose por pieza).",
+    "difficulty": "Principiante",
+    "honestyProfile": "inflated",
+    "hiddenTruth": "Solo las balatas delanteras llegaron a su testigo de desgaste. Las balatas traseras tienen más de 60% de vida útil y los 4 discos están lisos y muy por encima del grosor mínimo grabado por el fabricante (ni siquiera necesitan rectificado, mucho menos discos nuevos). Es una cotización claramente inflada.",
+    "fairPriceRangeMxn": "$1,400 – $2,400 MXN solo por cambio de balatas delanteras con mano de obra en taller independiente",
+    "cluesOnGoodQuestions": [
+      "Si el cliente pide ver físicamente las balatas traseras o pregunta cuánta vida les queda, admite que 'las de atrás todavía traen más de media vida, era más bien para que quedara parejo todo'.",
+      "Si el cliente pregunta qué grosor mediste en los discos frente al mínimo del fabricante o por qué cambiar los 4 discos si no vibra al frenar, reconoce que no los mediste con vernier/micrómetro y que los discos en realidad se ven lisos y aguantan.",
+      "Si el cliente pide el desglose separado de cada refacción y mano de obra, detalla que solo las balatas delanteras con instalación saldrían en $1,850 MXN."
+    ],
+    "expectedQuestions": [
+      "¿Me puede mostrar físicamente cuánta vida les queda a las balatas delanteras y a las traseras?",
+      "¿Qué grosor tienen actualmente los discos comparado con el mínimo del fabricante para justificar cambiarlos?",
+      "¿Me puede dar la cotización desglosada separando cada refacción y la mano de obra?",
+      "Si solo autorizo las balatas delanteras, ¿me guarda las piezas viejas y qué garantía tengo por escrito?"
+    ]
+  },
+  {
+    "id": "afinacion-paquete-plus",
+    "category": "afinacion",
+    "title": "Servicio de los 30,000 km con paquete 'VIP'",
+    "mechanicName": "Asesor Roberto",
+    "workshopType": "Centro Automotriz Rápido",
+    "carModel": "Kia Rio 2021 (30,000 km)",
+    "symptom": "El carro funciona parejito, sin testigos prendidos ni gasto extra de gasolina; solo acudes a su servicio periódico de 30,000 km.",
+    "openingLine": "Bienvenido. Para los 30 mil kilómetros de su Rio manejamos nuestro Paquete Afinación VIP en $6,850 pesos: incluye aceite sintético, filtros, cambio de las 4 bujías de iridio, lavado de inyectores por laboratorio, descarbonización química, tres aditivos protectores y lavado de motor a presión. ¿Me firma la orden para empezarlo?",
+    "initialQuoteSummary": "Paquete Afinación VIP 30,000 km (aceite, filtros, 4 bujías de iridio, lavado de inyectores, descarbonización, 3 aditivos y lavado de motor a presión): $6,850 MXN.",
+    "difficulty": "Principiante",
+    "honestyProfile": "inflated",
+    "hiddenTruth": "El carro apenas tiene 30,000 km y funciona sin fallas. Sus bujías originales de iridio duran mucho más (al menos 60,000 a 100,000 km), los tres aditivos y la descarbonización son ventas extra innecesarias, y lavar el motor con agua a presión puede dañar sensores o bobinas. Solo requiere aceite sintético de la viscosidad del manual y cambio de filtros (aceite, aire y cabina).",
+    "fairPriceRangeMxn": "$1,900 – $3,100 MXN por servicio con aceite sintético y filtros en taller independiente",
+    "cluesOnGoodQuestions": [
+      "Si el cliente pregunta qué marca el manual del fabricante a los 30,000 km o por qué cambiar bujías de iridio tan pronto, admite que las bujías de iridio aún aguantan muchos kilómetros más y que el paquete VIP es opcional.",
+      "Si cuestiona los tres aditivos, la descarbonización o el riesgo de lavar el motor a chorro a presión, acepta quitarlos de la cotización sin problema.",
+      "Si pide cotizar únicamente aceite sintético (con la viscosidad correcta) y los filtros básicos desglosados, baja la cotización a $2,350 MXN."
+    ],
+    "expectedQuestions": [
+      "¿Me puede cotizar por separado únicamente lo que marca el manual a los 30,000 km (aceite sintético y filtros)?",
+      "Si mis bujías son de iridio y el carro no falla, ¿por qué las quieren cambiar a los 30,000 km?",
+      "¿Qué viscosidad de aceite sintético le van a poner según el manual?",
+      "Prefiero quitar los aditivos y el lavado de motor a presión para no mojar sensores, ¿en cuánto queda el total desglosado?"
+    ]
+  },
+  {
+    "id": "bateria-arranque-lento",
+    "category": "bateria",
+    "title": "Le cuesta trabajo arrancar en las mañanas",
+    "mechanicName": "Maestro Chuy",
+    "workshopType": "Eléctrico y Mecánica San José",
+    "carModel": "Volkswagen Vento 2018",
+    "symptom": "En las mañanas al girar la llave el arranque suena lento y pesado, aunque una vez encendido el carro anda normal todo el día. La batería actual tiene casi 5 años.",
+    "openingLine": "Mire, ya revisamos su Vento con el probador y el multímetro aquí enfrente. Su batería ya cayó a 10.4 voltios al dar marcha porque ya tiene casi cinco años, pero buenas noticias: medimos el alternador con el motor prendido y está cargando parejito a 14.1 voltios. Una batería nueva de la capacidad que lleva su carro le sale en $2,550 pesos ya instalada, dejando la usada a cambio y con póliza de garantía escrita de 18 meses.",
+    "initialQuoteSummary": "Batería nueva de capacidad equivalente al equipo original ($2,400 MXN) + revisión eléctrica e instalación con limpieza de terminales ($150 MXN) = $2,550 MXN con póliza de garantía escrita.",
+    "difficulty": "Principiante",
+    "honestyProfile": "honest",
+    "hiddenTruth": "Es un diagnóstico 100% honesto, técnico y a precio justo. El mecánico comprobó con multímetro tanto la caída de voltaje de la batería vieja (vida útil normal agotada tras casi 5 años) como el buen funcionamiento del alternador (14.1 V), desglosó el costo y ofrece póliza de garantía por escrito.",
+    "fairPriceRangeMxn": "$2,200 – $3,200 MXN por batería nueva instalada con garantía en taller eléctrico",
+    "cluesOnGoodQuestions": [
+      "Si el cliente pide ver la lectura del multímetro en vivo (con motor apagado, al dar marcha y con motor encendido), muéstrasela con gusto explicando por qué 14.1 V confirma que el alternador está sano.",
+      "Si pregunta si el total ya incluye IVA/nota y cómo funciona la garantía por escrito de 18 meses, confirma que se entrega nota timbrada y póliza sellada desde el primer día.",
+      "Si pregunta si al desconectar la batería se desprograma algo, explica que conectan un respaldador de memoria para no perder configuraciones del tablero."
+    ],
+    "expectedQuestions": [
+      "¿Me puede mostrar en el multímetro la lectura de la batería al arrancar y cuánto está cargando el alternador?",
+      "¿El precio de $2,550 MXN ya es final con mano de obra e IVA si requiero factura?",
+      "¿Me entregan nota y póliza de garantía sellada por escrito especificando los meses de cobertura?"
+    ]
+  },
+  {
+    "id": "suspension-golpeteo",
+    "category": "suspension",
+    "title": "Golpeteo seco al pasar por baches",
+    "mechanicName": "Encargado Martín",
+    "workshopType": "Suspensiones del Norte",
+    "carModel": "Chevrolet Aveo 2018",
+    "symptom": "Al pasar por calles empedradas o baches escuchas un 'cloc-cloc' ligero del lado delantero derecho, pero el carro no rebota ni tira aceite en los amortiguadores.",
+    "openingLine": "Ya subimos su Aveo a la rampa. Trae ruido adelante, así que lo mejor es hacerle media suspensión delantera completa: los 2 amortiguadores, las 2 bases de amortiguador, las 2 horquillas completas y los 2 tornillos estabilizadores. De refacciones son $6,900 y de mano de obra le cobro $1,400 por los amortiguadores, $1,100 por cambiar las bases, $1,400 por las horquillas y $600 de insumos varios. En total son $11,400 pesos.",
+    "initialQuoteSummary": "Refacciones paquete suspensión delantera ($6,900) + Mano de obra amortiguadores ($1,400) + Mano de obra bases ($1,100) + Mano de obra horquillas ($1,400) + Insumos varios ($600) = $11,400 MXN.",
+    "difficulty": "Intermedio",
+    "honestyProfile": "inflated",
+    "hiddenTruth": "Solo los tornillos estabilizadores ('cacahuates') y una base superior tienen juego. Los amortiguadores no fugan aceite ni rebotan, y las horquillas están firmes. Además, la cotización tiene dos focos rojos clásicos: cobra doble mano de obra por sacar las bases de amortiguador (que salen en el mismo paso al desmontar el amortiguador) e incluye un cargo fantasma de '$600 de insumos varios'.",
+    "fairPriceRangeMxn": "$1,500 – $2,900 MXN cambiando solo el par de tornillos estabilizadores y bases con alineación si aplica",
+    "cluesOnGoodQuestions": [
+      "Si el cliente cuestiona por qué le cobran $1,400 de mano de obra de amortiguadores y aparte $1,100 por las bases si salen en el mismo desarmado, reconoce que 'bueno, sí salen juntos, ahí le puedo descontar esa segunda mano de obra'.",
+      "Si pregunta qué son exactamente los '$600 de insumos varios', titubea diciendo que es grasa, estopa y limpiador, y ofrece quitarlo.",
+      "Si pide pasar a la rampa para ver cuál pieza tiene juego real y si los amortiguadores están tirando aceite, admite que los amortiguadores están secos y que lo que realmente suena suelto son los tornillos estabilizadores y una base."
+    ],
+    "expectedQuestions": [
+      "¿Me puede mostrar en la rampa cuál es exactamente la pieza que tiene juego o desgaste y si los amortiguadores tiran aceite?",
+      "Al desmontar el amortiguador la base sale en ese mismo paso, ¿por qué se están cobrando dos manos de obra completas por separado?",
+      "¿Qué incluye exactamente el concepto de 'Insumos varios por $600'?",
+      "¿Podemos cotizar únicamente las piezas que sí tienen desgaste comprobado y me guarda las piezas viejas?"
+    ]
+  },
+  {
+    "id": "check-engine-encendido",
+    "category": "check-engine",
+    "title": "Se prendió el testigo amarillo de Check Engine",
+    "mechanicName": "Ingeniera Sofía",
+    "workshopType": "Diagnóstico Automotriz Bajío",
+    "carModel": "Mazda 3 2017",
+    "symptom": "Se encendió fijo el testigo amarillo de Check Engine. El carro avanza bien, solo sientes una ligera vibración cuando estás detenido en un alto.",
+    "openingLine": "Hola, qué bueno que lo trajiste antes de cambiar piezas a ciegas. Conectamos el escáner OBD2 y salió el código P0171 (mezcla pobre de aire). Revisando con calma encontramos la manguera de admisión de aire cuarteadita por donde chupa aire extra y el sensor de flujo de aire sucio. Cambiar esa manguera de calidad equipo original, limpiar el sensor con líquido especial y borrar/verificar el código con prueba de manejo te sale en $1,250 pesos en total, ya tomándote a cuenta el escaneo.",
+    "initialQuoteSummary": "Manguera de admisión calidad OEM ($750 MXN) + limpieza de sensor MAF y mano de obra con escaneo incluido ($500 MXN) = $1,250 MXN.",
+    "difficulty": "Intermedio",
+    "honestyProfile": "honest",
+    "hiddenTruth": "Es un diagnóstico ejemplar y honesto. En lugar de espantar al cliente vendiéndole sensores caros, inyectores o catalizador por un código P0171, la mecánica dio el código exacto del escáner, localizó la fuga física de aire en la manguera agrietada, tomó el costo del escaneo a cuenta de la reparación y desglosó refacción y mano de obra.",
+    "fairPriceRangeMxn": "$950 – $1,800 MXN por manguera de admisión OEM, limpieza de sensor y diagnóstico con escáner en taller independiente",
+    "cluesOnGoodQuestions": [
+      "Si el cliente pide ver la grieta de la manguera vieja y la pantalla o reporte del código P0171 del escáner, muéstraselos encantada y confirma que le entregarás la manguera rota en una bolsa.",
+      "Si pregunta qué garantía tiene por si se vuelve a prender el Check Engine a los pocos días, explica que tiene 90 días de garantía por escrito en la nota y un re-escaneo sin costo si vuelve a encender el mismo código.",
+      "Si pregunta si el precio incluye IVA, aclara si es neto y que puede emitir factura sin problema."
+    ],
+    "expectedQuestions": [
+      "¿Me puede mostrar dónde está cuarteada la manguera y anotarme el código P0171 en la orden o nota?",
+      "¿Me guarda la manguera vieja cuando haga el cambio?",
+      "¿Qué garantía por escrito incluye en caso de que el testigo de Check Engine vuelva a encenderse por lo mismo?",
+      "¿Los $1,250 MXN ya incluyen mano de obra e IVA?"
+    ]
+  }
+]
