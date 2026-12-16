@@ -1,29 +1,143 @@
 # Habla con tu Mecánico 🚗🔧
 
-Plataforma web educativa en español de México para principiantes que quieren entender su carro, hablar con seguridad en el taller y evitar cobros excesivos.
+Plataforma web educativa gratuita, _mobile-first_ y en **español de México**, creada para que conductores principiantes entiendan lo que les dice su mecánico, hagan las preguntas correctas en el taller o la agencia y eviten cobros excesivos.
+
+---
 
 ## Módulos incluidos (MVP v1)
 
-1. **Curso piloto "Cómo hablar con tu mecánico":** 6 lecciones cortas con explicaciones sencillas, ejemplos reales, glosario y mini quiz de 3 preguntas.
-2. **Tutor IA:** Chat educativo contextualizado en la lección activa.
-3. **Revisor de cotizaciones:** Análisis por texto o fotografía con rangos de referencia en MXN, preguntas sugeridas, señales de alerta y semáforo.
-4. **Visita al taller simulada:** Práctica conversacional con escenarios honestos e inflados y retroalimentación detallada.
+1. **Curso piloto "Cómo hablar con tu mecánico" (`/curso`):**
+   - 6 lecciones cortas editables en JSON (`src/content/lessons/`):
+     1. _Partes básicas del carro_
+     2. _Testigos (luces) del tablero_
+     3. _Frenos: balatas, discos y rectificado_
+     4. _Servicio y afinación: qué incluyen_
+     5. _Cómo leer una cotización_
+     6. _Tus derechos como cliente (PROFECO, garantía, pedir las piezas viejas)_
+   - Cada lección incluye explicación sencilla, ejemplo real en México, glosario de términos locales, mini quiz interactivo de 3 preguntas y acceso contextual al Tutor IA.
+   - El avance se guarda automáticamente en `localStorage` sin obligar al usuario a registrarse.
 
-## Requisitos
+2. **Tutor IA (`/tutor` y cajón dentro de cada lección):**
+   - Chat en lenguaje sencillo que detecta en qué lección está el usuario.
+   - Incluye reglas estrictas de seguridad: inicia con `🛑 No manejes el carro` ante síntomas peligrosos, nunca da instrucciones de reparaciones riesgosas, no emite diagnósticos definitivos, no recomienda marcas comerciales ni talleres específicos y redirige con amabilidad consultas fuera de tema.
 
-- Node.js 20+ (recomendado 22 o 24)
-- `pnpm` 9+
-- Una API Key de Google Gemini (guardada localmente en `.env.local`, nunca en el código)
+3. **Revisor de cotizaciones (`/revisor`):**
+   - Analiza cotizaciones escritas o en fotografía (capacidad multimodal de Gemini) junto con marca, modelo y año del carro.
+   - Si la foto es ilegible o faltan datos clave, pide lo que falta antes de opinar.
+   - Entrega siempre el formato estructurado: 📋 **Tu cotización**, **¿Qué es?**, **Rango aproximado** en MXN (taller independiente vs. agencia, siempre con la advertencia `⚠️ Es solo una referencia: varía según ciudad, marca de la refacción y taller`), **Pregúntale a tu mecánico**, 🚩 **Señales de alerta** y **Semáforo** (`🟢` / `🟡` / `🔴`).
 
-## Instalación rápida en local
+4. **Visita al taller simulada (`/simulador`):**
+   - 5 escenarios base (`src/content/scenarios/scenarios.json`): frenos, afinación, batería, suspensión y testigo de _Check Engine_, combinando mecánicos honestos y cotizaciones infladas.
+   - Al tomar una decisión final, el evaluador entrega retroalimentación sobre la realidad del caso, qué hizo bien el usuario, qué se le pasó y qué debió preguntar.
 
-1. Copia `.env.example` a `.env.local` y agrega tu `GEMINI_API_KEY`.
-2. Instala dependencias:
+---
+
+## Stack técnico y arquitectura de seguridad
+
+- **Frontend y Backend:** Next.js 15 (App Router) + TypeScript + Tailwind CSS + `lucide-react`.
+- **Gestor de paquetes y calidad:** `pnpm`, ESLint y Prettier.
+- **IA (Proxy _server-side_):** Route Handlers en `src/app/api/{tutor,revisor,simulador}/route.ts` con `@google/genai` (`gemini-3.5-flash-lite`). **La API Key jamás se envía ni expone al navegador.**
+- **Protección de costos:**
+  - **Firebase App Check:** cliente en `src/lib/security/app-check-client.ts` (`X-Firebase-AppCheck`) y verificación _server-side_ con `firebase-admin/app-check` en `src/lib/security/app-check.ts`.
+  - **Rate Limiting por IP + sesión:** ventana deslizante de 10 minutos (`src/lib/security/rate-limit.ts`).
+  - **Restricción de imágenes:** compresión automática en el navegador (`<= 1600px`) y validación estricta en servidor (`<= 4 MB`, solo `JPG`, `PNG` o `WebP` en `src/lib/security/image-validator.ts`).
+- **Preparado para cuentas futuras:** `src/lib/storage/progress.ts` abstrae la persistencia tras la interfaz `ProgressRepository` (incluyendo `userId` y `linkFutureAccount`) para conectar Firebase Auth + Firestore en una versión futura sin reescribir la interfaz.
+
+---
+
+## Requisitos previos
+
+- **Node.js** 20 o superior (recomendado 22 LTS o 24)
+- **pnpm** 9 o superior
+- Una clave de API de **Google Gemini** ([Google AI Studio](https://aistudio.google.com/))
+- _(Para despliegue)_ **Firebase CLI** (`npx firebase-tools`) y un proyecto de Firebase con plan Blaze (requerido por Firebase App Hosting / Cloud Run y Secret Manager).
+
+---
+
+## Cómo correr el proyecto en local (Windows PowerShell)
+
+1. Entra a la carpeta del proyecto e instala dependencias:
+
    ```powershell
+   cd C:\Users\Lalin\.gemini\antigravity\scratch\habla-con-tu-mecanico
    pnpm install
    ```
-3. Inicia el servidor de desarrollo:
+
+2. Crea tu archivo local de variables de entorno (ignorado por Git):
+
+   ```powershell
+   Copy-Item .env.example .env.local
+   ```
+
+3. Abre `.env.local` y configura tu clave de Gemini en el bloque de servidor (nunca uses prefijo `NEXT_PUBLIC_` para secretos):
+
+   ```env
+   GEMINI_API_KEY=tu_api_key_aqui
+   GEMINI_MODEL=gemini-3.5-flash-lite
+   FIREBASE_APP_CHECK_ENFORCE=false
+   ```
+
+4. Inicia el servidor de desarrollo:
    ```powershell
    pnpm dev
    ```
-4. Abre `http://localhost:3000` en tu navegador.
+   Abre `http://localhost:3000` en tu navegador.
+
+### Comandos útiles de verificación y calidad
+
+```powershell
+pnpm typecheck      # Verifica tipos de TypeScript sin emitir archivos
+pnpm lint           # Ejecuta ESLint (Next.js core-web-vitals + TypeScript)
+pnpm format         # Formatea el código con Prettier
+pnpm build          # Compila versión optimizada de producción
+```
+
+---
+
+## Configurar Firebase App Check y la API de Gemini
+
+### 1. Crear proyecto y registrar aplicación Web en Firebase
+
+1. Ve a [Firebase Console](https://console.firebase.google.com/), crea o selecciona tu proyecto y registra una **App Web**.
+2. Copia los valores públicos de configuración de Firebase (`apiKey`, `authDomain`, `projectId`, `appId`) a las variables `NEXT_PUBLIC_FIREBASE_*` en `.env.local` (o como variables de entorno en Firebase App Hosting).
+
+### 2. Activar Firebase App Check (reCAPTCHA v3)
+
+1. Crea una clave de sitio **reCAPTCHA v3** en [Google reCAPTCHA Admin](https://www.google.com/recaptcha/admin) agregando tu dominio de App Hosting (y `localhost` si deseas probar con reCAPTCHA).
+2. En **Firebase Console → App Check → Apps**, selecciona tu App Web, elige **reCAPTCHA v3** y pega la _Secret Key_.
+3. Coloca la _Site Key_ pública en `NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY`.
+4. **Para depuración local con App Check activo:** pon `NEXT_PUBLIC_FIREBASE_APPCHECK_DEBUG=true` en `.env.local`, copia el _debug token_ impreso en la consola del navegador y regístralo en **Firebase Console → App Check → Apps → Manage debug tokens**.
+5. En producción (`apphosting.yaml`), `FIREBASE_APP_CHECK_ENFORCE` ya está configurado en `"true"`, por lo que el servidor rechazará con `HTTP 401` cualquier solicitud sin token válido de App Check.
+
+### 3. Guardar `GEMINI_API_KEY` de forma segura en Secret Manager
+
+Nunca subas `.env.local` al repositorio. Guarda tu clave en Cloud Secret Manager con Firebase CLI:
+
+```powershell
+npx firebase-tools login
+npx firebase-tools use --add
+npx firebase-tools apphosting:secrets:set GEMINI_API_KEY
+```
+
+Cuando te pregunte si deseas otorgar acceso al backend de App Hosting, confirma que **sí** (o ejecuta `npx firebase-tools apphosting:secrets:grantaccess GEMINI_API_KEY --backend habla-con-tu-mecanico`).
+
+---
+
+## Despliegue en Firebase App Hosting
+
+El repositorio ya incluye [firebase.json](./firebase.json) y [apphosting.yaml](./apphosting.yaml) listos para despliegue:
+
+1. Sube tu repositorio a GitHub (con tu rama `main`).
+2. En **Firebase Console → App Hosting**, haz clic en **Create backend**:
+   - Conecta tu repositorio de GitHub y selecciona la rama `main`.
+   - Directorio raíz: `/`.
+   - Nombre sugerido del backend: `habla-con-tu-mecanico` (coincide con `firebase.json`).
+3. Agrega en `apphosting.yaml` (o en la consola del backend) tus variables públicas `NEXT_PUBLIC_FIREBASE_*` y `NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY`.
+4. Firebase App Hosting compilará automáticamente la app Next.js en Cloud Build y desplegará las páginas y los Route Handlers `/api/*` en Cloud Run con escalado a cero (`minInstances: 0`).
+
+---
+
+## Cómo editar contenido educativo
+
+- **Lecciones del curso:** edita cualquiera de los archivos JSON en `src/content/lessons/` y regístralo en `src/lib/course/lessons.ts`.
+- **Escenarios del simulador:** edita o agrega objetos en `src/content/scenarios/scenarios.json`. Los campos `honestyProfile`, `hiddenTruth`, `fairPriceRangeMxn` y `cluesOnGoodQuestions` permanecen exclusivamente en el servidor y nunca se envían al navegador antes de terminar la simulación.
