@@ -107,7 +107,11 @@ export async function POST(req: NextRequest) {
   if (hasImage && body.imageBase64 && body.imageMimeType) {
     const validation = validateServerBase64Image(body.imageBase64, body.imageMimeType);
     if (!validation.valid || !validation.cleanBase64) {
-      return NextResponse.json({ error: validation.error ?? "Imagen inválida." }, { status: 413 });
+      const tooLarge = validation.error?.includes("demasiado pesada") ?? false;
+      return NextResponse.json(
+        { error: validation.error ?? "Imagen inválida." },
+        { status: tooLarge ? 413 : 400 }
+      );
     }
     parts.push({
       inlineData: {

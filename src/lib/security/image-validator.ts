@@ -20,11 +20,26 @@ export function validateServerBase64Image(
     };
   }
 
-  const cleanBase64 = base64Data.includes(",") ? base64Data.split(",")[1] : base64Data;
-  const approxBytes = Math.ceil((cleanBase64.length * 3) / 4);
+  const invalidImage = {
+    valid: false,
+    error: "El archivo no es una imagen válida. Sube una foto en JPG, PNG o WebP.",
+  };
+
+  // Solo se acepta el prefijo "data:<tipo>;base64," (si viene) y base64 estándar estricto
+  const commaIdx = base64Data.indexOf(",");
+  if (commaIdx >= 0 && !/^data:image\/[a-z]+;base64$/i.test(base64Data.slice(0, commaIdx))) {
+    return invalidImage;
+  }
+  const cleanBase64 = commaIdx >= 0 ? base64Data.slice(commaIdx + 1) : base64Data;
+  if (cleanBase64.length === 0 || cleanBase64.length % 4 !== 0 || !BASE64_RE.test(cleanBase64)) {
+    return invalidImage;
+  }
+
+  const padding = cleanBase64.endsWith("==") ? 2 : cleanBase64.endsWith("=") ? 1 : 0;
+  const realBytes = (cleanBase64.length / 4) * 3 - padding;
   const maxBytes = getMaxImageBytes();
 
-  if (approxBytes > maxBytes) {
+  if (realBytes > maxBytes) {
     const maxMb = (maxBytes / (1024 * 1024)).toFixed(0);
     return {
       valid: false,
@@ -32,7 +47,32 @@ export function validateServerBase64Image(
     };
   }
 
+  // El tipo declarado por el navegador se puede falsificar: se comprueba la "firma" real del archivo
+  const detected = detectImageType(cleanBase64);
+  if (!detected || detected !== mimeType) {
+    return invalidImage;
+  }
+
   return { valid: true, cleanBase64 };
+}
+
+const BASE64_RE = /^[A-Za-z0-9+/]+={0,2}$/;
+
+/** Lee los primeros bytes (firma o "magic bytes") y devuelve el tipo real de imagen. */
+function detectImageType(cleanBase64: string): AllowedImageMimeType | null {
+  let header: string;
+  try {
+    header = atob(cleanBase64.slice(0, 24)); // 24 caracteres base64 = 18 bytes
+  } catch {
+    return null;
+  }
+  const b = Array.from(header, (c) => c.charCodeAt(0));
+
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
+  const png = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  if (png.every((v, i) => b[i] === v)) return "image/png";
+  if (header.slice(0, 4) === "RIFF" && header.slice(8, 12) === "WEBP") return "image/webp";
+  return null;
 }
 
 /**
