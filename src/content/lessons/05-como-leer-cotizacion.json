@@ -1,0 +1,99 @@
+{
+  "slug": "como-leer-una-cotizacion",
+  "order": 5,
+  "title": "Cómo leer una cotización",
+  "shortTitle": "Leer una cotización",
+  "estimatedMinutes": 5,
+  "summary": "Aprende a identificar cada renglón de una cotización de taller o agencia y detecta mano de obra duplicada o conceptos vagos.",
+  "icon": "FileText",
+  "sections": [
+    {
+      "heading": "Las 5 cosas que toda buena cotización debe separar",
+      "paragraphs": [
+        "Cuando te dan un precio cerrado de palabra ('te sale como en cinco mil por todo'), pierdes toda posibilidad de comparar. Una cotización clara, sea en hoja impresa o por WhatsApp, siempre debe separar:"
+      ],
+      "bullets": [
+        "1. Datos del carro y fecha: marca, modelo, año y kilometraje actual.",
+        "2. Refacciones desglosadas una por una: qué pieza es, cuántas son y de qué gama o calidad (original de agencia / OEM equivalente / económica).",
+        "3. Mano de obra por separado: cuánto te cobran por el trabajo de instalar o reparar.",
+        "4. Impuestos (IVA): aclarar si el total ya incluye IVA o si te lo van a sumar al pedir factura.",
+        "5. Tiempo estimado de entrega y garantía por escrito."
+      ],
+      "tip": "Desconfía de renglones misteriosos como 'Varios de taller $650' o 'Materiales diversos $800'. Pide que especifiquen exactamente qué material es."
+    },
+    {
+      "heading": "Trampas frecuentes al revisar renglones",
+      "paragraphs": [
+        "Incluso cuando una cotización se ve ordenada, revisa con lupa estos tres puntos antes de decir que sí:"
+      ],
+      "bullets": [
+        "Mano de obra cobrada dos veces: si para cambiar la bomba de agua ya tuvieron que desmontar la banda de distribución, no deberían cobrarte dos manos de obra completas como si hubieran desarmado el motor dos veces.",
+        "Cambiar piezas 'por si acaso': si una pieza aún no presenta falla ni desgaste medible, pide que la anoten como 'observación para próximo servicio', no como urgencia de hoy.",
+        "Diagnóstico cobrado aparte sin descontarlo: pregunta desde el inicio si el costo de revisión o escaneo se toma a cuenta cuando autorizas la reparación ahí mismo."
+      ]
+    }
+  ],
+  "realWorldExample": {
+    "title": "La mano de obra doble en la suspensión",
+    "situation": "A Daniel le cotizaron cambiar amortiguadores delanteros ($1,200 MXN de mano de obra) y bases de amortiguador delanteras ($900 MXN adicionales de mano de obra).",
+    "whatHappened": "Daniel preguntó: 'Oye, al sacar el amortiguador viejo, ¿la base no sale en ese mismo paso?' El encargado reconoció que iban montados juntos y dejó una sola mano de obra de $1,200 MXN por todo el conjunto.",
+    "keyTakeaway": "Cuando te coticen dos piezas que van juntas en la misma zona, pregunta siempre si comparten el mismo desarmado para no pagar doble mano de obra."
+  },
+  "glossary": [
+    {
+      "term": "Cotización",
+      "definition": "Documento o mensaje detallado con el costo previo de refacciones y mano de obra antes de autorizar una reparación.",
+      "avoidConfusionWith": "Evita quedarte solo con un cálculo verbal; pide siempre la cotización por escrito."
+    },
+    {
+      "term": "Mano de obra",
+      "definition": "El cobro por el tiempo, conocimiento y herramientas del mecánico para realizar el trabajo, independiente del precio de las refacciones."
+    },
+    {
+      "term": "Refacción OEM (calidad equipo original)",
+      "definition": "Pieza fabricada con las mismas especificaciones que la de fábrica, aunque venga en caja del fabricante de la pieza y no con el logo de la agencia."
+    },
+    {
+      "term": "Desglose",
+      "definition": "Lista detallada donde cada refacción y cada trabajo aparece con su propio precio individual."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "l5-q1",
+      "question": "Un mecánico te manda por mensaje: 'Arreglar la suspensión delantera: $6,500 en total'. ¿Qué deberías pedirle antes de autorizar?",
+      "options": [
+        "Que le baje $200 y empezar de inmediato",
+        "El desglose por escrito separando qué refacciones exactas cambiará, su calidad y cuánto corresponde a mano de obra",
+        "Pagarle todo por adelantado en efectivo",
+        "Que use piezas sin garantía para ahorrar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sin desglose no sabes qué piezas realmente se van a cambiar ni si la mano de obra o las refacciones están infladas."
+    },
+    {
+      "id": "l5-q2",
+      "question": "¿Cuándo ocurre un cobro duplicado de mano de obra?",
+      "options": [
+        "Cuando cambian dos llantas en meses distintos",
+        "Cuando te cobran dos desarmados completos por cambiar dos piezas que salen juntas en el mismo paso",
+        "Cuando el recibo incluye el 16% de IVA",
+        "Cuando compras la refacción en mostrador"
+      ],
+      "correctIndex": 1,
+      "explanation": "Si dos piezas comparten el mismo proceso de desmontaje (como amortiguador y su base, o kit de distribución y bomba de agua), la mano de obra no debe duplicarse."
+    },
+    {
+      "id": "l5-q3",
+      "question": "¿Qué significa que una cotización incluya 'Insumos varios: $950' sin explicar nada más?",
+      "options": [
+        "Es un impuesto federal obligatorio",
+        "Es un concepto vago o señal de alerta: debes pedir que detallen exactamente qué materiales son",
+        "Significa que te regalarán una afinación",
+        "Es la garantía de agencia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Los conceptos genéricos sin explicación suelen usarse para inflar el total; todo cargo debe corresponder a un material o servicio claro."
+    }
+  ]
+}

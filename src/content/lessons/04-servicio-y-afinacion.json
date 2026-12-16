@@ -1,0 +1,98 @@
+{
+  "slug": "servicio-y-afinacion",
+  "order": 4,
+  "title": "Servicio y afinación: qué incluyen",
+  "shortTitle": "Servicio y afinación",
+  "estimatedMinutes": 5,
+  "summary": "Conoce qué lleva realmente un servicio o afinación, cada cuánto toca y qué paquetes 'inflados' suelen ofrecer sin necesidad.",
+  "icon": "Wrench",
+  "sections": [
+    {
+      "heading": "¿Es lo mismo servicio que afinación?",
+      "paragraphs": [
+        "En México escucharás ambos nombres todos los días: en la agencia suelen llamarle 'servicio de mantenimiento' (por kilometraje o tiempo), mientras que en talleres independientes es muy común decirle 'afinación'.",
+        "En esencia buscan lo mismo: renovar los consumibles que mantienen al motor respirando limpio y bien lubricado. Lo importante es preguntar qué incluye exactamente la cotización, porque no todos los talleres incluyen las mismas piezas."
+      ],
+      "bullets": [
+        "Servicio menor (básico): cambio de aceite de motor y cambio de filtro de aceite, más revisión general de niveles y frenos.",
+        "Servicio mayor o afinación completa: aceite + filtro de aceite + filtro de aire del motor + filtro de cabina (aire acondicionado) + revisión o cambio de bujías según el manual.",
+        "¿Cada cuánto toca?: revisa el manual de tu carro, pero la regla común es cada 10,000 km o cada 6 a 12 meses (lo que ocurra primero)."
+      ],
+      "tip": "Pregunta siempre qué tipo de aceite incluye la cotización (mineral, semisintético o sintético) y qué viscosidad lleva tu carro según su manual (por ejemplo, 5W-30)."
+    },
+    {
+      "heading": "Extras que suelen inflar la cotización de una afinación",
+      "paragraphs": [
+        "Muchos talleres y agencias arman 'paquetes plus' llenos de químicos o limpiezas que tu carro no necesita si funciona parejito:"
+      ],
+      "bullets": [
+        "Aditivos 'mágicos' para aceite o gasolina: un buen aceite moderno ya trae todos los aditivos necesarios.",
+        "Lavado de inyectores en cada visita: si el carro arranca bien, no tironea ni gasta gasolina de más, no siempre es obligatorio en servicios menores.",
+        "Cambio de bujías de iridio antes de tiempo: las bujías convencionales de cobre duran unos 20,000 km, pero muchas de iridio o platino duran de 60,000 a 100,000 km.",
+        "Lavado de motor a chorro de agua a presión: puede mojar sensores y bobinas eléctricas provocando fallas que no tenías."
+      ]
+    }
+  ],
+  "realWorldExample": {
+    "title": "La afinación de $6,900 MXN llena de aditivos",
+    "situation": "Jorge llevó su Kia Rio con 20,000 km a servicio. Le entregaron una hoja con 'paquete premium' de $6,900 MXN que incluía descarbonización, tres aditivos distintos, lavado de cuerpo de aceleración, bujías nuevas y sanitización.",
+    "whatHappened": "Jorge revisó la tabla del manual de su carro para los 20,000 km: solo correspondía aceite sintético, filtro de aceite, filtro de aire y filtro de cabina. Pidió cotizar únicamente lo indicado en el manual y pagó $2,450 MXN.",
+    "keyTakeaway": "El manual de propietario de tu carro es tu mejor escudo: pide que coticen solo lo que marca el kilometraje actual y que separen cualquier sugerencia opcional."
+  },
+  "glossary": [
+    {
+      "term": "Afinación",
+      "definition": "Mantenimiento periódico del motor que normalmente incluye cambio de aceite, filtros (aceite y aire) y, cuando toca, bujías y limpieza de inyectores."
+    },
+    {
+      "term": "Bujías",
+      "definition": "Piezas que producen la chispa eléctrica dentro del motor para encender la mezcla de aire y gasolina."
+    },
+    {
+      "term": "Aceite sintético",
+      "definition": "Lubricante diseñado en laboratorio que soporta mejor altas temperaturas y dura más kilómetros que el aceite mineral."
+    },
+    {
+      "term": "Filtro de cabina",
+      "definition": "Filtro que atrapa polvo y polen del aire que entra al interior del carro por las rejillas del aire acondicionado."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "l4-q1",
+      "question": "¿Cuáles son los dos elementos indispensables en cualquier cambio de aceite básico?",
+      "options": [
+        "Aceite nuevo del tipo correcto y filtro de aceite nuevo",
+        "Aceite usado filtrado y lavado de vestiduras",
+        "Tres botes de aditivos y cambio de bobinas",
+        "Solo rellenar el aceite que faltaba sin quitar el viejo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cambiar el aceite sin cambiar el filtro deja suciedad acumulada que contamina de inmediato el aceite limpio."
+    },
+    {
+      "id": "l4-q2",
+      "question": "Si tu carro trae bujías de iridio de larga duración recién puestas hace 10,000 km y trabaja parejo, ¿qué conviene hacer si te las vuelven a cotizar?",
+      "options": [
+        "Aceptar cambiarlas cada 5,000 km por costumbre",
+        "Preguntar por qué las quieren cambiar tan pronto y pedir ver el estado de una bujía o revisar el manual",
+        "Cambiar también el alternador",
+        "Pedir bujías usadas"
+      ],
+      "correctIndex": 1,
+      "explanation": "Las bujías de iridio suelen durar entre 60,000 y 100,000 km; cambiarlas cada servicio sin falla real es un gasto innecesario."
+    },
+    {
+      "id": "l4-q3",
+      "question": "¿Cuál es la guía más confiable para saber qué le toca realmente a tu carro en su próximo servicio?",
+      "options": [
+        "El paquete más caro pintado en el pizarrón del taller",
+        "La tabla de mantenimiento por tiempo y kilometraje del manual de tu carro",
+        "Lo que le hicieron al carro de un vecino de otra marca",
+        "Esperar hasta que se prenda un testigo rojo"
+      ],
+      "correctIndex": 1,
+      "explanation": "El fabricante diseña la tabla exacta de qué revisar y qué cambiar en cada kilometraje; úsala para descartar extras innecesarios."
+    }
+  ]
+}

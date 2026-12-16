@@ -1,0 +1,96 @@
+{
+  "slug": "partes-basicas-del-carro",
+  "order": 1,
+  "title": "Partes básicas del carro",
+  "shortTitle": "Partes básicas",
+  "estimatedMinutes": 4,
+  "summary": "Conoce los 6 sistemas principales de tu carro con ejemplos cotidianos para ubicar de qué te habla el mecánico.",
+  "icon": "Car",
+  "sections": [
+    {
+      "heading": "Tu carro funciona como el cuerpo humano",
+      "paragraphs": [
+        "Cuando un mecánico abre el cofre, puede parecer que todo está revuelto. Pero en realidad cualquier carro de gasolina se divide en sistemas muy fáciles de imaginar.",
+        "No necesitas saber desarmarlos; basta con saber qué hace cada uno para entender si lo que te dicen en el taller tiene sentido."
+      ],
+      "bullets": [
+        "Motor (el corazón): quema una mezcla de aire y gasolina para generar la fuerza que mueve el carro.",
+        "Transmisión o caja (las piernas): lleva la fuerza del motor hasta las llantas y cambia de velocidad (sea automática o estándar).",
+        "Sistema de enfriamiento (el sudor): usa anticongelante y un radiador para evitar que el motor se sobrecaliente.",
+        "Sistema eléctrico (el sistema nervioso): la batería da el chispazo para arrancar y el alternador recarga la energía mientras manejas.",
+        "Suspensión y dirección (las rodillas): amortiguadores y brazos que absorben los baches y te permiten girar el volante con suavidad.",
+        "Frenos (tus reflejos): balatas y discos en cada rueda que detienen el carro por fricción cuando pisas el pedal."
+      ],
+      "tip": "Si el mecánico menciona una pieza que no conoces, pregúntale sin pena: '¿De qué sistema es esa refacción y qué pasa si todavía no se cambia?'"
+    },
+    {
+      "heading": "Líquidos vitales debajo del cofre",
+      "paragraphs": [
+        "Gran parte de las fallas caras ocurren porque un líquido bajó de nivel o ya perdió sus propiedades. Los cuatro principales son: aceite de motor, anticongelante, líquido de frenos y líquido limpiaparabrisas."
+      ],
+      "bullets": [
+        "Aceite de motor: lubrica las piezas metálicas internas para que no rocen en seco.",
+        "Anticongelante (nunca agua de la llave): mantiene la temperatura estable y evita óxido interno.",
+        "Líquido de frenos: transmite la fuerza de tu pie desde el pedal hasta las ruedas."
+      ]
+    }
+  ],
+  "realWorldExample": {
+    "title": "Batería vs. alternador: el cobro equivocado clásico",
+    "situation": "A Mariana se le apagó su carro en el tráfico después de ver un icono de batería en el tablero. En un taller rápido le vendieron una batería nueva de $2,800 MXN.",
+    "whatHappened": "Al día siguiente el carro volvió a quedarse muerto. La falla real no era la batería, sino el alternador que ya no la estaba recargando.",
+    "keyTakeaway": "Antes de comprar una batería nueva, pide siempre que midan con multímetro tanto la batería como la carga del alternador."
+  },
+  "glossary": [
+    {
+      "term": "Cofre",
+      "definition": "La tapa delantera del carro donde normalmente se encuentra el motor.",
+      "avoidConfusionWith": "En manuales extranjeros a veces le llaman 'capó'."
+    },
+    {
+      "term": "Alternador",
+      "definition": "Generador eléctrico que recarga la batería mientras el motor está encendido y alimenta luces, radio y aire acondicionado."
+    },
+    {
+      "term": "Anticongelante",
+      "definition": "Líquido especial (suele ser rosa, verde o naranja) que circula por el motor y el radiador para controlar la temperatura."
+    },
+    {
+      "term": "Amortiguador",
+      "definition": "Pieza de la suspensión que controla el rebote del carro al pasar por topes o baches."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "l1-q1",
+      "question": "Si compras una batería nueva pero tu carro se apaga mientras vas manejando, ¿qué pieza es muy probable que no la esté recargando?",
+      "options": ["El radiador", "El alternador", "Los amortiguadores", "Las balatas"],
+      "correctIndex": 1,
+      "explanation": "La batería sirve sobre todo para arrancar; una vez encendido el motor, el alternador es quien genera electricidad y recarga la batería."
+    },
+    {
+      "id": "l1-q2",
+      "question": "¿Cuál es la función principal de la suspensión (amortiguadores y horquillas)?",
+      "options": [
+        "Enfriar el motor en el tráfico",
+        "Mezclar aire con gasolina",
+        "Absorber baches y mantener las llantas pegadas al piso",
+        "Recargar el sistema eléctrico"
+      ],
+      "correctIndex": 2,
+      "explanation": "La suspensión absorbe golpes de baches y topes, ayudando a que las llantas mantengan contacto firme y seguro con el pavimento."
+    },
+    {
+      "id": "l1-q3",
+      "question": "¿Por qué no conviene rellenar el sistema de enfriamiento con agua de la llave de forma permanente?",
+      "options": [
+        "Porque gasta más gasolina de inmediato",
+        "Porque hierve antes que el anticongelante y oxida las piezas internas",
+        "Porque apaga las luces del tablero",
+        "Porque endurece el pedal del freno"
+      ],
+      "correctIndex": 1,
+      "explanation": "El agua común genera sarro y óxido en el radiador y la bomba de agua, además de hervir a menor temperatura que el anticongelante."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "slug": "frenos-balatas-discos-rectificado",
+  "order": 3,
+  "title": "Frenos: balatas, discos y rectificado",
+  "shortTitle": "Frenos y balatas",
+  "estimatedMinutes": 5,
+  "summary": "Entiende qué se desgasta al frenar, cuándo sí hace falta rectificar discos y cómo evitar uno de los cobros extra más comunes.",
+  "icon": "Disc",
+  "sections": [
+    {
+      "heading": "Cómo frena tu carro en palabras simples",
+      "paragraphs": [
+        "Imagina la rueda de una bicicleta: cuando aprietas el freno, dos gomitas abrazan el aro metálico para detenerlo. En tu carro pasa algo muy parecido, pero con mucha más fuerza.",
+        "En cada rueda delantera hay un disco metálico que gira junto con la llanta y un par de balatas que lo aprietan cuando pisas el pedal. Algunos carros traen discos en las 4 ruedas y otros traen tambores con zapatas atrás."
+      ],
+      "bullets": [
+        "Balatas: son las piezas de desgaste normal. Se van adelgazando con el uso y suelen avisar con un chillido metálico agudo cuando ya les queda poca vida.",
+        "Discos: duran mucho más que un juego de balatas. Solo se cambian cuando están muy delgados, agrietados o muy disparejos.",
+        "Líquido de frenos: no se 'consume' como la gasolina. Si baja mucho de nivel, o las balatas ya están muy gastadas o hay una fuga que deben revisar."
+      ],
+      "tip": "Las balatas siempre se cambian por eje completo (ambas ruedas delanteras juntas, o ambas traseras juntas) para que el carro frene parejo."
+    },
+    {
+      "heading": "¿Qué es el famoso 'rectificado de discos' y cuándo sí aplica?",
+      "paragraphs": [
+        "Rectificar significa rebajar en un torno una capa milimétrica de metal del disco para dejar su superficie planita otra vez. Muchos talleres lo meten en automático en todas las cotizaciones, aunque no haga falta.",
+        "Cada disco trae grabado de fábrica un grosor mínimo de seguridad. Si lo rectifican sin necesitarlo, le quitan vida útil; y si ya está muy delgado y aun así lo rectifican, puede calentarse y vibrar."
+      ],
+      "bullets": [
+        "Cuándo SÍ conviene rectificar: cuando el disco tiene surcos marcados ('ceja'), vibración en el volante al frenar y todavía tiene grosor suficiente por encima del mínimo.",
+        "Cuándo NO hace falta: si el disco está liso, el carro frena sin vibrar y cambiaste tus balatas a tiempo.",
+        "Cuándo toca disco nuevo: cuando al medirlo ya llegó o bajó de su grosor mínimo, o tiene grietas."
+      ]
+    }
+  ],
+  "realWorldExample": {
+    "title": "El cambio completo que solo necesitaba balatas delanteras",
+    "situation": "Sofía escuchó un rechinido al frenar en su Mazda 3. En un taller le cotizaron $7,400 MXN por balatas en las 4 ruedas, rectificado de los 4 discos y purga completa.",
+    "whatHappened": "Sofía pidió que le mostraran el grosor restante de las balatas con la llanta desmontada: las traseras aún tenían más de media vida y los discos estaban lisos. Solo autorizó balatas delanteras de buena calidad por $1,850 MXN con mano de obra.",
+    "keyTakeaway": "Nunca autorices trabajo de frenos sin pedir que te muestren físicamente cuánta vida les queda a las balatas y el estado real de los discos."
+  },
+  "glossary": [
+    {
+      "term": "Balatas",
+      "definition": "Piezas con material de fricción que presionan contra el disco para detener el carro; se desgastan con el uso normal.",
+      "avoidConfusionWith": "En otros países les dicen 'pastillas de freno'."
+    },
+    {
+      "term": "Disco de freno",
+      "definition": "Plato metálico que gira con la rueda y recibe la presión de las balatas para frenar."
+    },
+    {
+      "term": "Rectificado",
+      "definition": "Proceso en torno para emparejar la superficie del disco rebajando una capa muy delgada de metal."
+    },
+    {
+      "term": "Cristalización",
+      "definition": "Cuando la superficie de la balata se endurece y brilla por exceso de calor, provocando rechinidos y menor agarre."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "l3-q1",
+      "question": "Tu mecánico incluye 'rectificado de discos' en la cotización de cambio de balatas. ¿Qué es lo más inteligente preguntarle?",
+      "options": [
+        "Si puede pintar los discos para que duren más",
+        "Por qué considera necesario rectificarlos y qué grosor tienen respecto al mínimo del fabricante",
+        "Si puede cambiar solo la balata de una rueda",
+        "Si le puede poner grasa a los discos para quitar el ruido"
+      ],
+      "correctIndex": 1,
+      "explanation": "El rectificado solo debe hacerse si el disco presenta desgaste irregular o vibración y aún conserva grosor seguro por encima del mínimo."
+    },
+    {
+      "id": "l3-q2",
+      "question": "¿Por qué las balatas siempre se cambian en par por eje (las dos delanteras juntas)?",
+      "options": [
+        "Solo para que el taller venda la caja completa",
+        "Para que ambas ruedas frenen con la misma fuerza y el carro no se jale de lado",
+        "Porque si no, se descarga la batería",
+        "Porque el velocímetro deja de marcar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cambiar balatas de un solo lado genera frenado disparejo, lo cual es peligroso especialmente en piso mojado o frenadas de emergencia."
+    },
+    {
+      "id": "l3-q3",
+      "question": "Si sientes que el pedal de freno se va hasta el fondo o el carro casi no frena, ¿qué debes hacer?",
+      "options": [
+        "Manejar despacio por avenidas hasta el taller más cercano",
+        "No manejar el carro y pedir grúa para que lo revisen en un taller",
+        "Echarle agua al depósito de frenos",
+        "Esperar a la próxima afinación"
+      ],
+      "correctIndex": 1,
+      "explanation": "Una falla en el pedal de freno es una emergencia de seguridad vial: nunca manejes un carro que no frena bien."
+    }
+  ]
+}

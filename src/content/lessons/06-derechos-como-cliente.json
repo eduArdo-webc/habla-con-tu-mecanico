@@ -1,0 +1,97 @@
+{
+  "slug": "tus-derechos-como-cliente",
+  "order": 6,
+  "title": "Tus derechos como cliente (PROFECO, garantía, pedir las piezas viejas)",
+  "shortTitle": "Tus derechos (PROFECO)",
+  "estimatedMinutes": 5,
+  "summary": "Conoce las reglas que te respaldan en México: orden de servicio, autorización previa, garantía mínima y entrega de refacciones usadas.",
+  "icon": "ShieldCheck",
+  "sections": [
+    {
+      "heading": "Nadie puede hacerle trabajos extra a tu carro sin tu permiso",
+      "paragraphs": [
+        "En México, los talleres mecánicos y agencias están regulados por la Ley Federal de Protección al Consumidor y normas oficiales vigiladas por PROFECO.",
+        "Uno de los abusos más comunes es llegar por tu carro y que te digan: 'De una vez le cambiamos también esto otro y ahora son $3,000 más'. Legalmente, ningún trabajo adicional puede cobrarse si tú no aprobaste antes la cotización."
+      ],
+      "bullets": [
+        "Orden de servicio al dejar el carro: debe anotar fecha, kilometraje, nivel de gasolina, estado exterior del carro y el motivo exacto por el que entra.",
+        "Autorización previa obligatoria: si al revisar encuentran otra falla, tienen que avisarte el costo y esperar tu autorización (aunque sea por escrito en WhatsApp o correo) antes de hacerlo.",
+        "Precios visibles y en pesos mexicanos: el costo de diagnóstico o revisión debe informarse desde el principio."
+      ],
+      "tip": "Antes de entregar las llaves, toma 4 fotos rápidas en tu celular: tablero encendido (donde se vea kilometraje y gasolina) y los costados del carro."
+    },
+    {
+      "heading": "Garantía por ley y derecho a pedir tus piezas viejas",
+      "paragraphs": [
+        "Pedir las refacciones que le quitaron a tu carro NO es grosería ni desconfianza personal: es tu derecho como consumidor y los buenos talleres están acostumbrados a entregarlas en una bolsa o caja."
+      ],
+      "bullets": [
+        "Pide tus piezas viejas desde que autorizas: avisa al inicio 'Por favor guárdame las refacciones usadas y las cajas de las nuevas para verlas al recoger'. Eso frena al instante el cobro de piezas que nunca se cambiaron.",
+        "Garantía por escrito: de acuerdo con la Ley Federal de Protección al Consumidor (Art. 77), toda garantía de bienes o servicios no puede ser inferior a 90 días, salvo condiciones específicas documentadas; exige siempre nota o factura donde conste qué se hizo y qué garantía tiene.",
+        "¿Qué hacer si no cumplen?: guarda tu orden de servicio, cotización, mensajes de WhatsApp y comprobante de pago. Con esos documentos puedes levantar queja o conciliación ante PROFECO (Concilianet / Teléfono del Consumidor)."
+      ]
+    }
+  ],
+  "realWorldExample": {
+    "title": "Las refacciones viejas que revelaron la verdad",
+    "situation": "A Claudia le cobraron el cambio de 4 bobinas y 4 bujías nuevas, pero al día siguiente el carro seguía temblando igual.",
+    "whatHappened": "Como había pedido desde el inicio que le guardaran las piezas reemplazadas y su nota detallada, revisó con otro mecánico y descubrió que solo habían cambiado una bobina. Con su nota y evidencia regresó al taller y exigió el reembolso de las 3 bobinas no instaladas.",
+    "keyTakeaway": "Pedir tus piezas viejas al inicio y exigir nota o factura detallada es la forma más sencilla y efectiva de proteger tu dinero."
+  },
+  "glossary": [
+    {
+      "term": "PROFECO",
+      "definition": "Procuraduría Federal del Consumidor en México, organismo que defiende tus derechos frente a abusos de comercios, talleres y agencias."
+    },
+    {
+      "term": "Orden de servicio",
+      "definition": "Documento que firmas al entregar tu carro en el taller donde queda registrado cómo entra (kilometraje, gasolina, golpes) y qué revisión pediste."
+    },
+    {
+      "term": "Garantía por escrito",
+      "definition": "Compromiso en tu nota o factura que obliga al taller a responder sin costo adicional si la reparación o la refacción instalada vuelve a fallar dentro del plazo."
+    },
+    {
+      "term": "Piezas reemplazadas (piezas viejas)",
+      "definition": "Las refacciones desgastadas o dañadas que retiraron de tu carro; siguen siendo de tu propiedad salvo piezas a cambio acordadas explícitamente."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "l6-q1",
+      "question": "En qué momento conviene pedirle al mecánico que te guarde las refacciones viejas que va a cambiar?",
+      "options": [
+        "Tres semanas después de recoger el carro",
+        "Desde el momento en que autorizas la cotización, antes de que empiecen el trabajo",
+        "Nunca, porque las piezas viejas pertenecen al taller por ley",
+        "Solo si el carro es último modelo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Avisarlo al autorizar asegura que no las tiren 'por accidente' y garantiza que realmente instalen las piezas cotizadas."
+    },
+    {
+      "id": "l6-q2",
+      "question": "Llegas por tu carro y el taller te quiere cobrar $2,200 MXN extra por una limpieza y cambio de mangueras que jamás te avisaron ni autorizaste. ¿Qué aplica según tus derechos?",
+      "options": [
+        "Estás obligado a pagar cualquier cosa que el taller decida hacer",
+        "El taller no puede cobrarte trabajos adicionales que no fueron informados ni autorizados previamente por ti",
+        "Debes dejar el carro en prenda un año",
+        "Solo aplica si pagas en dólares"
+      ],
+      "correctIndex": 1,
+      "explanation": "Todo cargo adicional requiere informar el diagnóstico y costo actualizado y obtener la autorización previa del cliente."
+    },
+    {
+      "id": "l6-q3",
+      "question": "¿Qué documentos debes conservar por si necesitas reclamar una garantía o acudir a PROFECO?",
+      "options": [
+        "Ninguno, basta con acordarse del nombre del mecánico",
+        "Orden de servicio, cotización autorizada (o mensajes escritos) y nota o factura con desglose",
+        "Solo una foto de las llantas",
+        "Únicamente el ticket del estacionamiento"
+      ],
+      "correctIndex": 1,
+      "explanation": "La orden de entrada, la cotización aceptada y el comprobante de pago desglosado son tu respaldo legal ante cualquier incumplimiento."
+    }
+  ]
+}

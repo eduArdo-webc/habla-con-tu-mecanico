@@ -1,0 +1,98 @@
+{
+  "slug": "testigos-del-tablero",
+  "order": 2,
+  "title": "Testigos (luces) del tablero",
+  "shortTitle": "Testigos del tablero",
+  "estimatedMinutes": 4,
+  "summary": "Aprende el código de colores del tablero para saber cuándo puedes ir con calma al taller y cuándo debes detenerte de inmediato.",
+  "icon": "AlertTriangle",
+  "sections": [
+    {
+      "heading": "El tablero funciona igual que un semáforo",
+      "paragraphs": [
+        "Las lucecitas con íconos que se prenden detrás del volante se llaman testigos. Al girar la llave o encender el carro es normal que todos prendan un par de segundos y luego se apaguen.",
+        "Si alguno se queda encendido con el motor en marcha, su color te dice qué tan urgente es:"
+      ],
+      "bullets": [
+        "Verde o azul (informativo): todo bien, solo te avisa que algo está activo, como las luces altas o las direccionales.",
+        "Amarillo o ámbar (precaución): algo necesita revisión pronto en el taller, pero normalmente el carro puede rodar con cuidado si no sientes tirones ni ruidos fuertes.",
+        "Rojo o parpadeando (peligro inmediato): detente en un lugar seguro lo antes posible y apaga el motor. Seguir manejando puede dañar el motor o ponerte en riesgo."
+      ],
+      "tip": "Si un testigo amarillo empieza a parpadear (por ejemplo, el Check Engine parpadeando), trátalo como alerta roja: baja la velocidad y detente."
+    },
+    {
+      "heading": "Los 4 testigos que todo conductor debe reconocer",
+      "paragraphs": [
+        "Aunque hay decenas de íconos, estos cuatro son los que más aparecen en el taller:"
+      ],
+      "bullets": [
+        "Termómetro en olas (Temperatura - Rojo): el motor se está calentando de más. Si sigues avanzando, puedes dañar gravemente el motor. Nunca abras el tapón del anticongelante caliente.",
+        "Lámpara con gota (Presión de aceite - Rojo): al motor no le está llegando aceite suficiente. Apágalo de inmediato.",
+        "Motorcito amarillo (Check Engine - Amarillo): la computadora detectó una lectura fuera de rango (desde el tapón de gasolina flojo o un sensor sucio hasta una falla de encendido). Requiere escaneo.",
+        "Signo de exclamación en círculo (Frenos - Rojo): o tienes puesto el freno de mano, o el nivel de líquido de frenos bajó peligrosamente."
+      ]
+    }
+  ],
+  "realWorldExample": {
+    "title": "El Check Engine no significa cambiar medio motor",
+    "situation": "A Luis se le prendió el testigo amarillo de Check Engine en su Nissan Versa. Un conocido le dijo que seguro era el catalizador y que le saldría en más de $12,000 MXN.",
+    "whatHappened": "Fue a un taller donde primero conectaron el escáner OBD2: arrojó un código específico de una bobina dañada. Pagó $1,350 MXN entre la refacción y la instalación.",
+    "keyTakeaway": "Cuando prenda el Check Engine, pide siempre el código exacto del escáner (ejemplo: P0301 o P0420) antes de aceptar cambiar cualquier refacción."
+  },
+  "glossary": [
+    {
+      "term": "Testigo",
+      "definition": "Luz o ícono indicador en el tablero del carro que informa el estado de un sistema o alerta de una falla."
+    },
+    {
+      "term": "Check Engine",
+      "definition": "Testigo amarillo con forma de motor que indica que la computadora del carro guardó un código de falla para revisar con escáner."
+    },
+    {
+      "term": "Escáner OBD2",
+      "definition": "Aparato que el mecánico conecta debajo del tablero para leer los códigos de diagnóstico que registró la computadora del carro."
+    },
+    {
+      "term": "Sobrecalentamiento",
+      "definition": "Cuando la temperatura del motor sube a zona roja por falta de anticongelante, fuga o falla del ventilador o termostato."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "l2-q1",
+      "question": "Vas manejando y se enciende en ROJO el testigo del termómetro (temperatura) o la aguja llega a la zona roja. ¿Qué debes hacer?",
+      "options": [
+        "Acelerar para llegar rápido al taller antes de que se apague",
+        "Orillarte en un lugar seguro, apagar el motor y nunca abrir el tapón caliente",
+        "Echarle agua fría directo encima del motor encendido",
+        "Ignorarlo si el aire acondicionado sigue enfriando"
+      ],
+      "correctIndex": 1,
+      "explanation": "Manejar con temperatura en rojo puede doblar piezas internas del motor, y abrir el depósito caliente provoca quemaduras graves por vapor a presión."
+    },
+    {
+      "id": "l2-q2",
+      "question": "Se enciende fijo el testigo amarillo de Check Engine, pero el carro avanza normal sin ruidos ni humo. ¿Qué es lo primero que debes pedir en el taller?",
+      "options": [
+        "Que hagan una afinación mayor y cambien el catalizador",
+        "Que desconecten la batería para que se borre la luz",
+        "Que escaneen la computadora y te anoten el código de falla detectado",
+        "Que cambien todos los sensores por precaución"
+      ],
+      "correctIndex": 2,
+      "explanation": "El código del escáner es el punto de partida objetivo; borrar la luz sin revisar solo oculta el síntoma temporalmente."
+    },
+    {
+      "id": "l2-q3",
+      "question": "¿Qué indica la lamparita roja con una gota en el tablero?",
+      "options": [
+        "Falta de presión de aceite en el motor (detenerse de inmediato)",
+        "Falta agua en los limpiaparabrisas",
+        "Hora de lavar el carro",
+        "Reserva baja de gasolina"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ese testigo avisa falta crítica de presión de lubricación: operar el motor así incluso pocos minutos puede fundirlo."
+    }
+  ]
+}
