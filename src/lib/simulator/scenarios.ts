@@ -1,3 +1,5 @@
+// Impide que este módulo (con las respuestas ocultas de los escenarios) termine en el JS del navegador
+import "server-only";
 import rawScenarios from "@/content/scenarios/scenarios.json";
 import type { SimulatorScenarioInternal, SimulatorScenarioPublic } from "@/types/simulator";
 
