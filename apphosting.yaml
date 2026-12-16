@@ -7,17 +7,63 @@ runConfig:
   memoryMiB: 512
 
 env:
+  # Secreto en Google Cloud Secret Manager (NO poner la clave en texto plano aquí)
+  # Configurar con: npx firebase-tools apphosting:secrets:set GEMINI_API_KEY
   - variable: GEMINI_API_KEY
     secret: GEMINI_API_KEY
     availability:
       - RUNTIME
+
+  # Variables de servidor en tiempo de ejecución
   - variable: GEMINI_MODEL
     value: gemini-3.5-flash-lite
+    availability:
+      - RUNTIME
   - variable: FIREBASE_APP_CHECK_ENFORCE
     value: "true"
+    availability:
+      - RUNTIME
   - variable: RATE_LIMIT_CHAT_MAX
     value: "20"
+    availability:
+      - RUNTIME
   - variable: RATE_LIMIT_REVIEWER_MAX
     value: "8"
+    availability:
+      - RUNTIME
   - variable: MAX_IMAGE_SIZE_BYTES
     value: "4194304"
+    availability:
+      - RUNTIME
+
+  # Variables de tu proyecto Firebase y App Check (reCAPTCHA v3)
+  # IMPORTANTE: Las variables NEXT_PUBLIC_* requieren BUILD y RUNTIME para que Next.js las incruste al compilar
+  - variable: FIREBASE_PROJECT_ID
+    value: "REEMPLAZAR_CON_PROJECT_ID"
+    availability:
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
+    value: "REEMPLAZAR_CON_FIREBASE_WEB_API_KEY"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+    value: "REEMPLAZAR_CON_PROJECT_ID.firebaseapp.com"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+    value: "REEMPLAZAR_CON_PROJECT_ID"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_APP_ID
+    value: "REEMPLAZAR_CON_FIREBASE_WEB_APP_ID"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY
+    value: "REEMPLAZAR_CON_RECAPTCHA_V3_SITE_KEY"
+    availability:
+      - BUILD
+      - RUNTIME
