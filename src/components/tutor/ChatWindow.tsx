@@ -86,7 +86,8 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
       createdAt: new Date().toISOString(),
     };
 
-    const historyForApi = messages.map((m) => ({
+    // El servidor solo usa los últimos turnos; mandar solo esos mantiene la petición pequeña
+    const historyForApi = messages.slice(-10).map((m) => ({
       role: m.role,
       content: m.content,
     }));

@@ -7,24 +7,13 @@ import {
 } from "@/lib/ai/prompts";
 import { verifyAppCheckRequest } from "@/lib/security/app-check";
 import { checkRateLimit } from "@/lib/security/rate-limit";
+import { MAX_CHAT_BODY_BYTES, readJsonBody, simulatorRequestSchema } from "@/lib/security/request";
 import { getInternalScenarioById } from "@/lib/simulator/scenarios";
 import type { UserDecision } from "@/types/simulator";
 
-interface IncomingTurn {
-  role: "user" | "assistant";
-  content: string;
-}
-
-interface SimulatorRequestBody {
-  scenarioId?: string;
-  mode?: "chat" | "feedback";
-  message?: string;
-  history?: IncomingTurn[];
-  decision?: UserDecision;
-}
-
 const MAX_MSG_CHARS = 1000;
 const MAX_TURNS = 16;
+const MAX_TURN_CHARS = 1800;
 
 export async function POST(req: NextRequest) {
   const appCheck = await verifyAppCheckRequest(req);
@@ -45,28 +34,20 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: SimulatorRequestBody;
-  try {
-    body = (await req.json()) as SimulatorRequestBody;
-  } catch {
-    return NextResponse.json({ error: "Solicitud inválida." }, { status: 400 });
-  }
+  const parsed = await readJsonBody(req, simulatorRequestSchema, MAX_CHAT_BODY_BYTES);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.data;
 
-  const scenario = body.scenarioId ? getInternalScenarioById(body.scenarioId) : undefined;
+  const scenario = getInternalScenarioById(body.scenarioId);
   if (!scenario) {
     return NextResponse.json({ error: "Escenario no encontrado." }, { status: 404 });
   }
 
-  const safeHistory = Array.isArray(body.history)
-    ? body.history
-        .slice(-MAX_TURNS)
-        .filter(
-          (t) =>
-            (t.role === "user" || t.role === "assistant") &&
-            typeof t.content === "string" &&
-            t.content.trim().length > 0
-        )
-    : [];
+  // Recorta número de turnos y largo de cada uno antes de mandarlos a Gemini (control de costos)
+  const safeHistory = (body.history ?? [])
+    .slice(-MAX_TURNS)
+    .filter((t) => t.content.trim().length > 0)
+    .map((t) => ({ role: t.role, content: t.content.slice(0, MAX_TURN_CHARS) }));
 
   const ai = getGeminiClient();
   const model = getGeminiModelName();
@@ -149,7 +130,7 @@ export async function POST(req: NextRequest) {
   const contents = [
     ...safeHistory.map((t) => ({
       role: t.role === "assistant" ? ("model" as const) : ("user" as const),
-      parts: [{ text: t.content.slice(0, 1800) }],
+      parts: [{ text: t.content }],
     })),
     {
       role: "user" as const,

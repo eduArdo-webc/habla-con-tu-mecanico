@@ -62,7 +62,8 @@ export function MechanicChat({ scenario }: { scenario: SimulatorScenarioPublic }
       createdAt: new Date().toISOString(),
     };
 
-    const historyForApi = messages.map((m) => ({
+    // El servidor solo usa los últimos turnos; mandar solo esos mantiene la petición pequeña
+    const historyForApi = messages.slice(-16).map((m) => ({
       role: m.role,
       content: m.content,
     }));
@@ -119,7 +120,7 @@ export function MechanicChat({ scenario }: { scenario: SimulatorScenarioPublic }
           scenarioId: scenario.id,
           mode: "feedback",
           decision,
-          history: messages.map((m) => ({ role: m.role, content: m.content })),
+          history: messages.slice(-16).map((m) => ({ role: m.role, content: m.content })),
         }),
       });
 

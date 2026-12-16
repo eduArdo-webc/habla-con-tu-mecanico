@@ -4,7 +4,12 @@ import { buildReviewerSystemPrompt, QUOTE_PRICE_DISCLAIMER } from "@/lib/ai/prom
 import { verifyAppCheckRequest } from "@/lib/security/app-check";
 import { validateServerBase64Image } from "@/lib/security/image-validator";
 import { checkRateLimit } from "@/lib/security/rate-limit";
-import type { QuoteReviewInput, QuoteReviewResponse, TrafficLightStatus } from "@/types/reviewer";
+import {
+  MAX_REVIEWER_BODY_BYTES,
+  readJsonBody,
+  reviewerRequestSchema,
+} from "@/lib/security/request";
+import type { QuoteReviewResponse, TrafficLightStatus } from "@/types/reviewer";
 
 const MAX_QUOTE_TEXT_CHARS = 3500;
 
@@ -69,12 +74,9 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: Partial<QuoteReviewInput>;
-  try {
-    body = (await req.json()) as Partial<QuoteReviewInput>;
-  } catch {
-    return NextResponse.json({ error: "Solicitud inválida." }, { status: 400 });
-  }
+  const parsed = await readJsonBody(req, reviewerRequestSchema, MAX_REVIEWER_BODY_BYTES);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.data;
 
   const brand = (body.brand ?? "").trim().slice(0, 60);
   const model = (body.model ?? "").trim().slice(0, 80);

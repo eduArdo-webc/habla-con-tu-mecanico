@@ -4,17 +4,7 @@ import { buildTutorSystemPrompt } from "@/lib/ai/prompts";
 import { getLessonBySlug } from "@/lib/course/lessons";
 import { verifyAppCheckRequest } from "@/lib/security/app-check";
 import { checkRateLimit } from "@/lib/security/rate-limit";
-
-interface IncomingChatTurn {
-  role: "user" | "assistant";
-  content: string;
-}
-
-interface TutorRequestBody {
-  message?: string;
-  lessonSlug?: string | null;
-  history?: IncomingChatTurn[];
-}
+import { MAX_CHAT_BODY_BYTES, readJsonBody, tutorRequestSchema } from "@/lib/security/request";
 
 const MAX_MESSAGE_CHARS = 1200;
 const MAX_HISTORY_TURNS = 10;
@@ -38,14 +28,11 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: TutorRequestBody;
-  try {
-    body = (await req.json()) as TutorRequestBody;
-  } catch {
-    return NextResponse.json({ error: "Solicitud inválida." }, { status: 400 });
-  }
+  const parsed = await readJsonBody(req, tutorRequestSchema, MAX_CHAT_BODY_BYTES);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.data;
 
-  const userMessage = body.message?.trim() ?? "";
+  const userMessage = body.message.trim();
   if (!userMessage) {
     return NextResponse.json({ error: "Escribe una pregunta para el Tutor IA." }, { status: 400 });
   }
@@ -62,20 +49,13 @@ export async function POST(req: NextRequest) {
   const lesson = body.lessonSlug ? getLessonBySlug(body.lessonSlug) : undefined;
   const systemInstruction = buildTutorSystemPrompt(lesson);
 
-  const safeHistory = Array.isArray(body.history)
-    ? body.history
-        .slice(-MAX_HISTORY_TURNS)
-        .filter(
-          (item) =>
-            (item.role === "user" || item.role === "assistant") &&
-            typeof item.content === "string" &&
-            item.content.trim().length > 0
-        )
-        .map((item) => ({
-          role: item.role === "assistant" ? ("model" as const) : ("user" as const),
-          parts: [{ text: item.content.slice(0, 2000) }],
-        }))
-    : [];
+  const safeHistory = (body.history ?? [])
+    .slice(-MAX_HISTORY_TURNS)
+    .filter((item) => item.content.trim().length > 0)
+    .map((item) => ({
+      role: item.role === "assistant" ? ("model" as const) : ("user" as const),
+      parts: [{ text: item.content.slice(0, 2000) }],
+    }));
 
   try {
     const ai = getGeminiClient();
