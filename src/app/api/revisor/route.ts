@@ -1,0 +1,181 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { getGeminiClient, getGeminiModelName } from "@/lib/ai/gemini";
+import { buildReviewerSystemPrompt, QUOTE_PRICE_DISCLAIMER } from "@/lib/ai/prompts";
+import { verifyAppCheckRequest } from "@/lib/security/app-check";
+import { validateServerBase64Image } from "@/lib/security/image-validator";
+import { checkRateLimit } from "@/lib/security/rate-limit";
+import type { QuoteReviewInput, QuoteReviewResponse, TrafficLightStatus } from "@/types/reviewer";
+
+const MAX_QUOTE_TEXT_CHARS = 3500;
+
+function ensureDisclaimerPresent(markdown: string): string {
+  if (markdown.includes(QUOTE_PRICE_DISCLAIMER)) {
+    return markdown;
+  }
+  // Garantiza que nunca falte la advertencia en la sección de rango aproximado
+  if (markdown.includes("**Pregúntale a tu mecánico:**")) {
+    return markdown.replace(
+      "**Pregúntale a tu mecánico:**",
+      `${QUOTE_PRICE_DISCLAIMER}\n\n**Pregúntale a tu mecánico:**`
+    );
+  }
+  return `${markdown}\n\n${QUOTE_PRICE_DISCLAIMER}`;
+}
+
+function detectSemaphore(markdown: string): {
+  semaphore?: TrafficLightStatus;
+  verdict?: string;
+} {
+  const lines = markdown.split("\n").map((l) => l.trim());
+  const semIdx = lines.findIndex((l) => l.includes("**Semáforo:**"));
+  const searchSlice = semIdx >= 0 ? lines.slice(semIdx) : lines;
+  const joined = searchSlice.join(" ");
+
+  let semaphore: TrafficLightStatus | undefined;
+  if (joined.includes("🔴")) semaphore = "red";
+  else if (joined.includes("🟡")) semaphore = "yellow";
+  else if (joined.includes("🟢")) semaphore = "green";
+
+  const verdictLine = searchSlice.find(
+    (l) => l.includes("🟢") || l.includes("🟡") || l.includes("🔴")
+  );
+  const verdict = verdictLine ? verdictLine.replace(/^[-*•\s]+/, "").trim() : undefined;
+
+  return { semaphore, verdict };
+}
+
+export async function POST(req: NextRequest) {
+  const appCheck = await verifyAppCheckRequest(req);
+  if (!appCheck.ok) {
+    return NextResponse.json({ error: appCheck.errorMessage }, { status: 401 });
+  }
+
+  const rate = checkRateLimit(req, "reviewer");
+  if (!rate.allowed) {
+    return NextResponse.json(
+      {
+        error: `Alcanzaste el límite temporal de revisiones. Espera ${rate.retryAfterSeconds} segundos antes de revisar otra cotización.`,
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+      }
+    );
+  }
+
+  let body: Partial<QuoteReviewInput>;
+  try {
+    body = (await req.json()) as Partial<QuoteReviewInput>;
+  } catch {
+    return NextResponse.json({ error: "Solicitud inválida." }, { status: 400 });
+  }
+
+  const brand = (body.brand ?? "").trim().slice(0, 60);
+  const model = (body.model ?? "").trim().slice(0, 80);
+  const year = (body.year ?? "").trim().slice(0, 10);
+  const quoteText = (body.quoteText ?? "").trim();
+  const hasImage = Boolean(body.imageBase64 && body.imageMimeType);
+
+  if (!quoteText && !hasImage) {
+    return NextResponse.json(
+      {
+        error: "Escribe los conceptos de tu cotización o sube una foto clara para poder revisarla.",
+      },
+      { status: 400 }
+    );
+  }
+
+  if (quoteText.length > MAX_QUOTE_TEXT_CHARS) {
+    return NextResponse.json(
+      {
+        error: `El texto de la cotización es demasiado largo (máximo ${MAX_QUOTE_TEXT_CHARS} caracteres).`,
+      },
+      { status: 400 }
+    );
+  }
+
+  const parts: Array<{ text: string } | { inlineData: { data: string; mimeType: string } }> = [];
+
+  if (hasImage && body.imageBase64 && body.imageMimeType) {
+    const validation = validateServerBase64Image(body.imageBase64, body.imageMimeType);
+    if (!validation.valid || !validation.cleanBase64) {
+      return NextResponse.json({ error: validation.error ?? "Imagen inválida." }, { status: 413 });
+    }
+    parts.push({
+      inlineData: {
+        data: validation.cleanBase64,
+        mimeType: body.imageMimeType,
+      },
+    });
+  }
+
+  const carSummary =
+    brand || model || year
+      ? `Datos del carro proporcionados en el formulario: Marca="${brand || "No especificada"}", Modelo="${model || "No especificado"}", Año="${year || "No especificado"}".`
+      : "El usuario no llenó los campos separados de marca/modelo/año; verifica si los escribió dentro del texto o si aparecen legibles en la foto.";
+
+  const textSummary = quoteText
+    ? `Texto escrito por el usuario:\n"""\n${quoteText}\n"""`
+    : "El usuario no escribió texto adicional; revisa únicamente la imagen adjunta.";
+
+  parts.push({
+    text: `${carSummary}\n\n${textSummary}\n\nAnaliza esta cotización siguiendo estrictamente tus reglas de validación y formato.`,
+  });
+
+  try {
+    const ai = getGeminiClient();
+    const response = await ai.models.generateContent({
+      model: getGeminiModelName(),
+      contents: [
+        {
+          role: "user",
+          parts,
+        },
+      ],
+      config: {
+        systemInstruction: buildReviewerSystemPrompt(),
+        temperature: 0.3,
+        maxOutputTokens: 1600,
+      },
+    });
+
+    const rawText = (response.text ?? "").trim();
+    if (!rawText) {
+      return NextResponse.json(
+        { error: "No se pudo analizar la cotización. Intenta nuevamente." },
+        { status: 500 }
+      );
+    }
+
+    if (rawText.startsWith("[FALTA_INFO]")) {
+      const cleanMessage = rawText.replace(/^\[FALTA_INFO\]\s*/i, "").trim();
+      const payload: QuoteReviewResponse = {
+        needsMoreInfo: true,
+        missingInfoMessage: cleanMessage,
+        formattedMarkdown: cleanMessage,
+      };
+      return NextResponse.json(payload);
+    }
+
+    const withDisclaimer = ensureDisclaimerPresent(rawText);
+    const { semaphore, verdict } = detectSemaphore(withDisclaimer);
+
+    const payload: QuoteReviewResponse = {
+      needsMoreInfo: false,
+      formattedMarkdown: withDisclaimer,
+      semaphore,
+      verdict,
+    };
+
+    return NextResponse.json(payload);
+  } catch (err) {
+    console.error("[/api/revisor] Error al analizar cotización con Gemini:", err);
+    return NextResponse.json(
+      {
+        error:
+          "Hubo un problema al analizar tu cotización con la IA. Intenta de nuevo en unos segundos.",
+      },
+      { status: 500 }
+    );
+  }
+}
