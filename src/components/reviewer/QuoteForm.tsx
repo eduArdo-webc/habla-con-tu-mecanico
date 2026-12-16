@@ -169,8 +169,12 @@ export function QuoteForm({ loading, onSubmit }: QuoteFormProps) {
       {/* Subida de foto opcional o alternativa */}
       <div>
         <span className="block text-xs font-bold text-slate-700 sm:text-sm">
-          O sube una foto de la hoja / nota de cotización (JPG, PNG o WebP · máx. 4 MB)
+          O sube una foto de la hoja / nota de cotización (JPG, PNG o WebP · máx. 3 MB)
         </span>
+        <p className="mt-1 text-xs text-slate-500">
+          🔒 Antes de subirla, tapa o recorta tu nombre, teléfono, dirección y placas: la foto se
+          analiza con la IA de Google.
+        </p>
 
         <input
           ref={fileInputRef}

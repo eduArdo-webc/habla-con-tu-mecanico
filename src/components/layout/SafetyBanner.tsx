@@ -18,6 +18,11 @@ export function SafetyBanner() {
           Hecho para conductores principiantes en México · Sin registro obligatorio · Tu avance se
           guarda en tu navegador
         </p>
+        <p className="mt-2 text-center text-xs text-slate-500">
+          Privacidad: lo que escribes al Tutor, al Simulador y al Revisor se procesa con la IA de
+          Google (Gemini) y Google puede usarlo para mejorar sus servicios. No compartas datos
+          personales como tu nombre, teléfono, dirección o placas.
+        </p>
       </div>
     </footer>
   );
