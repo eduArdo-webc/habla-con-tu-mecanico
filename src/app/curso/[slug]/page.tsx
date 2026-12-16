@@ -1,17 +1,11 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Clock,
-  Lightbulb,
-  Sparkles,
-  MessageCircleQuestion,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Lightbulb, Sparkles } from "lucide-react";
 import { ALL_LESSONS, getAdjacentLessons, getLessonBySlug } from "@/lib/course/lessons";
 import { GlossaryList } from "@/components/course/GlossaryList";
 import { MiniQuiz } from "@/components/course/MiniQuiz";
 import { LessonProgressTracker } from "@/components/course/LessonProgressTracker";
+import { ContextualTutorDrawer } from "@/components/course/ContextualTutorDrawer";
 
 export function generateStaticParams() {
   return ALL_LESSONS.map((lesson) => ({ slug: lesson.slug }));
@@ -124,29 +118,8 @@ export default async function LessonDetailPage({ params }: { params: Promise<{ s
       {/* Glosario */}
       <GlossaryList items={lesson.glossary} />
 
-      {/* Atajo al Tutor IA con el contexto de esta lección */}
-      <section className="flex flex-col justify-between gap-4 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-5 sm:flex-row sm:items-center">
-        <div className="flex items-start gap-3">
-          <MessageCircleQuestion
-            className="mt-0.5 h-6 w-6 shrink-0 text-indigo-700"
-            aria-hidden="true"
-          />
-          <div>
-            <h2 className="text-base font-bold text-slate-900">
-              ¿Te quedó alguna duda sobre &ldquo;{lesson.shortTitle}&rdquo;?
-            </h2>
-            <p className="mt-0.5 text-sm text-slate-700">
-              El Tutor IA sabe en qué lección estás y te responde con palabras sencillas.
-            </p>
-          </div>
-        </div>
-        <Link
-          href={`/tutor?leccion=${lesson.slug}`}
-          className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-800"
-        >
-          Preguntar al Tutor IA
-        </Link>
-      </section>
+      {/* Tutor IA integrado con el contexto de esta lección */}
+      <ContextualTutorDrawer lessonSlug={lesson.slug} lessonShortTitle={lesson.shortTitle} />
 
       {/* Mini Quiz */}
       <MiniQuiz
