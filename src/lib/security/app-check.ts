@@ -16,11 +16,13 @@ function ensureFirebaseAdminInitialized() {
 }
 
 export async function verifyAppCheckRequest(req: NextRequest): Promise<AppCheckVerification> {
-  const enforce = process.env.FIREBASE_APP_CHECK_ENFORCE === "true";
+  // Falla cerrado: en producción App Check SIEMPRE se exige, aunque falte o esté mal la variable.
+  // Solo en desarrollo local se puede desactivar con FIREBASE_APP_CHECK_ENFORCE distinto de "true".
+  const isProduction = process.env.NODE_ENV === "production";
+  const enforce = isProduction || process.env.FIREBASE_APP_CHECK_ENFORCE === "true";
   const token = req.headers.get("X-Firebase-AppCheck");
 
   if (!enforce) {
-    // En desarrollo local sin App Check activo permitimos continuar; si se envía token y hay proyecto configurado, intentamos validarlo
     return { ok: true };
   }
 
