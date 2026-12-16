@@ -40,7 +40,7 @@ Plataforma web educativa gratuita, _mobile-first_ y en **español de México**, 
 - **Protección de costos:**
   - **Firebase App Check:** cliente en `src/lib/security/app-check-client.ts` (`X-Firebase-AppCheck`) y verificación _server-side_ con `firebase-admin/app-check` en `src/lib/security/app-check.ts`.
   - **Rate Limiting por IP + sesión:** ventana deslizante de 10 minutos (`src/lib/security/rate-limit.ts`).
-  - **Restricción de imágenes:** compresión automática en el navegador (`<= 1600px`) y validación estricta en servidor (`<= 4 MB`, solo `JPG`, `PNG` o `WebP` en `src/lib/security/image-validator.ts`).
+  - **Restricción de imágenes:** compresión automática en el navegador (`<= 1600px`) y validación estricta en servidor (`<= 3 MB`, solo `JPG`, `PNG` o `WebP` en `src/lib/security/image-validator.ts`).
 - **Preparado para cuentas futuras:** `src/lib/storage/progress.ts` abstrae la persistencia tras la interfaz `ProgressRepository` (incluyendo `userId` y `linkFutureAccount`) para conectar Firebase Auth + Firestore en una versión futura sin reescribir la interfaz.
 
 ---

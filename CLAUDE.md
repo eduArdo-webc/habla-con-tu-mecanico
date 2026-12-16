@@ -22,7 +22,7 @@ Este documento deja todo preparado para continuar con la publicación a internet
 - **Framework:** Next.js 15.5 (App Router) con TypeScript y Tailwind CSS.
 - **Endpoints Server-Side (se ejecutan en Cloud Run bajo Firebase App Hosting):**
   - `POST /api/tutor` (`src/app/api/tutor/route.ts`)
-  - `POST /api/revisor` (`src/app/api/revisor/route.ts`) — multimodal (texto + imagen Base64 `<= 4 MB`)
+  - `POST /api/revisor` (`src/app/api/revisor/route.ts`) — multimodal (texto + imagen Base64 `<= 3 MB`)
   - `POST /api/simulador` (`src/app/api/simulador/route.ts`)
 - **Modelo Gemini activo:** `gemini-3.5-flash-lite` mediante `@google/genai` en `src/lib/ai/gemini.ts` (`gemini-2.5-flash` ya fue retirado para cuentas nuevas).
 - **Seguridad y protección de costos:**

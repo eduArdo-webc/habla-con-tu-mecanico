@@ -2,7 +2,8 @@ export const ALLOWED_IMAGE_MIME_TYPES = ["image/jpeg", "image/png", "image/webp"
 
 export type AllowedImageMimeType = (typeof ALLOWED_IMAGE_MIME_TYPES)[number];
 
-export const DEFAULT_MAX_IMAGE_BYTES = 4 * 1024 * 1024; // 4 MB
+// 3 MB: cabe en el límite de 4.5 MB por petición de Vercel ya codificada en base64
+export const DEFAULT_MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 
 export function getMaxImageBytes(): number {
   const envVal = Number(process.env.MAX_IMAGE_SIZE_BYTES);
@@ -85,7 +86,7 @@ export async function prepareClientImage(
     throw new Error("Formato no compatible. Usa una foto JPG, PNG o WebP.");
   }
 
-  // Límite duro de entrada en el cliente (10 MB antes de comprimir, 4 MB después)
+  // Límite duro de entrada en el cliente (10 MB antes de comprimir, 3 MB después)
   if (file.size > 10 * 1024 * 1024) {
     throw new Error("La foto original supera los 10 MB. Toma una foto más ligera o recórtala.");
   }
@@ -122,7 +123,7 @@ export async function prepareClientImage(
         const outDataUrl = canvas.toDataURL("image/jpeg", 0.84);
         const clean = outDataUrl.split(",")[1] ?? "";
         if (Math.ceil((clean.length * 3) / 4) > DEFAULT_MAX_IMAGE_BYTES) {
-          reject(new Error("La imagen sigue superando los 4 MB. Intenta con otra foto."));
+          reject(new Error("La imagen sigue superando los 3 MB. Intenta con otra foto."));
           return;
         }
         resolve({ base64: clean, mimeType: "image/jpeg" });

@@ -105,10 +105,11 @@ export const reviewerRequestSchema = z.object({
   model: z.string().max(200).optional(),
   year: z.string().max(20).optional(),
   quoteText: z.string().max(10000).optional(),
-  imageBase64: z.string().max(7 * MB).optional(),
+  imageBase64: z.string().max(4300 * KB).optional(),
   imageMimeType: z.string().max(50).optional(),
 });
 
 // Tamaños máximos del cuerpo completo de cada ruta
 export const MAX_CHAT_BODY_BYTES = 256 * KB;
-export const MAX_REVIEWER_BODY_BYTES = 7 * MB;
+// Vercel rechaza cuerpos de más de 4.5 MB; se corta antes con un mensaje claro
+export const MAX_REVIEWER_BODY_BYTES = 4400 * KB;
