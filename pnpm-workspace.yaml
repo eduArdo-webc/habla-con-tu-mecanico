@@ -3,3 +3,11 @@ allowBuilds:
   "@google/genai": false
   protobufjs: true
   sharp: true
+
+# Versiones seguras forzadas para dependencias que Next.js y Firebase traen por dentro
+# (pnpm audit reportaba vulnerabilidades en las versiones que traían).
+overrides:
+  postcss: 8.5.35
+  sharp: 0.35.6
+  "@grpc/grpc-js": 1.14.7
+  uuid: 14.0.3
