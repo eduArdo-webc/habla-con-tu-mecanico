@@ -1,0 +1,23 @@
+# Configuración de Firebase App Hosting (Cloud Run administrado para Next.js)
+runConfig:
+  minInstances: 0
+  maxInstances: 4
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  - variable: GEMINI_API_KEY
+    secret: GEMINI_API_KEY
+    availability:
+      - RUNTIME
+  - variable: GEMINI_MODEL
+    value: gemini-2.5-flash
+  - variable: FIREBASE_APP_CHECK_ENFORCE
+    value: "true"
+  - variable: RATE_LIMIT_CHAT_MAX
+    value: "20"
+  - variable: RATE_LIMIT_REVIEWER_MAX
+    value: "8"
+  - variable: MAX_IMAGE_SIZE_BYTES
+    value: "4194304"

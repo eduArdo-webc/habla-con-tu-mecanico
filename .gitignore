@@ -1,0 +1,32 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+
+# Next.js y compilados
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+
+# Secretos y variables de entorno (NUNCA subir)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+firebase-adminsdk*.json
+
+# Firebase local y logs
+.firebase/
+firebase-debug.log*
+ui-debug.log*
+pnpm-debug.log*
+npm-debug.log*
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+.vercel
