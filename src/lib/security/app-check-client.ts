@@ -7,7 +7,6 @@ import {
   getToken,
   type AppCheck,
 } from "firebase/app-check";
-import { getOrCreateAnonSessionId } from "@/lib/storage/progress";
 
 let appCheckInstance: AppCheck | null = null;
 let initAttempted = false;
@@ -59,7 +58,6 @@ function initClientAppCheck(): AppCheck | null {
 export async function buildProtectedHeaders(): Promise<Record<string, string>> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    "x-hctm-session": getOrCreateAnonSessionId(),
   };
 
   const instance = initClientAppCheck();

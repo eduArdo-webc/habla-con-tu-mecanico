@@ -31,6 +31,14 @@ env:
     value: "8"
     availability:
       - RUNTIME
+  - variable: RATE_LIMIT_GLOBAL_MAX_PER_HOUR
+    value: "300"
+    availability:
+      - RUNTIME
+  - variable: TRUSTED_PROXY_HOPS
+    value: "2"
+    availability:
+      - RUNTIME
   - variable: MAX_IMAGE_SIZE_BYTES
     value: "4194304"
     availability:
