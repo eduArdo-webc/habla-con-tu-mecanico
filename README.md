@@ -56,10 +56,11 @@ Plataforma web educativa gratuita, _mobile-first_ y en **español de México**, 
 
 ## Cómo correr el proyecto en local (Windows PowerShell)
 
-1. Entra a la carpeta del proyecto e instala dependencias:
+1. Clona el repositorio, entra a la carpeta e instala dependencias:
 
    ```powershell
-   cd C:\Users\Lalin\.gemini\antigravity\scratch\habla-con-tu-mecanico
+   git clone https://github.com/eduArdo-webc/habla-con-tu-mecanico.git
+   cd habla-con-tu-mecanico
    pnpm install
    ```
 
