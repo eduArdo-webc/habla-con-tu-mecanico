@@ -16,5 +16,9 @@ export function getGeminiClient(): GoogleGenAI {
 }
 
 export function getGeminiModelName(): string {
-  return process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  const configured = process.env.GEMINI_MODEL?.trim();
+  if (!configured || configured === "gemini-2.5-flash") {
+    return "gemini-3.5-flash-lite";
+  }
+  return configured;
 }
