@@ -10,7 +10,12 @@ export function getGeminiClient(): GoogleGenAI {
     );
   }
   if (!cachedClient) {
-    cachedClient = new GoogleGenAI({ apiKey: apiKey.trim() });
+    cachedClient = new GoogleGenAI({
+      apiKey: apiKey.trim(),
+      // Gemini a veces responde 503 ("alta demanda") por unos segundos: se reintenta solo
+      // antes de mostrar un error. Máximo 3 intentos en total.
+      httpOptions: { retryOptions: { attempts: 3 } },
+    });
   }
   return cachedClient;
 }
