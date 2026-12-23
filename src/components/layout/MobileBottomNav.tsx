@@ -18,7 +18,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Navegación móvil"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-1 pb-safe backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-principal bg-superficie px-1 pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       <ul className="mx-auto grid max-w-md grid-cols-5">
         {MOBILE_ITEMS.map(({ href, label, icon: Icon }) => {
@@ -29,14 +29,18 @@ export function MobileBottomNav() {
             <li key={href}>
               <Link
                 href={href}
-                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-lg py-1.5 text-[11px] font-semibold transition ${
-                  isActive ? "text-blue-700" : "text-slate-500 hover:text-slate-800"
+                aria-current={isActive ? "page" : undefined}
+                className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 rounded-lg py-1.5 text-xs transition-colors ${
+                  isActive
+                    ? "font-bold text-principal-fuerte"
+                    : "font-medium text-tinta-suave hover:text-tinta"
                 }`}
               >
-                <Icon
-                  className={`h-5 w-5 ${isActive ? "stroke-[2.5]" : "stroke-2"}`}
-                  aria-hidden="true"
-                />
+                <span
+                  className={`flex h-7 w-12 items-center justify-center rounded-md transition-colors ${isActive ? "bg-acento" : ""}`}
+                >
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
                 <span>{label}</span>
               </Link>
             </li>

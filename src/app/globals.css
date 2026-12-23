@@ -3,17 +3,97 @@
 @tailwind utilities;
 
 @layer base {
+  /* Colores de la página (rojo verde azul). Nombrados por su uso, no por su tono. */
+  :root {
+    --fondo: 255 246 236;
+    --superficie: 255 255 255;
+    --suave: 253 232 214;
+    --tinta: 52 20 36;
+    --tinta-suave: 107 72 86;
+    --principal: 122 31 69;
+    --principal-fuerte: 88 18 48;
+    --acento: 250 154 108;
+    --borde: 238 208 186;
+    --borde-fuerte: 160 116 108;
+
+    --bien: 27 122 61;
+    --bien-suave: 230 245 232;
+    --bien-borde: 160 211 172;
+    --bien-fuerte: 18 84 42;
+    --cuidado: 240 180 0;
+    --cuidado-suave: 255 244 200;
+    --cuidado-borde: 232 200 90;
+    --cuidado-fuerte: 104 70 0;
+    --peligro: 200 34 26;
+    --peligro-suave: 254 232 228;
+    --peligro-borde: 240 172 162;
+    --peligro-fuerte: 138 20 14;
+  }
+
   html {
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply bg-fondo font-texto text-tinta antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-rotulo font-normal;
+    text-wrap: balance;
   }
 
   /* Foco accesible para navegación con teclado */
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-blue-700;
+    @apply outline outline-[3px] outline-offset-2 outline-principal;
+  }
+
+  /* Sobre fondos oscuros el contorno cambia para que se siga viendo */
+  .sobre-oscuro :focus-visible {
+    @apply outline-acento;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn-principal,
+  .btn-secundario {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-base font-bold transition-colors;
+  }
+
+  .btn-principal {
+    @apply bg-principal text-white hover:bg-principal-fuerte;
+  }
+
+  .btn-secundario {
+    @apply border-2 border-principal text-principal-fuerte hover:bg-principal hover:text-white;
+  }
+
+  /* Letra con sombra pintada, como en los rótulos de taller */
+  .rotulo-sombra {
+    text-shadow:
+      0.03em 0.03em 0 rgb(var(--fondo)),
+      0.06em 0.06em 0 rgb(var(--fondo));
+  }
+
+  /* Pinta el fondo de orilla a orilla sin provocar desplazamiento horizontal */
+  .muro-completo {
+    border-image: linear-gradient(var(--muro), var(--muro)) fill 0 / 0 / 0 100vw;
   }
 }
