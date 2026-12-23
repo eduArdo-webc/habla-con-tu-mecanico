@@ -102,11 +102,11 @@ pnpm build          # Compila versión optimizada de producción
 1. Ve a [Firebase Console](https://console.firebase.google.com/), crea o selecciona tu proyecto y registra una **App Web**.
 2. Copia los valores públicos de configuración de Firebase (`apiKey`, `authDomain`, `projectId`, `appId`) a las variables `NEXT_PUBLIC_FIREBASE_*` en `.env.local` (o como variables de entorno en Netlify).
 
-### 2. Activar Firebase App Check (reCAPTCHA v3)
+### 2. Activar Firebase App Check (reCAPTCHA Enterprise)
 
-1. Crea una clave de sitio **reCAPTCHA v3** en [Google reCAPTCHA Admin](https://www.google.com/recaptcha/admin) agregando tu dominio de Netlify (y `localhost` si deseas probar con reCAPTCHA).
-2. En **Firebase Console → App Check → Apps**, selecciona tu App Web, elige **reCAPTCHA v3** y pega la _Secret Key_.
-3. Coloca la _Site Key_ pública en `NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY`.
+1. En [Google Cloud → Fraud Defense](https://console.cloud.google.com/security/recaptcha), dentro del mismo proyecto de Firebase, crea una clave de tipo **Web** sin casilla de verificación y con tu dominio de Netlify. No agregues `localhost`; para pruebas locales usa el token de depuración (punto 4). No requiere facturación hasta 10,000 verificaciones al mes.
+2. En **Firebase Console → App Check → Apps**, selecciona tu App Web, elige **reCAPTCHA Enterprise** (puede aparecer como **Fraud Defense**) y pega la clave del sitio. No hay _Secret Key_: reCAPTCHA Classic ya no admite registros nuevos.
+3. Coloca esa misma clave en `NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY` (la variable conserva su nombre original).
 4. **Para depuración local con App Check activo:** pon `NEXT_PUBLIC_FIREBASE_APPCHECK_DEBUG=true` en `.env.local`, copia el _debug token_ impreso en la consola del navegador y regístralo en **Firebase Console → App Check → Apps → Manage debug tokens**.
 5. En producción App Check siempre se exige: el servidor rechaza con `HTTP 401` cualquier solicitud sin token válido.
 
@@ -119,7 +119,7 @@ El repositorio incluye [netlify.toml](./netlify.toml). Cada `git push` a `main` 
 1. En [Netlify](https://app.netlify.com/start), importa este repositorio desde GitHub (rama `main`).
 2. Carga las variables de [.env.example](./.env.example) en **Project configuration → Environment variables**, con `FIREBASE_APP_CHECK_ENFORCE=true` y `CLIENT_IP_HEADER=x-nf-client-connection-ip`.
 3. Marca `GEMINI_API_KEY` como **Contains secret values**. Nunca subas `.env.local` al repositorio.
-4. Agrega tu dominio `.netlify.app` a la clave de reCAPTCHA v3.
+4. Agrega tu dominio `.netlify.app` a la clave de reCAPTCHA Enterprise.
 5. Si cambias una variable `NEXT_PUBLIC_*`, vuelve a desplegar: se incrusta al compilar.
 
 ### Alternativa: Firebase App Hosting (requiere plan Blaze, con tarjeta)

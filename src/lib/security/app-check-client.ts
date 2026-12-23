@@ -3,7 +3,7 @@
 import { getApps, initializeApp } from "firebase/app";
 import {
   initializeAppCheck,
-  ReCaptchaV3Provider,
+  ReCaptchaEnterpriseProvider,
   getToken,
   type AppCheck,
 } from "firebase/app-check";
@@ -46,7 +46,7 @@ function initClientAppCheck(): AppCheck | null {
           });
 
     appCheckInstance = initializeAppCheck(app, {
-      provider: new ReCaptchaV3Provider(siteKey),
+      provider: new ReCaptchaEnterpriseProvider(siteKey),
       isTokenAutoRefreshEnabled: true,
     });
     return appCheckInstance;

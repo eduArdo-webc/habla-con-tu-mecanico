@@ -44,7 +44,7 @@ env:
     availability:
       - RUNTIME
 
-  # Variables de tu proyecto Firebase y App Check (reCAPTCHA v3)
+  # Variables de tu proyecto Firebase y App Check (reCAPTCHA Enterprise)
   # IMPORTANTE: Las variables NEXT_PUBLIC_* requieren BUILD y RUNTIME para que Next.js las incruste al compilar
   - variable: FIREBASE_PROJECT_ID
     value: "habla-con-tu-mecanico"

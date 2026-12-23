@@ -30,7 +30,7 @@ Este documento deja todo preparado para continuar con la publicación a internet
 - **Seguridad y protección de costos:**
   - `src/lib/security/app-check-client.ts`: envía el header `X-Firebase-AppCheck` cuando las variables `NEXT_PUBLIC_FIREBASE_*` y `NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY` están presentes.
   - `src/lib/security/app-check.ts`: verifica el token con `firebase-admin/app-check` cuando `FIREBASE_APP_CHECK_ENFORCE=true` (valor ya activo en `apphosting.yaml`).
-  - **Importante:** Si se despliega con `FIREBASE_APP_CHECK_ENFORCE="true"` en `apphosting.yaml`, es **indispensable** rellenar antes los valores reales de `FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_*` y `NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY` en `apphosting.yaml` (con `availability: [BUILD, RUNTIME]`), o bien poner temporalmente `FIREBASE_APP_CHECK_ENFORCE: "false"` durante la primera prueba de humo mientras se termina de registrar el dominio `.hosted.app` en Google reCAPTCHA v3.
+  - **Importante:** Si se despliega con `FIREBASE_APP_CHECK_ENFORCE="true"` en `apphosting.yaml`, es **indispensable** rellenar antes los valores reales de `FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_*` y `NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY` en `apphosting.yaml` (con `availability: [BUILD, RUNTIME]`), o bien poner temporalmente `FIREBASE_APP_CHECK_ENFORCE: "false"` durante la primera prueba de humo mientras se termina de registrar el dominio `.hosted.app` en la clave de reCAPTCHA Enterprise.
 
 ---
 
@@ -77,12 +77,12 @@ npx firebase-tools apphosting:secrets:set GEMINI_API_KEY
 
 _(Si el backend ya fue creado, otorgar permiso con: `npx firebase-tools apphosting:secrets:grantaccess GEMINI_API_KEY --backend habla-con-tu-mecanico`)._
 
-### Paso 4 — Configurar Firebase App Check (reCAPTCHA v3) y `apphosting.yaml`
+### Paso 4 — Configurar Firebase App Check (reCAPTCHA Enterprise) y `apphosting.yaml`
 
-1. En [Google reCAPTCHA Admin](https://www.google.com/recaptcha/admin), crear un sitio **reCAPTCHA v3** incluyendo el dominio de Firebase App Hosting (`*.hosted.app` o el dominio exacto asignado al backend) y el dominio personalizado si tendrá uno.
-2. En **Firebase Console → App Check → Apps**, seleccionar la Web App, activar **reCAPTCHA v3** y pegar la _Secret Key_ de reCAPTCHA.
+1. En [Google Cloud → Fraud Defense](https://console.cloud.google.com/security/recaptcha), crear en el mismo proyecto una clave **Web** sin casilla de verificación, incluyendo el dominio de Firebase App Hosting (`*.hosted.app` o el dominio exacto asignado al backend) y el dominio personalizado si tendrá uno.
+2. En **Firebase Console → App Check → Apps**, seleccionar la Web App, activar **reCAPTCHA Enterprise** (Fraud Defense) y pegar la clave del sitio.
 3. Actualizar los marcadores `REEMPLAZAR_CON_*` en `apphosting.yaml` con los valores públicos reales (`FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_*` y `NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY`), hacer commit y push a `main`.
-   - _Tip de despliegue inicial:_ como el subdominio exacto `<backend>--<project>.us-central1.hosted.app` se conoce al crear el backend en el Paso 5, pueden hacer el primer deploy con `FIREBASE_APP_CHECK_ENFORCE: "false"`, agregar ese dominio exacto `.hosted.app` en Google reCAPTCHA v3, rellenar `NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY` y cambiar `FIREBASE_APP_CHECK_ENFORCE` a `"true"` en el siguiente commit.
+   - _Tip de despliegue inicial:_ como el subdominio exacto `<backend>--<project>.us-central1.hosted.app` se conoce al crear el backend en el Paso 5, pueden hacer el primer deploy con `FIREBASE_APP_CHECK_ENFORCE: "false"`, agregar ese dominio exacto `.hosted.app` en la clave de reCAPTCHA Enterprise, rellenar `NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY` y cambiar `FIREBASE_APP_CHECK_ENFORCE` a `"true"` en el siguiente commit.
 
 ### Paso 5 — Crear el Backend en Firebase App Hosting
 
