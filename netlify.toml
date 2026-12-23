@@ -1,0 +1,9 @@
+# Configuración de Netlify. El adaptador de Next.js se instala solo.
+# Las variables de la app NO van aquí: las de este archivo no llegan a las funciones (/api/*).
+# Se cargan en Netlify: Project configuration > Environment variables.
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"

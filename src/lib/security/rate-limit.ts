@@ -26,6 +26,11 @@ function readPositiveIntEnv(name: string, fallback: number): number {
 /**
  * Obtiene la IP real del cliente.
  *
+ * Netlify la manda en su propio header: CLIENT_IP_HEADER=x-nf-client-connection-ip.
+ * Solo se lee si esa variable está configurada, porque en otro hosting ese header lo podría
+ * inventar el cliente. Si está configurada y el header falta, NO se usa X-Forwarded-For:
+ * todas esas peticiones comparten un mismo límite.
+ *
  * Vercel SOBRESCRIBE X-Forwarded-For con la IP real del cliente (1 entrada: TRUSTED_PROXY_HOPS=1).
  * El balanceador de Google (Firebase App Hosting / Cloud Run), en cambio, AGREGA al final de
  * X-Forwarded-For "<ip-cliente>,<ip-balanceador>" (TRUSTED_PROXY_HOPS=2). Lo que esté antes lo pudo
@@ -36,6 +41,11 @@ function readPositiveIntEnv(name: string, fallback: number): number {
  * petición para saltarse el límite.
  */
 export function getClientIp(req: NextRequest): string {
+  const platformHeader = process.env.CLIENT_IP_HEADER?.trim();
+  if (platformHeader) {
+    return req.headers.get(platformHeader)?.trim().slice(0, 64) || "desconocida";
+  }
+
   const forwarded = req.headers.get("x-forwarded-for");
   if (!forwarded) return "local";
 

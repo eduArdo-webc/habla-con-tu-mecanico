@@ -1,5 +1,7 @@
 # CLAUDE.md — Guía de contexto y despliegue para "Habla con tu Mecánico"
 
+> **Actualización (dic 2026):** el despliegue es en **Netlify, plan gratis** (ver README). Solo se usan servicios gratuitos: no propongas el plan Blaze. Los pasos de App Hosting de abajo quedan solo como referencia.
+
 Este documento deja todo preparado para continuar con la publicación a internet (GitHub + Firebase App Hosting) del MVP v1 de **Habla con tu Mecánico**.
 
 ## 1. Estado actual del repositorio
