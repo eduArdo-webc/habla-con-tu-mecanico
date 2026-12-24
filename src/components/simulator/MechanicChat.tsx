@@ -44,14 +44,17 @@ export function MechanicChat({ scenario }: { scenario: SimulatorScenarioPublic }
   } | null>(null);
 
   const bottomRef = useRef<HTMLDivElement | null>(null);
+  const alertaRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    bottomRef.current?.scrollIntoView({
+    // Una alerta de emergencia se lee desde su título; lo demás baja al último mensaje
+    const alerta = sending || evaluating || feedbackResult || error ? null : alertaRef.current;
+    (alerta ?? bottomRef.current)?.scrollIntoView({
       behavior: sinMovimiento ? "auto" : "smooth",
-      block: "nearest",
+      block: alerta ? "start" : "nearest",
     });
-  }, [messages, sending, evaluating, feedbackResult]);
+  }, [messages, sending, evaluating, feedbackResult, error]);
 
   const userQuestionCount = messages.filter((m) => m.role === "user").length;
 
@@ -191,7 +194,8 @@ export function MechanicChat({ scenario }: { scenario: SimulatorScenarioPublic }
             return (
               <div
                 key={msg.id}
-                className={`flex animate-aparecer ${isUser ? "justify-end" : "justify-start"}`}
+                ref={isEmergency && msg === messages.at(-1) ? alertaRef : undefined}
+                className={`flex animate-aparecer scroll-mt-4 ${isUser ? "justify-end" : "justify-start"}`}
               >
                 <div
                   className={

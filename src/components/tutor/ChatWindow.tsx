@@ -58,6 +58,7 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
+  const alertaRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (initialLessonSlug && getLessonBySlug(initialLessonSlug)) {
@@ -72,9 +73,11 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
 
   useEffect(() => {
     const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    bottomRef.current?.scrollIntoView({
+    // Una alerta de emergencia se lee desde su título; lo demás baja al último mensaje
+    const alerta = loading ? null : alertaRef.current;
+    (alerta ?? bottomRef.current)?.scrollIntoView({
       behavior: sinMovimiento ? "auto" : "smooth",
-      block: "nearest",
+      block: alerta ? "start" : "nearest",
     });
   }, [messages, loading]);
 
@@ -269,7 +272,8 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
               return (
                 <div
                   key={msg.id}
-                  className={`flex animate-aparecer ${isUser ? "justify-end" : "justify-start"}`}
+                  ref={isEmergency && msg === messages.at(-1) ? alertaRef : undefined}
+                  className={`flex animate-aparecer scroll-mt-4 ${isUser ? "justify-end" : "justify-start"}`}
                 >
                   <div
                     className={
