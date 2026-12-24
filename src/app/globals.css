@@ -33,8 +33,18 @@
     /* Alto de las barras fijas; sirve para que nada quede tapado */
     --alto-encabezado: 61px;
     --alto-menu: calc(61px + env(safe-area-inset-bottom));
-    /* Lugar para el sello de Netlify. 0 = sin sello (ver sección 5.11) */
-    --hueco-sello: 0px;
+    /* Lugar para el sello de Netlify, que mide 197 × 64 px abajo a la derecha. Si se apaga, poner 0px
+       en los dos (y en la regla de celular acostado) */
+    --hueco-sello: 64px;
+    --lado-sello: 0px;
+  }
+
+  /* Celular acostado: hay poco alto, así que el menú se recorre a la izquierda en vez de subir */
+  @media (min-width: 640px) and (max-width: 767px) {
+    :root {
+      --hueco-sello: 0px;
+      --lado-sello: 200px;
+    }
   }
 
   @media (min-width: 768px) {
@@ -61,7 +71,7 @@
   /* Al escribir, el campo completo queda a la vista y, en celular, arriba del menú */
   html:has(:is(input, textarea):focus) {
     scroll-padding-top: calc(var(--alto-encabezado) + 2rem);
-    scroll-padding-bottom: calc(var(--alto-menu) + var(--hueco-sello) + 6rem);
+    scroll-padding-bottom: calc(var(--alto-menu) + var(--hueco-sello) + min(6rem, 130px));
   }
 
   body {

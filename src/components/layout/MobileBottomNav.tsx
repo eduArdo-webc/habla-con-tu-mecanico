@@ -18,7 +18,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Navegación móvil"
-      className="barra-fija fixed inset-x-0 bottom-0 z-40 border-t border-borde-fuerte px-1 pb-[calc(env(safe-area-inset-bottom)+var(--hueco-sello))] md:hidden"
+      className="barra-fija fixed inset-x-0 bottom-0 z-40 border-t border-borde-fuerte pl-1 pr-[calc(0.25rem+var(--lado-sello))] pb-[calc(env(safe-area-inset-bottom)+var(--hueco-sello))] md:hidden"
     >
       <ul className="mx-auto grid max-w-md grid-cols-5">
         {MOBILE_ITEMS.map(({ href, label, icon: Icon }) => {
