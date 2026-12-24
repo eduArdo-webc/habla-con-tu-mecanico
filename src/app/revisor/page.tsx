@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { FileSearch } from "lucide-react";
 import { buildProtectedHeaders } from "@/lib/security/app-check-client";
 import type { QuoteReviewInput, QuoteReviewResponse } from "@/types/reviewer";
 import { QuoteForm } from "@/components/reviewer/QuoteForm";
 import { QuoteReport } from "@/components/reviewer/QuoteReport";
+import { AvisoServicio } from "@/components/ui/AvisoServicio";
+import { CabeceraMuro } from "@/components/ui/Muro";
 
 export default function RevisorPage() {
   const [loading, setLoading] = useState(false);
@@ -44,34 +45,20 @@ export default function RevisorPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <header className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-          <FileSearch className="h-3.5 w-3.5" aria-hidden="true" />
-          Revisor de cotizaciones · Texto o foto · Pesos mexicanos (MXN)
-        </span>
-        <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-          ¿Te están cobrando lo justo en el taller?
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-          Escribe lo que te quieren cobrar o sube una foto de la hoja de cotización indicando marca,
-          modelo y año de tu carro. Te explicamos cada concepto en español claro, rangos de
-          referencia para taller independiente y agencia, qué preguntar y señales de alerta.
-        </p>
-      </header>
+    <div className="space-y-9 md:space-y-[52px]">
+      <CabeceraMuro
+        etiqueta="Revisor de cotizaciones · Texto o foto · Pesos mexicanos (MXN)"
+        titulo="¿Te están cobrando lo justo en el taller?"
+        texto="Escribe lo que te quieren cobrar o sube una foto de la hoja de cotización indicando marca, modelo y año de tu carro. Te explicamos cada concepto en español claro, rangos de referencia para taller independiente y agencia, qué preguntar y señales de alerta."
+      />
 
-      <QuoteForm loading={loading} onSubmit={handleReview} />
+      <div className="max-w-[760px] space-y-6 md:space-y-8">
+        <QuoteForm loading={loading} onSubmit={handleReview} />
 
-      {error && (
-        <div
-          role="alert"
-          className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800"
-        >
-          {error}
-        </div>
-      )}
+        {error && <AvisoServicio>{error}</AvisoServicio>}
 
-      {result && <QuoteReport result={result} />}
+        {result && <QuoteReport result={result} />}
+      </div>
     </div>
   );
 }

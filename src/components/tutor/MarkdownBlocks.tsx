@@ -2,6 +2,9 @@ import React from "react";
 
 const SUBTITULO = "text-subtitulo font-bold text-principal-fuerte";
 
+/** Renglón corto todo en negritas, como "📋 **Tu cotización:**": la IA lo usa de subtítulo. */
+const RENGLON_EN_NEGRITAS = /^(?:\p{Extended_Pictographic}\uFE0F?\s*)?\*\*[^*]{1,60}\*\*:?$/u;
+
 function renderInlineBold(text: string): React.ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((part, idx) => {
@@ -85,7 +88,7 @@ export function MarkdownBlocks({
     flushBullets(`p-${index}`);
 
     const cleanHeading = line.replace(/^#{1,4}\s+/, "");
-    const isHeading = /^#{1,4}\s+/.test(line);
+    const isHeading = /^#{1,4}\s+/.test(line) || RENGLON_EN_NEGRITAS.test(line);
 
     if (isHeading) {
       elements.push(
