@@ -6,7 +6,7 @@ function Wheel({ cx }: { cx: number }) {
         className="motion-safe:animate-rodar"
         style={{ transformBox: "fill-box", transformOrigin: "center" }}
       >
-        <circle cx={cx} cy="196" r="20" className="fill-fondo" />
+        <circle cx={cx} cy="196" r="20" className="fill-superficie" />
         <circle cx={cx} cy="196" r="6" className="fill-principal-fuerte" />
         <path
           d={`M${cx} 180v8M${cx} 204v8M${cx - 16} 196h8M${cx + 8} 196h8`}
@@ -33,13 +33,19 @@ export function PaintedCar({ className }: { className?: string }) {
           className="fill-principal"
           d="M26 6h86a16 16 0 0 1 16 16v44a16 16 0 0 1-16 16H92l4 24-28-24H26a16 16 0 0 1-16-16V22A16 16 0 0 1 26 6Z"
         />
-        <text x="69" y="62" textAnchor="middle" className="fill-fondo font-rotulo" fontSize="50">
+        <text
+          x="69"
+          y="62"
+          textAnchor="middle"
+          className="fill-superficie font-rotulo"
+          fontSize="50"
+        >
           ¿?
         </text>
 
         {/* Carrocería */}
         <path
-          className="fill-fondo stroke-principal-fuerte"
+          className="fill-superficie stroke-principal-fuerte"
           strokeWidth="7"
           strokeLinejoin="round"
           d="M20 186v-40c0-12 7-19 20-21l98-13 46-44c5-5 11-7 18-7h110c8 0 14 2 19 8l42 43 62 6c12 1 19 8 19 20v48c0 6-4 10-10 10H30c-6 0-10-4-10-10Z"

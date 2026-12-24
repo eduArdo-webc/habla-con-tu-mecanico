@@ -17,7 +17,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-borde bg-superficie md:barra-fija">
-      <div className="mx-auto flex min-h-[60px] max-w-[65rem] items-center justify-between gap-3 px-4 md:min-h-[68px] md:px-8">
+      <div className="mx-auto flex min-h-[60px] max-w-[65rem] items-center justify-between gap-3 px-4 md:min-h-[68px] md:px-8 md:py-1">
         <Link href="/" className="flex min-h-[44px] min-w-0 items-center gap-2.5 rounded-campo">
           <LogoMark className="h-[40px] w-[40px] shrink-0 md:h-[44px] md:w-[44px]" />
           <div className="min-w-0 [overflow-wrap:anywhere]">
