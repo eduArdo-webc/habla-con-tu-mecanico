@@ -7,15 +7,15 @@ export function EmergencyAlert({ content }: { content: string }) {
   return (
     <div
       role="alert"
-      className="rounded-2xl border-2 border-red-600 bg-red-50 p-4 text-red-950 shadow-sm"
+      className="overflow-hidden rounded-panel border-2 border-peligro bg-superficie text-tinta"
     >
-      <div className="flex items-center gap-2 text-base font-extrabold text-red-800">
-        <OctagonAlert className="h-5 w-5 shrink-0 text-red-700" aria-hidden="true" />
-        <span>🛑 No manejes el carro</span>
+      <div className="flex flex-wrap items-center gap-3 bg-peligro px-4 py-3.5 text-seccion-ancha font-bold text-white">
+        <OctagonAlert className="h-[2.125rem] w-[2.125rem] shrink-0" aria-hidden="true" />
+        <span className="min-w-0 flex-1 basis-36">No manejes el carro</span>
       </div>
       {withoutPrefix && (
-        <div className="mt-2 text-slate-900">
-          <MarkdownBlocks content={withoutPrefix} />
+        <div className="px-4 pb-[18px] pt-3.5 [&>div>p:first-child]:text-subtitulo [&>div>p:first-child]:font-medium">
+          <MarkdownBlocks content={withoutPrefix} tono="peligro" />
         </div>
       )}
     </div>

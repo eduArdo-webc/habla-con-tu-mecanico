@@ -2,8 +2,10 @@
 
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { MessageCircleQuestion, ShieldAlert } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 import { ChatWindow } from "@/components/tutor/ChatWindow";
+import { CabeceraMuro } from "@/components/ui/Muro";
+import { Rueda } from "@/components/ui/Rueda";
 
 function TutorContent() {
   const searchParams = useSearchParams();
@@ -14,37 +16,38 @@ function TutorContent() {
 
 export default function TutorPage() {
   return (
-    <div className="space-y-5">
-      <header className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
-          <MessageCircleQuestion className="h-3.5 w-3.5" aria-hidden="true" />
-          Tutor IA · Vocabulario de México · Adaptado a tu lección
-        </span>
-        <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-          Resuelve tus dudas de mecánica sin tecnicismos
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-          Cuéntame qué ruido hace tu carro, qué luz prendió en el tablero o qué te dijo tu mecánico.
-          Te explico las posibilidades, qué tan urgente es y qué preguntar en el taller.
-        </p>
-        <div className="mt-4 flex items-center gap-2 text-xs text-slate-500">
-          <ShieldAlert className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
-          <span>
-            Por tu seguridad, no damos instrucciones para hacer reparaciones peligrosas en casa ni
-            diagnósticos definitivos sin revisión física.
-          </span>
-        </div>
-      </header>
-
-      <Suspense
-        fallback={
-          <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
-            Cargando Tutor IA...
+    <>
+      <CabeceraMuro
+        etiqueta="Tutor IA · Vocabulario de México · Adaptado a tu lección"
+        titulo="Resuelve tus dudas de mecánica sin tecnicismos"
+        texto="Cuéntame qué ruido hace tu carro, qué luz prendió en el tablero o qué te dijo tu mecánico. Te explico las posibilidades, qué tan urgente es y qué preguntar en el taller."
+        lateral={
+          <div className="flex max-w-[62ch] flex-wrap items-start gap-x-2.5 gap-y-1 text-apoyo">
+            <ShieldAlert className="mt-px h-5 w-5 shrink-0" aria-hidden="true" />
+            <span className="min-w-0 flex-1 basis-36">
+              Por tu seguridad, no damos instrucciones para hacer reparaciones peligrosas en casa ni
+              diagnósticos definitivos sin revisión física.
+            </span>
           </div>
         }
-      >
-        <TutorContent />
-      </Suspense>
-    </div>
+      />
+
+      {/* En celular el chat va pegado al muro, sin marco */}
+      <div className="md:mt-8">
+        <Suspense
+          fallback={
+            <div
+              role="status"
+              className="-mx-4 flex min-h-[360px] flex-wrap content-center items-center justify-center gap-2.5 bg-superficie px-4 text-center text-cuerpo font-medium text-tinta-suave md:mx-0 md:rounded-panel md:border md:border-borde"
+            >
+              <Rueda className="h-9 w-9 text-principal-fuerte" />
+              Cargando Tutor IA...
+            </div>
+          }
+        >
+          <TutorContent />
+        </Suspense>
+      </div>
+    </>
   );
 }

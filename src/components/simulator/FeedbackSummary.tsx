@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Award, RotateCcw, ArrowRight, ShieldCheck, AlertTriangle } from "lucide-react";
 import { MarkdownBlocks } from "@/components/tutor/MarkdownBlocks";
+import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
+import { Ficha } from "@/components/ui/Ficha";
 
 interface FeedbackSummaryProps {
   feedback: string;
@@ -14,64 +16,45 @@ export function FeedbackSummary({ feedback, honestyProfile, onRetry }: FeedbackS
   return (
     <section
       aria-label="Retroalimentación de tu visita simulada"
-      className="space-y-5 rounded-3xl border-2 border-blue-200 bg-white p-5 shadow-md sm:p-7"
+      className="-mx-4 space-y-6 bg-superficie px-4 py-6 md:mx-0 md:rounded-panel md:border md:border-borde md:px-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-        <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-700 text-white">
-            <Award className="h-6 w-6" aria-hidden="true" />
-          </span>
-          <div>
-            <h2 className="text-xl font-extrabold text-slate-900">
-              Retroalimentación de tu visita al taller
-            </h2>
-            <p className="text-xs text-slate-500 sm:text-sm">
-              Así te fue negociando y haciendo preguntas clave
-            </p>
-          </div>
+      <div className="flex flex-wrap items-start gap-3">
+        <Ficha icono={Award} tono="adorno" chica />
+        <div className="min-w-0 flex-1 basis-36">
+          <h2 className="text-seccion text-principal-fuerte [overflow-wrap:anywhere] md:text-seccion-ancha">
+            Retroalimentación de tu visita al taller
+          </h2>
+          <p className="mt-1 text-apoyo text-tinta-suave">
+            Así te fue negociando y haciendo preguntas clave
+          </p>
         </div>
 
         {honestyProfile && (
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
-              isHonest ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"
-            }`}
+          <EtiquetaEstado
+            tono={isHonest ? "bien" : "cuidado"}
+            icono={isHonest ? ShieldCheck : AlertTriangle}
           >
-            {isHonest ? (
-              <>
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                Era un mecánico honesto
-              </>
-            ) : (
-              <>
-                <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-                Tenía cobros inflados / extras
-              </>
-            )}
-          </span>
+            {isHonest ? "Era un mecánico honesto" : "Tenía cobros inflados / extras"}
+          </EtiquetaEstado>
         )}
       </div>
 
-      <div className="rounded-2xl bg-slate-50/80 p-4 text-slate-800 sm:p-6">
-        <MarkdownBlocks content={feedback} />
-      </div>
+      <MarkdownBlocks content={feedback} />
 
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+      {/* Relleno en px en celular: con el texto al 200 % los botones siguen cabiendo */}
+      <div className="grid grid-cols-1 gap-3 md:flex md:flex-wrap md:justify-between">
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+          className="btn-secundario gap-[8px] px-[12px] md:px-5"
         >
-          <RotateCcw className="h-4 w-4" aria-hidden="true" />
+          <RotateCcw className="h-5 w-5 shrink-0" aria-hidden="true" />
           Repetir este escenario
         </button>
 
-        <Link
-          href="/simulador"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800"
-        >
+        <Link href="/simulador" className="btn-principal gap-[8px] px-[12px] md:px-5">
           Probar otro escenario
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
         </Link>
       </div>
     </section>

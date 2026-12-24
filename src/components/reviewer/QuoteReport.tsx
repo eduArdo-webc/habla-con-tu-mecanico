@@ -1,79 +1,79 @@
-import { AlertCircle, CheckCircle2, AlertTriangle, OctagonAlert } from "lucide-react";
+import { CircleAlert } from "lucide-react";
 import type { QuoteReviewResponse } from "@/types/reviewer";
+import { Semaforo, TITULOS_SEMAFORO } from "@/components/reviewer/Semaforo";
 import { MarkdownBlocks } from "@/components/tutor/MarkdownBlocks";
 
-const SEMAPHORE_STYLES = {
-  green: {
-    bg: "border-emerald-300 bg-emerald-50 text-emerald-950",
-    badge: "bg-emerald-600 text-white",
-    label: "🟢 Precio razonable",
-    icon: CheckCircle2,
-  },
-  yellow: {
-    bg: "border-amber-300 bg-amber-50 text-amber-950",
-    badge: "bg-amber-500 text-slate-950",
-    label: "🟡 Pide más información",
-    icon: AlertTriangle,
-  },
-  red: {
-    bg: "border-red-300 bg-red-50 text-red-950",
-    badge: "bg-red-600 text-white",
-    label: "🔴 Señales claras de cobro excesivo",
-    icon: OctagonAlert,
-  },
-} as const;
+/** La línea llega como "🟢 Precio razonable: frase". Devuelve la frase, o todo el texto sin emoji si no coincide. */
+function fraseDelVeredicto(verdict: string, titulo: string): string {
+  const inicio = verdict.search(/🟢|🟡|🔴/u);
+  const texto = verdict
+    .slice(Math.max(inicio, 0))
+    .replace(/^(?:🟢|🟡|🔴)\s*/u, "")
+    .replaceAll("**", "")
+    .trim();
+  const resto = texto.slice(titulo.length);
+  if (!texto.toLowerCase().startsWith(titulo.toLowerCase()) || /^\p{L}/u.test(resto)) {
+    return verdict
+      .replace(/(?:🟢|🟡|🔴)\s*/gu, "")
+      .replaceAll("**", "")
+      .trim();
+  }
+  return resto.replace(/^[\s:.,–—-]+/u, "");
+}
+
+/** Quita del análisis el renglón "Semáforo:" y el veredicto, que ya se muestran arriba. */
+function analisisSinRepetir(markdown: string, verdict: string): string {
+  // Si hay texto antes del emoji, arriba no sale completo: se deja todo el análisis
+  if (!/^(?:\*\*)?(?:🟢|🟡|🔴)/u.test(verdict)) return markdown;
+  return markdown
+    .split("\n")
+    .filter((linea) => {
+      const texto = linea.trim();
+      return texto !== "**Semáforo:**" && texto.replace(/^[-*•\s]+/, "").trim() !== verdict;
+    })
+    .join("\n")
+    .trim();
+}
 
 export function QuoteReport({ result }: { result: QuoteReviewResponse }) {
   if (result.needsMoreInfo) {
     return (
       <section
         role="status"
-        className="rounded-3xl border-2 border-amber-300 bg-amber-50/90 p-5 shadow-sm sm:p-7"
+        className="flex flex-wrap items-start gap-3 rounded-panel border-[1.5px] border-cuidado-borde bg-cuidado-suave p-4 text-tinta md:p-6"
       >
-        <div className="flex items-start gap-3">
-          <AlertCircle className="mt-0.5 h-6 w-6 shrink-0 text-amber-700" aria-hidden="true" />
-          <div className="space-y-2">
-            <h2 className="text-lg font-extrabold text-amber-950">
-              Necesitamos un poco más de información antes de opinar
-            </h2>
-            <div className="text-slate-800">
-              <MarkdownBlocks content={result.missingInfoMessage || result.formattedMarkdown} />
-            </div>
+        <CircleAlert className="h-7 w-7 shrink-0 text-cuidado-fuerte" aria-hidden="true" />
+        <div className="min-w-0 flex-1 basis-36">
+          <h2 className="text-seccion md:text-seccion-ancha">
+            Necesitamos un poco más de información antes de opinar
+          </h2>
+          <div className="mt-2">
+            <MarkdownBlocks content={result.missingInfoMessage || result.formattedMarkdown} />
           </div>
         </div>
       </section>
     );
   }
 
-  const semConfig = result.semaphore ? SEMAPHORE_STYLES[result.semaphore] : null;
-  const SemIcon = semConfig?.icon;
+  const { semaphore, verdict, formattedMarkdown } = result;
 
   return (
     <section
       aria-label="Resultado del análisis de cotización"
-      className="space-y-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
+      className="-mx-4 space-y-6 bg-superficie px-4 py-6 md:mx-0 md:rounded-panel md:border md:border-borde md:px-6"
     >
-      {semConfig && (
-        <div className={`rounded-2xl border p-4 sm:p-5 ${semConfig.bg}`}>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold sm:text-sm ${semConfig.badge}`}
-            >
-              {SemIcon && <SemIcon className="h-4 w-4" aria-hidden="true" />}
-              {semConfig.label}
-            </span>
-          </div>
-          {result.verdict && (
-            <p className="mt-2.5 text-sm font-semibold leading-relaxed sm:text-base">
-              {result.verdict}
-            </p>
-          )}
-        </div>
+      {semaphore && (
+        <Semaforo
+          color={semaphore}
+          frase={verdict && fraseDelVeredicto(verdict, TITULOS_SEMAFORO[semaphore])}
+        />
       )}
 
-      <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-4 text-slate-800 sm:p-6">
-        <MarkdownBlocks content={result.formattedMarkdown} />
-      </div>
+      <MarkdownBlocks
+        content={
+          semaphore && verdict ? analisisSinRepetir(formattedMarkdown, verdict) : formattedMarkdown
+        }
+      />
     </section>
   );
 }

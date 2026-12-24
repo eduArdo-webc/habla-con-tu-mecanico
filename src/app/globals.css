@@ -3,17 +3,190 @@
 @tailwind utilities;
 
 @layer base {
+  /* Colores de la página (rojo verde azul). Nombrados por su uso, no por su tono. */
+  :root {
+    --fondo: 252 247 249; /* #FCF7F9 */
+    --superficie: 255 255 255; /* #FFFFFF */
+    --suave: 240 227 242; /* #F0E3F2 */
+    --tinta: 33 20 51; /* #211433 */
+    --tinta-suave: 94 79 99; /* #5E4F63 */
+    --principal: 45 28 123; /* #2D1C7B */
+    --principal-fuerte: 26 15 82; /* #1A0F52 */
+    --acento: 245 168 204; /* #F5A8CC */
+    --borde: 222 207 225; /* #DECFE1 */
+    --borde-fuerte: 131 109 138; /* #836D8A */
+    --bien: 27 122 61; /* #1B7A3D */
+    --bien-suave: 230 245 232; /* #E6F5E8 */
+    --bien-borde: 79 154 103; /* #4F9A67 */
+    --bien-fuerte: 18 84 42; /* #12542A */
+    --cuidado: 240 180 0; /* #F0B400 */
+    --cuidado-suave: 255 244 200; /* #FFF4C8 */
+    --cuidado-borde: 166 122 0; /* #A67A00 */
+    --cuidado-fuerte: 104 70 0; /* #684600 */
+    --peligro: 200 34 26; /* #C8221A */
+    --peligro-suave: 254 232 228; /* #FEE8E4 */
+    --peligro-borde: 212 87 76; /* #D4574C */
+    --peligro-fuerte: 138 20 14; /* #8A140E */
+    --apagado: 212 197 216; /* #D4C5D8 */
+    --apagado-texto: 85 72 90; /* #55485A */
+
+    /* Alto de las barras fijas; sirve para que nada quede tapado */
+    --alto-encabezado: 61px;
+    --alto-menu: calc(61px + env(safe-area-inset-bottom));
+    /* Lugar para el sello de Netlify, que mide 197 × 64 px abajo a la derecha. Si se apaga, poner 0px
+       en los dos (y en la regla de celular acostado) */
+    --hueco-sello: 64px;
+    --lado-sello: 0px;
+  }
+
+  /* Celular acostado: hay poco alto, así que el menú se recorre a la izquierda en vez de subir */
+  @media (min-width: 640px) and (max-width: 767px) {
+    :root {
+      --hueco-sello: 0px;
+      --lado-sello: 200px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      /* 69px; crece con el texto agrandado, igual que el encabezado */
+      --alto-encabezado: max(69px, calc(5.3125rem - 16px));
+      --alto-menu: 0px;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --borde: var(--borde-fuerte);
+      --tinta-suave: var(--tinta);
+    }
+  }
+
   html {
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: calc(var(--alto-encabezado) + 12px);
+    scroll-padding-bottom: calc(var(--alto-menu) + var(--hueco-sello) + 12px);
+  }
+
+  /* Al escribir, el campo completo queda a la vista y, en celular, arriba del menú */
+  html:has(:is(input, textarea):focus) {
+    scroll-padding-top: calc(var(--alto-encabezado) + 2rem);
+    scroll-padding-bottom: calc(var(--alto-menu) + var(--hueco-sello) + min(6rem, 130px));
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply bg-fondo font-texto text-tinta antialiased;
+  }
+
+  h1 {
+    @apply font-rotulo font-normal;
+    text-wrap: balance;
+  }
+
+  h2 {
+    @apply font-texto font-bold;
+    text-wrap: balance;
   }
 
   /* Foco accesible para navegación con teclado */
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-blue-700;
+    @apply outline outline-[3px] outline-offset-2 outline-principal;
+  }
+
+  /* Sobre fondos oscuros el contorno cambia para que se siga viendo */
+  .sobre-oscuro :focus-visible {
+    @apply outline-acento;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn-principal,
+  .btn-secundario,
+  .btn-discreto {
+    @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-control border-2 px-5 py-2.5 text-center text-cuerpo font-bold leading-tight transition duration-200 active:scale-[0.97] active:duration-[120ms];
+  }
+
+  .btn-principal {
+    @apply border-principal bg-principal text-white hover:border-principal-fuerte hover:bg-principal-fuerte active:border-principal-fuerte active:bg-principal-fuerte;
+  }
+
+  .btn-secundario {
+    @apply border-principal bg-superficie text-principal hover:bg-suave hover:text-principal-fuerte active:bg-suave active:text-principal-fuerte;
+  }
+
+  .btn-discreto {
+    @apply min-h-[44px] border-transparent px-3 text-principal underline decoration-2 underline-offset-[5px] hover:bg-suave active:scale-100 active:bg-suave;
+  }
+
+  /* Deshabilitado. Con aria-busy="true" el botón está trabajando y conserva su color */
+  .btn-principal:disabled:not([aria-busy="true"]),
+  .btn-secundario:disabled {
+    @apply cursor-not-allowed border-apagado bg-apagado text-apagado-texto active:scale-100;
+  }
+
+  .btn-principal[aria-busy="true"] {
+    @apply cursor-progress active:scale-100;
+  }
+
+  /* Fila que se toca: tablero, lecciones, escenarios, sugerencias e ideas */
+  .fila {
+    @apply flex flex-wrap items-start bg-superficie text-left transition-colors duration-200 hover:bg-suave focus-visible:-outline-offset-4 active:bg-suave;
+  }
+
+  .fila:active:not(:disabled) {
+    box-shadow: inset 6px 0 0 rgb(var(--principal));
+  }
+
+  .fila-flecha {
+    transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .fila:active:not(:disabled) .fila-flecha {
+    transform: translateX(4px);
+  }
+
+  .fila:disabled {
+    @apply cursor-not-allowed bg-superficie text-apagado-texto;
+  }
+
+  /* Barras fijas: sólidas por omisión, translúcidas solo si se puede */
+  .barra-fija {
+    @apply bg-superficie;
+  }
+
+  @media (prefers-reduced-transparency: no-preference) {
+    @supports (backdrop-filter: blur(1px)) {
+      .barra-fija {
+        @apply bg-superficie/[0.94] backdrop-blur-[14px];
+      }
+    }
+  }
+
+  /* Letra con sombra pintada, como en los rótulos de taller */
+  .rotulo-sombra {
+    text-shadow:
+      0.03em 0.03em 0 rgb(var(--fondo)),
+      0.06em 0.06em 0 rgb(var(--fondo));
+  }
+
+  /* Pinta el fondo de orilla a orilla sin provocar desplazamiento horizontal */
+  .muro-completo {
+    border-image: linear-gradient(var(--muro), var(--muro)) fill 0 / 0 / 0 100vw;
   }
 }

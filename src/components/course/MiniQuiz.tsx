@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, XCircle, HelpCircle, RotateCcw, ArrowRight, Award } from "lucide-react";
+import { CircleCheck, CircleX, HelpCircle, RotateCcw, ArrowRight, Award } from "lucide-react";
 import type { QuizQuestion } from "@/types/course";
 import { progressRepository } from "@/lib/storage/progress";
+import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
+import { Ficha } from "@/components/ui/Ficha";
 
 interface MiniQuizProps {
   lessonSlug: string;
@@ -68,60 +70,59 @@ export function MiniQuiz({
   const passed = currentScore >= 2;
 
   return (
-    <section
-      aria-labelledby="quiz-heading"
-      className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm sm:p-6"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
-            <HelpCircle className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <div>
-            <h2 id="quiz-heading" className="text-lg font-bold text-slate-900">
-              Mini quiz: comprueba lo aprendido
-            </h2>
-            <p className="text-xs text-slate-500 sm:text-sm">
-              Responde 3 preguntas rápidas (con 2 aciertos completas la lección)
-            </p>
-          </div>
+    <section aria-labelledby="quiz-heading" className="min-w-0 max-w-[640px]">
+      <div className="flex flex-wrap items-start gap-3">
+        <Ficha icono={HelpCircle} tono="adorno" chica />
+        <div className="min-w-0 flex-1 basis-36">
+          <h2
+            id="quiz-heading"
+            className="text-seccion text-principal-fuerte md:text-seccion-ancha"
+          >
+            Mini quiz: comprueba lo aprendido
+          </h2>
+          <p className="mt-1 text-apoyo text-tinta-suave">
+            Responde 3 preguntas rápidas (con 2 aciertos completas la lección)
+          </p>
         </div>
 
         {savedBest !== null && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-            <Award className="h-3.5 w-3.5" aria-hidden="true" />
+          <EtiquetaEstado tono={savedBest >= 2 ? "bien" : "neutra"} icono={Award}>
             Mejor puntaje: {savedBest}/{questions.length}
-          </span>
+          </EtiquetaEstado>
         )}
       </div>
 
-      <div className="mt-6 space-y-6">
+      <div className="mt-6 space-y-8">
         {questions.map((q, qIdx) => {
           const picked = selectedAnswers[q.id];
           const isCorrect = picked === q.correctIndex;
 
           return (
-            <fieldset
-              key={q.id}
-              className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5"
-            >
-              <legend className="text-sm font-bold leading-snug text-slate-900 sm:text-base">
+            <fieldset key={q.id} className="min-w-0">
+              <legend className="text-subtitulo font-bold">
                 {qIdx + 1}. {q.question}
               </legend>
 
-              <div className="mt-3 space-y-2.5">
+              <div className="mt-4 grid grid-cols-1 gap-3">
                 {q.options.map((option, optIdx) => {
                   const isPicked = picked === optIdx;
                   const isRightOption = q.correctIndex === optIdx;
 
-                  let styleClass = "border-slate-200 bg-white text-slate-800 hover:border-blue-300";
+                  let styleClass = "border-[1.5px] border-borde-fuerte bg-superficie px-3.5 py-2.5";
 
                   if (!submitted && isPicked) {
-                    styleClass = "border-blue-600 bg-blue-50 text-blue-900 ring-1 ring-blue-600";
-                  } else if (submitted && isRightOption) {
-                    styleClass = "border-emerald-500 bg-emerald-50 text-emerald-950";
-                  } else if (submitted && isPicked && !isRightOption) {
-                    styleClass = "border-red-400 bg-red-50 text-red-950";
+                    styleClass =
+                      "border-2 border-principal bg-suave px-[calc(0.875rem-0.5px)] py-[calc(0.625rem-0.5px)] font-semibold active:shadow-[inset_6px_0_0_rgb(var(--principal))]";
+                  } else if (!submitted) {
+                    // El borde de 2 px se completa hacia adentro para que nada se mueva
+                    styleClass +=
+                      " hover:border-principal hover:shadow-[inset_0_0_0_1px_rgb(var(--principal))] active:bg-suave active:shadow-[inset_6px_0_0_rgb(var(--principal))]";
+                  } else if (isRightOption) {
+                    styleClass =
+                      "border-2 border-bien bg-bien-suave px-[calc(0.875rem-0.5px)] py-[calc(0.625rem-0.5px)] font-semibold";
+                  } else if (isPicked) {
+                    styleClass =
+                      "border-2 border-peligro bg-peligro-suave px-[calc(0.875rem-0.5px)] py-[calc(0.625rem-0.5px)] font-semibold";
                   }
 
                   return (
@@ -129,19 +130,39 @@ export function MiniQuiz({
                       key={option}
                       type="button"
                       disabled={submitted}
+                      aria-pressed={isPicked}
                       onClick={() => handleSelect(q.id, optIdx)}
-                      className={`flex min-h-[46px] w-full items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition ${styleClass}`}
+                      className={`flex min-h-[50px] w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-control text-left text-cuerpo leading-snug text-tinta transition-colors duration-200 ${styleClass}`}
                     >
-                      <span>{option}</span>
-                      {submitted && isRightOption && (
-                        <CheckCircle2
-                          className="h-5 w-5 shrink-0 text-emerald-600"
+                      {submitted && isRightOption ? (
+                        <CircleCheck
+                          className="h-[1.375rem] w-[1.375rem] shrink-0 text-bien"
+                          aria-hidden="true"
+                        />
+                      ) : submitted && isPicked ? (
+                        <CircleX
+                          className="h-[1.375rem] w-[1.375rem] shrink-0 text-peligro"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <span
+                          className={`h-[1.375rem] w-[1.375rem] shrink-0 rounded-full bg-superficie ${
+                            isPicked
+                              ? "border-[7px] border-principal"
+                              : "border-2 border-borde-fuerte"
+                          }`}
                           aria-hidden="true"
                         />
                       )}
-                      {submitted && isPicked && !isRightOption && (
-                        <XCircle className="h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
-                      )}
+                      <span className="min-w-0 flex-1 basis-36">
+                        {option}
+                        {submitted && isRightOption && (
+                          <span className="sr-only">{". "}Respuesta correcta</span>
+                        )}
+                        {submitted && isPicked && !isRightOption && (
+                          <span className="sr-only">{". "}Tu respuesta, incorrecta</span>
+                        )}
+                      </span>
                     </button>
                   );
                 })}
@@ -149,10 +170,8 @@ export function MiniQuiz({
 
               {submitted && (
                 <div
-                  className={`mt-3 rounded-xl p-3 text-xs leading-relaxed sm:text-sm ${
-                    isCorrect
-                      ? "bg-emerald-100/70 text-emerald-950"
-                      : "bg-amber-100/80 text-amber-950"
+                  className={`mt-3 rounded-control px-3.5 py-3 text-cuerpo ${
+                    isCorrect ? "bg-bien-suave" : "bg-cuidado-suave"
                   }`}
                 >
                   <strong className="font-bold">
@@ -166,44 +185,44 @@ export function MiniQuiz({
         })}
       </div>
 
-      <div className="mt-6">
+      <div className="mt-8">
         {!submitted ? (
           <button
             type="button"
             disabled={!allAnswered}
             onClick={handleSubmit}
-            className="inline-flex min-h-[46px] w-full items-center justify-center rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-slate-300 sm:w-auto"
+            className="btn-principal w-full md:w-auto"
           >
             Calificar mis respuestas
           </button>
         ) : (
           <div
-            className={`rounded-2xl border p-4 sm:p-5 ${
-              passed ? "border-emerald-300 bg-emerald-50" : "border-amber-300 bg-amber-50"
-            }`}
+            className={`rounded-panel p-4 md:p-6 ${passed ? "bg-bien-suave" : "bg-cuidado-suave"}`}
           >
-            <p className="text-base font-bold text-slate-900">
+            <p className="text-subtitulo font-bold">
               {passed
                 ? `¡Muy bien! Obtuviste ${currentScore} de ${questions.length} aciertos. Lección completada.`
                 : `Obtuviste ${currentScore} de ${questions.length}. Repasa las explicaciones e inténtalo de nuevo para completar la lección.`}
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+            {/* Relleno en px en celular: con el texto al 200 % los botones siguen cabiendo en el panel */}
+            <div className="mt-4 grid grid-cols-1 gap-3 md:flex md:flex-wrap">
               <button
                 type="button"
                 onClick={handleRetry}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+                className={
+                  passed
+                    ? "btn-secundario gap-[8px] px-[12px] md:px-5"
+                    : "btn-principal gap-[8px] px-[12px] md:px-5"
+                }
               >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                <RotateCcw className="h-5 w-5 shrink-0" aria-hidden="true" />
                 Volver a intentar
               </button>
 
               {passed && nextLessonHref && (
-                <Link
-                  href={nextLessonHref}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-700 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800"
-                >
+                <Link href={nextLessonHref} className="btn-principal gap-[8px] px-[12px] md:px-5">
                   Siguiente: {nextLessonTitle}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
                 </Link>
               )}
             </div>

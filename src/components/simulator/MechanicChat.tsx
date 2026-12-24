@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Send,
-  Loader2,
-  Wrench,
   CheckCircle2,
+  ChevronRight,
   SlidersHorizontal,
   XCircle,
   Lightbulb,
@@ -16,6 +15,8 @@ import type { ChatMessage, SimulatorScenarioPublic, UserDecision } from "@/types
 import { MarkdownBlocks } from "@/components/tutor/MarkdownBlocks";
 import { EmergencyAlert } from "@/components/tutor/EmergencyAlert";
 import { FeedbackSummary } from "@/components/simulator/FeedbackSummary";
+import { AvisoServicio } from "@/components/ui/AvisoServicio";
+import { Rueda } from "@/components/ui/Rueda";
 
 const QUESTION_STARTERS = [
   "¿Me puede dar la cotización desglosada separando refacciones y mano de obra?",
@@ -43,10 +44,17 @@ export function MechanicChat({ scenario }: { scenario: SimulatorScenarioPublic }
   } | null>(null);
 
   const bottomRef = useRef<HTMLDivElement | null>(null);
+  const alertaRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [messages, sending, evaluating, feedbackResult]);
+    const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Una alerta de emergencia se lee desde su título; lo demás baja al último mensaje
+    const alerta = sending || evaluating || feedbackResult || error ? null : alertaRef.current;
+    (alerta ?? bottomRef.current)?.scrollIntoView({
+      behavior: sinMovimiento ? "auto" : "smooth",
+      block: alerta ? "start" : "nearest",
+    });
+  }, [messages, sending, evaluating, feedbackResult, error]);
 
   const userQuestionCount = messages.filter((m) => m.role === "user").length;
 
@@ -163,54 +171,50 @@ export function MechanicChat({ scenario }: { scenario: SimulatorScenarioPublic }
   }
 
   return (
-    <div className="space-y-5">
-      {/* Ficha del caso */}
-      <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
-            <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
-            {scenario.workshopType} · Atiende: {scenario.mechanicName}
-          </span>
-          <span className="text-xs font-bold text-slate-500">{scenario.carModel}</span>
-        </div>
-
-        <h1 className="mt-2.5 text-xl font-extrabold text-slate-900 sm:text-2xl">
-          {scenario.title}
-        </h1>
-        <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-          <strong className="font-semibold text-slate-900">Tu situación: </strong>
+    <div className="max-w-[760px] space-y-6 md:space-y-8">
+      {/* Situación y cotización: el dato central del caso */}
+      <section className="space-y-3 rounded-panel bg-suave p-4 text-cuerpo md:p-6">
+        <p className="max-w-[62ch]">
+          <strong className="font-bold">Tu situación: </strong>
           {scenario.symptom}
         </p>
-
-        <div className="mt-3.5 rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-800 sm:text-sm">
-          <strong className="font-bold text-slate-900">Cotización que te presentan: </strong>
+        <p className="max-w-[62ch]">
+          <strong className="font-bold">Cotización que te presentan: </strong>
           {scenario.initialQuoteSummary}
-        </div>
+        </p>
       </section>
 
-      {/* Ventana de conversación con el mecánico */}
-      <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-        <div className="max-h-[460px] min-h-[280px] space-y-4 overflow-y-auto p-4 sm:p-5">
+      {/* Conversación con el mecánico. En celular llega a las orillas de la pantalla */}
+      <section className="-mx-4 bg-superficie text-cuerpo md:mx-0 md:overflow-hidden md:rounded-panel md:border md:border-borde">
+        <div className="max-h-[460px] min-h-[280px] space-y-[22px] overflow-y-auto px-4 pb-1 pt-5 focus-visible:-outline-offset-4 md:px-6 md:pt-6">
           {messages.map((msg) => {
             const isUser = msg.role === "user";
             const isEmergency = !isUser && msg.content.trim().startsWith("🛑 No manejes el carro");
 
             return (
-              <div key={msg.id} className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
+              <div
+                key={msg.id}
+                ref={isEmergency && msg === messages.at(-1) ? alertaRef : undefined}
+                className={`flex animate-aparecer scroll-mt-4 ${isUser ? "justify-end" : "justify-start"}`}
+              >
                 <div
-                  className={`max-w-[92%] sm:max-w-[82%] ${
+                  className={
                     isUser
-                      ? "rounded-2xl rounded-br-sm bg-blue-700 px-4 py-3 text-sm text-white shadow-sm sm:text-[15px]"
+                      ? "min-w-0 max-w-[86%] rounded-burbuja rounded-br-[5px] bg-principal px-[15px] py-[11px] text-white md:max-w-[min(86%,480px)]"
                       : isEmergency
-                        ? "w-full"
-                        : "rounded-2xl rounded-bl-sm border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 shadow-sm"
-                  }`}
+                        ? "w-full min-w-0 max-w-[640px]"
+                        : "min-w-0 max-w-[86%] rounded-burbuja rounded-bl-[5px] bg-suave px-[15px] py-[11px] md:max-w-[min(86%,480px)]"
+                  }
                 >
                   {!isUser && !isEmergency && (
-                    <p className="mb-1 text-xs font-bold text-amber-800">{scenario.mechanicName}</p>
+                    <p className="mb-1 font-bold leading-[1.45] text-principal-fuerte">
+                      {scenario.mechanicName}
+                    </p>
                   )}
                   {isUser ? (
-                    <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
+                    <p className="whitespace-pre-wrap leading-[1.45] [overflow-wrap:anywhere]">
+                      {msg.content}
+                    </p>
                   ) : isEmergency ? (
                     <EmergencyAlert content={msg.content} />
                   ) : (
@@ -222,44 +226,52 @@ export function MechanicChat({ scenario }: { scenario: SimulatorScenarioPublic }
           })}
 
           {sending && (
-            <div className="flex justify-start">
-              <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
-                <Loader2 className="h-4 w-4 animate-spin text-amber-700" aria-hidden="true" />
+            <div
+              role="status"
+              className="flex min-h-9 animate-aparecer flex-wrap items-center gap-2.5 font-medium text-tinta-suave"
+            >
+              <Rueda className="h-9 w-9 text-principal-fuerte" />
+              <span className="min-w-0 flex-1 basis-36">
                 {scenario.mechanicName} está respondiendo...
-              </div>
+              </span>
             </div>
           )}
 
           {error && (
-            <div
-              role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
-            >
-              {error}
+            <div className="max-w-[640px]">
+              <AvisoServicio>{error}</AvisoServicio>
             </div>
           )}
 
-          <div ref={bottomRef} />
+          {/* El margen deja a la vista el último aviso cuando la página sube hasta aquí al decidir */}
+          <div ref={bottomRef} className="scroll-mt-[140px]" />
         </div>
 
         {/* Sugerencias e input mientras no haya terminado la simulación */}
         {!feedbackResult && (
-          <div className="border-t border-slate-200 bg-slate-50/70 p-3 sm:p-4">
-            <div className="mb-3">
-              <p className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-slate-600">
-                <Lightbulb className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
-                Ideas para preguntarle antes de decidir:
+          <>
+            <div className="border-t border-borde">
+              <p className="flex items-start gap-2 px-4 pb-2 pt-3.5 font-bold md:px-6">
+                <Lightbulb
+                  className="mt-[0.1875rem] h-5 w-5 shrink-0 text-principal"
+                  aria-hidden="true"
+                />
+                <span className="min-w-0">Ideas para preguntarle antes de decidir:</span>
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="grid gap-px border-t border-borde bg-borde md:grid-cols-2">
                 {QUESTION_STARTERS.map((q) => (
                   <button
                     key={q}
                     type="button"
                     disabled={sending || evaluating}
                     onClick={() => void handleSendMessage(q)}
-                    className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-left text-xs font-medium text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 disabled:opacity-50"
+                    className="fila group min-h-[44px] flex-nowrap items-center gap-3 px-4 py-2.5 leading-[1.4] md:px-6"
                   >
-                    {q}
+                    <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{q}</span>
+                    <ChevronRight
+                      className="fila-flecha h-5 w-5 shrink-0 text-principal group-disabled:text-apagado-texto"
+                      aria-hidden="true"
+                    />
                   </button>
                 ))}
               </div>
@@ -270,46 +282,50 @@ export function MechanicChat({ scenario }: { scenario: SimulatorScenarioPublic }
                 e.preventDefault();
                 void handleSendMessage(input);
               }}
-              className="flex items-end gap-2"
+              className="border-t border-borde px-[12px] py-2.5 md:px-5 md:py-3.5"
             >
-              <label htmlFor="sim-chat-input" className="sr-only">
-                Pregunta o responde al mecánico
-              </label>
-              <textarea
-                id="sim-chat-input"
-                rows={2}
-                maxLength={1000}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    void handleSendMessage(input);
-                  }
-                }}
-                placeholder="Hazle tus preguntas al mecánico aquí..."
-                className="min-h-[48px] flex-1 resize-none rounded-2xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-blue-600"
-              />
-              <button
-                type="submit"
-                disabled={sending || evaluating || !input.trim()}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-slate-300"
-              >
-                <Send className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden sm:inline">Preguntar</span>
-              </button>
+              <div className="flex items-end gap-[12px]">
+                <label htmlFor="sim-chat-input" className="sr-only">
+                  Pregunta o responde al mecánico
+                </label>
+                {/* Mismas medidas que el campo del tutor */}
+                <textarea
+                  id="sim-chat-input"
+                  rows={2}
+                  maxLength={1000}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      void handleSendMessage(input);
+                    }
+                  }}
+                  placeholder="Hazle tus preguntas al mecánico aquí..."
+                  className="block h-[5.9rem] min-w-0 flex-1 resize-none rounded-campo border-[1.5px] border-borde-fuerte bg-superficie px-[12px] py-2.5 leading-[1.35] text-tinta transition-colors duration-200 [overflow-wrap:anywhere] placeholder:text-tinta-suave placeholder-shown:h-auto placeholder-shown:min-h-[5.9rem] placeholder-shown:[field-sizing:content] hover:border-principal focus:border-principal md:h-[4.4rem] md:placeholder-shown:min-h-[4.4rem]"
+                />
+                <button
+                  type="submit"
+                  disabled={sending || evaluating || !input.trim()}
+                  aria-label="Enviar pregunta"
+                  className="btn-principal w-[50px] shrink-0 px-0 md:w-auto md:px-5"
+                >
+                  <Send className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <span className="hidden md:inline">Preguntar</span>
+                </button>
+              </div>
             </form>
-          </div>
+          </>
         )}
       </section>
 
       {/* Panel de decisión final para cerrar la visita y recibir retroalimentación */}
       {!feedbackResult ? (
-        <section className="rounded-3xl border border-blue-200 bg-blue-50/70 p-5 shadow-sm sm:p-6">
-          <h2 className="text-base font-extrabold text-slate-900 sm:text-lg">
+        <section>
+          <h2 className="text-seccion text-principal-fuerte [overflow-wrap:anywhere] md:text-seccion-ancha">
             Toma tu decisión como cliente para recibir retroalimentación
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-slate-700 sm:text-sm">
+          <p className="mt-2 max-w-[62ch] text-cuerpo">
             {userQuestionCount === 0
               ? "Consejo: hazle al menos 1 o 2 preguntas al mecánico arriba antes de elegir qué autorizar."
               : `Ya hiciste ${userQuestionCount} ${
@@ -318,19 +334,26 @@ export function MechanicChat({ scenario }: { scenario: SimulatorScenarioPublic }
           </p>
 
           {evaluating ? (
-            <div className="mt-4 inline-flex items-center gap-2.5 rounded-2xl bg-white px-4 py-3 text-sm font-bold text-blue-800 shadow-sm">
-              <Loader2 className="h-5 w-5 animate-spin text-blue-700" aria-hidden="true" />
-              Analizando tus preguntas y tu decisión...
+            // Flota porque la página sube al final de la plática y aquí abajo no se vería
+            <div
+              role="status"
+              className="fixed inset-x-4 bottom-[calc(var(--alto-menu)+var(--hueco-sello)+12px)] z-30 mx-auto flex max-w-md flex-wrap items-center gap-3 rounded-control border-2 border-principal bg-superficie px-4 py-3 text-cuerpo font-semibold leading-snug"
+            >
+              <Rueda className="h-6 w-6 text-principal-fuerte" />
+              <span className="min-w-0 flex-1 basis-36">
+                Analizando tus preguntas y tu decisión...
+              </span>
             </div>
           ) : (
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            // Las tres iguales a propósito: ningún color sugiere cuál conviene
+            <div className="mt-4 grid gap-3 md:grid-cols-3">
               <button
                 type="button"
                 disabled={sending}
                 onClick={() => void handleFinishDecision("accept_all")}
-                className="flex min-h-[54px] items-center justify-center gap-2 rounded-2xl border border-emerald-300 bg-white px-4 py-3 text-xs font-bold text-emerald-800 shadow-sm transition hover:bg-emerald-50 sm:text-sm"
+                className="btn-secundario gap-[8px] px-[12px]"
               >
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
                 Autorizar cotización completa
               </button>
 
@@ -338,9 +361,9 @@ export function MechanicChat({ scenario }: { scenario: SimulatorScenarioPublic }
                 type="button"
                 disabled={sending}
                 onClick={() => void handleFinishDecision("accept_partial")}
-                className="flex min-h-[54px] items-center justify-center gap-2 rounded-2xl border border-blue-300 bg-white px-4 py-3 text-xs font-bold text-blue-800 shadow-sm transition hover:bg-blue-100/60 sm:text-sm"
+                className="btn-secundario gap-[8px] px-[12px]"
               >
-                <SlidersHorizontal className="h-4 w-4 shrink-0 text-blue-700" aria-hidden="true" />
+                <SlidersHorizontal className="h-5 w-5 shrink-0" aria-hidden="true" />
                 Autorizar solo lo comprobado
               </button>
 
@@ -348,9 +371,9 @@ export function MechanicChat({ scenario }: { scenario: SimulatorScenarioPublic }
                 type="button"
                 disabled={sending}
                 onClick={() => void handleFinishDecision("reject_second_opinion")}
-                className="flex min-h-[54px] items-center justify-center gap-2 rounded-2xl border border-red-300 bg-white px-4 py-3 text-xs font-bold text-red-800 shadow-sm transition hover:bg-red-50 sm:text-sm"
+                className="btn-secundario gap-[8px] px-[12px]"
               >
-                <XCircle className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
+                <XCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
                 Rechazar y pedir 2ª opinión
               </button>
             </div>
