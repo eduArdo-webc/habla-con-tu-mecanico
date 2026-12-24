@@ -1,0 +1,58 @@
+import { useMemo } from "react";
+import { BackSide } from "three";
+import { COLOR } from "../tema.ts";
+import { unir } from "./formas.ts";
+import {
+  geometriaPiston,
+  paredDelBarreno,
+  partesCuerpo,
+  partesLiquido,
+  tapaDelCorte,
+} from "./geometrias.ts";
+import { CALIPER, PISTON } from "./medidas.ts";
+import { Pieza } from "./Pieza.tsx";
+
+type Props = {
+  /** Cuánto se recorre el cuerpo a lo largo del eje. */
+  corrimiento: number;
+  /** Distancia del centro del disco a la cara del pistón. */
+  piston: number;
+  /** true: rebanado por la mitad para ver el pistón y las balatas. false: pieza entera. */
+  corte?: boolean;
+};
+
+/** Cáliper flotante: un solo pistón, del lado del carro. Nunca gira. */
+export const Caliper: React.FC<Props> = ({ corrimiento, piston, corte = false }) => {
+  const cuerpo = useMemo(() => unir(...partesCuerpo(corte)), [corte]);
+  const tapa = useMemo(tapaDelCorte, []);
+  const barreno = useMemo(paredDelBarreno, []);
+  const liquido = useMemo(() => unir(...partesLiquido()), []);
+  const vastago = useMemo(geometriaPiston, []);
+  // Empieza un poco debajo de la tapa del corte para que no quede una rendija
+  const fondo = CALIPER.barreno.desde + corrimiento - 0.01;
+  const espalda = -piston - PISTON.largo;
+  return (
+    <>
+      <group position-x={corrimiento}>
+        <Pieza geometry={cuerpo} color={COLOR.principal} />
+        {corte ? (
+          <>
+            <Pieza geometry={tapa} color={COLOR.corte} />
+            <mesh geometry={barreno} receiveShadow>
+              <meshStandardMaterial color={COLOR.principal} roughness={0.62} side={BackSide} />
+            </mesh>
+          </>
+        ) : null}
+      </group>
+      {corte ? (
+        <Pieza
+          geometry={liquido}
+          color={COLOR.liquido}
+          position={[fondo, -0.004, 0]}
+          scale-x={espalda - fondo}
+        />
+      ) : null}
+      <Pieza geometry={vastago} color={COLOR.piston} aspereza={0.45} position-x={-piston} />
+    </>
+  );
+};

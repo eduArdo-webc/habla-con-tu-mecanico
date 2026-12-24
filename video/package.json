@@ -1,0 +1,30 @@
+{
+  "name": "video-frenos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "estudio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "revisar": "node scripts/revisar-choques.ts",
+    "prueba:maestro": "remotion render PruebaFrenos salida/prueba-frenos-maestro.mp4 --crf=10",
+    "prueba:comprimir": "node scripts/comprimir.mjs salida/prueba-frenos-maestro.mp4 salida/prueba-frenos.mp4 440"
+  },
+  "dependencies": {
+    "@fontsource-variable/asap": "5.3.1",
+    "@fontsource/lilita-one": "5.3.1",
+    "@react-three/fiber": "9.2.0",
+    "@remotion/cli": "4.0.551",
+    "@remotion/three": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "three": "0.185.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/three": "0.185.0",
+    "typescript": "5.9.3"
+  }
+}

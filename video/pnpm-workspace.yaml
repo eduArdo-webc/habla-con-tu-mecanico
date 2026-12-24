@@ -1,0 +1,7 @@
+# Proyecto aparte: con este archivo, pnpm no usa la configuración ni el lockfile de la web.
+packages:
+  - "."
+
+# El paquete ya trae su programa listo; no hace falta correr su instalador.
+allowBuilds:
+  esbuild: false
