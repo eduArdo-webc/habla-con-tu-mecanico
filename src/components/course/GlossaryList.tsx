@@ -1,5 +1,6 @@
 import { BookMarked, Info } from "lucide-react";
 import type { GlossaryItem } from "@/types/course";
+import { Ficha } from "@/components/ui/Ficha";
 
 interface GlossaryListProps {
   items: GlossaryItem[];
@@ -7,33 +8,35 @@ interface GlossaryListProps {
 
 export function GlossaryList({ items }: GlossaryListProps) {
   return (
+    // Se queda a la vista al bajar solo si la pantalla es alta y cabe entero
     <section
       aria-labelledby="glosario-heading"
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+      className="min-w-0 max-w-[640px] lg:col-start-2 lg:row-span-5 lg:row-start-2 lg:self-start lg:[@media(min-height:52.5rem)]:sticky lg:[@media(min-height:52.5rem)]:top-24"
     >
-      <div className="flex items-center gap-2.5">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
-          <BookMarked className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <div>
-          <h2 id="glosario-heading" className="text-lg font-bold text-slate-900">
+      <div className="flex flex-wrap items-start gap-3">
+        <Ficha icono={BookMarked} tono="adorno" chica />
+        <div className="min-w-0 flex-1 basis-36">
+          <h2
+            id="glosario-heading"
+            className="text-seccion text-principal-fuerte md:text-seccion-ancha"
+          >
             Glosario en español de México
           </h2>
-          <p className="text-xs text-slate-500 sm:text-sm">
+          <p className="mt-1 text-apoyo text-tinta-suave">
             Palabras que escucharás en el taller explicadas sin rodeos
           </p>
         </div>
       </div>
 
-      <dl className="mt-5 grid gap-3.5 sm:grid-cols-2">
+      <dl className="mt-3 divide-y divide-borde">
         {items.map((item) => (
-          <div key={item.term} className="rounded-xl border border-slate-100 bg-slate-50/80 p-4">
-            <dt className="text-sm font-bold text-slate-900 sm:text-base">{item.term}</dt>
-            <dd className="mt-1.5 text-sm leading-relaxed text-slate-700">{item.definition}</dd>
+          <div key={item.term} className="py-3 last:pb-0">
+            <dt className="text-cuerpo font-bold">{item.term}</dt>
+            <dd className="mt-1 text-apoyo">{item.definition}</dd>
             {item.avoidConfusionWith && (
-              <p className="mt-2 flex items-start gap-1.5 text-xs text-slate-500">
-                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600" aria-hidden="true" />
-                <span>{item.avoidConfusionWith}</span>
+              <p className="mt-2 flex items-start gap-2 text-apoyo text-tinta-suave">
+                <Info className="mt-px h-5 w-5 shrink-0" aria-hidden="true" />
+                <span className="min-w-0">{item.avoidConfusionWith}</span>
               </p>
             )}
           </div>
