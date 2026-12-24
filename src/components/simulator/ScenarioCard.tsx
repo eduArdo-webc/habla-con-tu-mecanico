@@ -5,40 +5,19 @@ import {
   BatteryCharging,
   Car,
   AlertTriangle,
-  CheckCircle2,
-  ArrowRight,
+  CircleCheck,
+  ChevronRight,
 } from "lucide-react";
 import type { ScenarioCategory, SimulatorScenarioPublic } from "@/types/simulator";
+import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
+import { Ficha } from "@/components/ui/Ficha";
 
-const CATEGORY_META: Record<
-  ScenarioCategory,
-  { label: string; icon: typeof Wrench; badgeClass: string }
-> = {
-  frenos: {
-    label: "Frenos",
-    icon: Disc,
-    badgeClass: "bg-red-50 text-red-700 border-red-200",
-  },
-  afinacion: {
-    label: "Afinación",
-    icon: Wrench,
-    badgeClass: "bg-blue-50 text-blue-700 border-blue-200",
-  },
-  bateria: {
-    label: "Batería",
-    icon: BatteryCharging,
-    badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
-  },
-  suspension: {
-    label: "Suspensión",
-    icon: Car,
-    badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
-  },
-  "check-engine": {
-    label: "Check Engine",
-    icon: AlertTriangle,
-    badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  },
+const CATEGORY_META: Record<ScenarioCategory, { label: string; icon: typeof Wrench }> = {
+  frenos: { label: "Frenos", icon: Disc },
+  afinacion: { label: "Afinación", icon: Wrench },
+  bateria: { label: "Batería", icon: BatteryCharging },
+  suspension: { label: "Suspensión", icon: Car },
+  "check-engine": { label: "Check Engine", icon: AlertTriangle },
 };
 
 interface ScenarioCardProps {
@@ -46,56 +25,45 @@ interface ScenarioCardProps {
   completed?: boolean;
 }
 
+/** Una fila del tablero del simulador. En dos columnas, la que queda sola va a lo ancho. */
 export function ScenarioCard({ scenario, completed }: ScenarioCardProps) {
   const meta = CATEGORY_META[scenario.category];
-  const Icon = meta.icon;
 
   return (
     <Link
       href={`/simulador/${scenario.id}`}
-      className={`group flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:p-6 ${
-        completed
-          ? "border-emerald-200 hover:border-emerald-400"
-          : "border-slate-200 hover:border-blue-300"
-      }`}
+      className="fila content-start gap-x-3.5 px-4 py-[18px] focus-visible:rounded-[14px] md:p-6 md:last:odd:col-span-2"
     >
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-bold ${meta.badgeClass}`}
-          >
-            <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+      <Ficha icono={meta.icon} tono="adorno" />
+      <div className="min-w-0 flex-1 basis-36">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+          <p className="text-apoyo text-tinta-suave">
             {meta.label} · {scenario.difficulty}
-          </span>
-
+          </p>
           {completed && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <EtiquetaEstado tono="bien" icono={CircleCheck}>
               Practicado
-            </span>
+            </EtiquetaEstado>
           )}
         </div>
-
-        <h2 className="mt-3.5 text-lg font-bold text-slate-900 group-hover:text-blue-700">
-          {scenario.title}
-        </h2>
-        <p className="mt-1 text-xs font-semibold text-slate-500">
+        <h2 className="mt-1.5 text-fila text-principal-fuerte">{scenario.title}</h2>
+        <p className="mt-0.5 text-apoyo text-tinta-suave">
           {scenario.carModel} · {scenario.workshopType}
         </p>
-        <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{scenario.symptom}</p>
-
-        <div className="mt-3.5 rounded-xl bg-slate-50 p-3 text-xs text-slate-700">
-          <strong className="font-bold text-slate-900">Cotización inicial: </strong>
-          {scenario.initialQuoteSummary}
-        </div>
       </div>
 
-      <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-blue-700">
-        {completed ? "Volver a practicar" : "Entrar al taller"}
-        <ArrowRight
-          className="h-4 w-4 transition-transform group-hover:translate-x-1"
-          aria-hidden="true"
-        />
+      <div className="mt-2.5 min-w-0 basis-full lg:pl-[3.875rem]">
+        <p className="max-w-[62ch] text-cuerpo">{scenario.symptom}</p>
+        <div className="mt-3 border-t border-borde pt-3 text-apoyo">
+          <p className="max-w-[62ch]">
+            <strong className="font-bold">Cotización inicial: </strong>
+            {scenario.initialQuoteSummary}
+          </p>
+        </div>
+        <span className="mt-2 flex min-h-7 items-center justify-between gap-2 text-cuerpo font-bold text-principal lg:justify-start">
+          <span className="min-w-0">{completed ? "Volver a practicar" : "Entrar al taller"}</span>
+          <ChevronRight className="fila-flecha h-5 w-5 shrink-0" aria-hidden="true" />
+        </span>
       </div>
     </Link>
   );
