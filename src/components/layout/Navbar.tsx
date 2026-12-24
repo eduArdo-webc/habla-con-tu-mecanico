@@ -16,19 +16,24 @@ export function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sobre-oscuro sticky top-0 z-40 bg-principal text-white">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5 rounded-lg py-1 pr-2">
-          <LogoMark className="h-11 w-11 shrink-0" />
-          <div className="leading-tight">
-            <span className="block font-rotulo text-lg leading-tight sm:text-xl">
+    <header className="sticky top-0 z-40 border-b border-borde bg-superficie md:barra-fija">
+      <div className="mx-auto flex min-h-[60px] max-w-[65rem] items-center justify-between gap-3 px-4 md:min-h-[68px] md:px-8">
+        <Link href="/" className="flex min-h-[44px] min-w-0 items-center gap-2.5 rounded-campo">
+          <LogoMark className="h-[40px] w-[40px] shrink-0 md:h-[44px] md:w-[44px]" />
+          <div className="min-w-0 [overflow-wrap:anywhere]">
+            <span className="block font-rotulo text-marca text-principal-fuerte">
               Habla con tu Mecánico
             </span>
-            <span className="block text-xs text-suave">Guía clara para tu carro en México</span>
+            <span className="block text-nota text-tinta-suave">
+              Guía clara para tu carro en México
+            </span>
           </div>
         </Link>
 
-        <nav aria-label="Navegación principal" className="hidden items-center gap-1 md:flex">
+        <nav
+          aria-label="Navegación principal"
+          className="hidden flex-wrap items-center gap-0.5 md:flex lg:gap-1"
+        >
           {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
             const isActive = pathname === href || pathname.startsWith(`${href}/`);
             return (
@@ -36,11 +41,16 @@ export function Navbar() {
                 key={href}
                 href={href}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex min-h-[44px] items-center gap-2 rounded-lg px-3.5 py-2 text-base font-semibold transition-colors ${
-                  isActive ? "bg-acento text-tinta" : "text-white hover:bg-principal-fuerte"
+                className={`flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-campo px-2.5 text-[1rem] font-semibold transition-colors duration-200 lg:gap-2 lg:px-3.5 lg:text-cuerpo ${
+                  isActive
+                    ? "bg-principal-fuerte text-white"
+                    : "text-tinta hover:bg-suave active:bg-suave"
                 }`}
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
+                <Icon
+                  className={`h-[1.125rem] w-[1.125rem] shrink-0 lg:h-5 lg:w-5 ${isActive ? "text-acento" : ""}`}
+                  aria-hidden="true"
+                />
                 {label}
               </Link>
             );

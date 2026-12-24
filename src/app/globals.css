@@ -39,7 +39,8 @@
 
   @media (min-width: 768px) {
     :root {
-      --alto-encabezado: 69px;
+      /* 69px; crece con el texto agrandado, igual que el encabezado */
+      --alto-encabezado: max(69px, calc(4.8125rem - 8px));
       --alto-menu: 0px;
     }
   }
