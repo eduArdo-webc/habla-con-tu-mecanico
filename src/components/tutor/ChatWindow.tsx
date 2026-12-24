@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Send, BookOpen, Sparkles, Loader2, Trash2, MessageCircleQuestion } from "lucide-react";
+import { ChevronDown, ChevronRight, Send, Trash2 } from "lucide-react";
 import { ALL_LESSONS, getLessonBySlug } from "@/lib/course/lessons";
 import { progressRepository } from "@/lib/storage/progress";
 import { buildProtectedHeaders } from "@/lib/security/app-check-client";
 import type { ChatMessage } from "@/types/simulator";
 import { MarkdownBlocks } from "@/components/tutor/MarkdownBlocks";
 import { EmergencyAlert } from "@/components/tutor/EmergencyAlert";
+import { LogoMark } from "@/components/layout/LogoMark";
+import { AvisoServicio } from "@/components/ui/AvisoServicio";
+import { Rueda } from "@/components/ui/Rueda";
 
 const GENERAL_SUGGESTIONS = [
   "Mi carro hace un chillido agudo al frenar, ¿qué puede ser?",
@@ -141,19 +144,29 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
   }
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-      {/* Barra superior de contexto de lección */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/90 px-4 py-3 sm:px-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <BookOpen className="h-4 w-4 shrink-0 text-blue-700" aria-hidden="true" />
-          <label htmlFor="tutor-lesson-select" className="text-xs font-bold text-slate-700">
-            Contexto de lección:
-          </label>
+    // En celular llega a las orillas: de la pantalla en /tutor y del panel en la lección
+    <div
+      className={`-mx-4 bg-superficie text-cuerpo md:mx-0 md:overflow-hidden md:border md:border-borde ${
+        compact
+          ? "md:rounded-control"
+          : "md:rounded-panel lg:grid lg:grid-cols-[320px_minmax(0,1fr)]"
+      }`}
+    >
+      {/* Contexto de lección: arriba y, en el tutor de computadora, a la izquierda */}
+      <div
+        className={`border-b border-borde px-4 py-3.5 md:px-5 md:py-4 ${
+          compact ? "" : "lg:border-b-0 lg:border-r lg:bg-fondo lg:py-5"
+        }`}
+      >
+        <label htmlFor="tutor-lesson-select" className="mb-1.5 block font-bold">
+          Contexto de lección:
+        </label>
+        <div className="relative">
           <select
             id="tutor-lesson-select"
             value={selectedSlug}
             onChange={(e) => setSelectedSlug(e.target.value)}
-            className="min-h-[38px] rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 sm:text-sm"
+            className="block min-h-[48px] w-full appearance-none truncate rounded-campo border-[1.5px] border-borde-fuerte bg-superficie py-2.5 pl-3 pr-9 font-medium leading-snug text-tinta transition-colors duration-200 hover:border-principal focus:border-principal"
           >
             <option value="">Consulta general de mecánica</option>
             {ALL_LESSONS.map((lesson) => (
@@ -162,6 +175,10 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
               </option>
             ))}
           </select>
+          <ChevronDown
+            className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-principal"
+            aria-hidden="true"
+          />
         </div>
 
         {messages.length > 0 && (
@@ -171,150 +188,164 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
               setMessages([]);
               setError(null);
             }}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl px-2.5 py-1 text-xs font-semibold text-slate-500 transition hover:bg-slate-200/70 hover:text-slate-800"
+            className="btn-discreto -ml-[11px] mt-2"
           >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <Trash2 className="h-5 w-5 shrink-0" aria-hidden="true" />
             Limpiar chat
           </button>
         )}
       </div>
 
-      {/* Área de mensajes */}
-      <div
-        className={`space-y-4 overflow-y-auto p-4 sm:p-5 ${
-          compact ? "max-h-[420px] min-h-[280px]" : "max-h-[540px] min-h-[360px]"
-        }`}
-      >
-        {messages.length === 0 ? (
-          <div className="space-y-4 py-2">
-            <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50/60 p-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-700 text-white">
-                <MessageCircleQuestion className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div className="text-sm leading-relaxed text-slate-700">
-                <p className="font-bold text-slate-900">
-                  ¡Hola! Soy tu Tutor de mecánica en español claro.
-                </p>
-                <p className="mt-1">
-                  {activeLesson ? (
-                    <>
-                      Veo que estás en la{" "}
-                      <strong className="font-semibold text-blue-800">
-                        Lección {activeLesson.order}: {activeLesson.title}
-                      </strong>
-                      . Pregúntame cualquier término, síntoma o duda antes de ir al taller.
-                    </>
-                  ) : (
-                    <>
-                      Pregúntame sobre ruidos, testigos del tablero o qué pedir en el taller. No uso
-                      palabras complicadas.
-                    </>
-                  )}
-                </p>
-              </div>
-            </div>
-
-            <div>
-              <p className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
-                <Sparkles className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
-                Preguntas sugeridas para empezar
-              </p>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {suggestions.map((suggestion) => (
-                  <button
-                    key={suggestion}
-                    type="button"
-                    onClick={() => void sendQuestion(suggestion)}
-                    className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 text-left text-xs font-medium leading-snug text-slate-800 transition hover:border-blue-300 hover:bg-blue-50/50 sm:text-sm"
-                  >
-                    &ldquo;{suggestion}&rdquo;
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        ) : (
-          messages.map((msg) => {
-            const isUser = msg.role === "user";
-            const isEmergency = !isUser && msg.content.trim().startsWith("🛑 No manejes el carro");
-
-            return (
-              <div key={msg.id} className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
-                <div
-                  className={`max-w-[92%] sm:max-w-[82%] ${
-                    isUser
-                      ? "rounded-2xl rounded-br-sm bg-blue-700 px-4 py-3 text-sm text-white shadow-sm sm:text-[15px]"
-                      : isEmergency
-                        ? "w-full"
-                        : "rounded-2xl rounded-bl-sm border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 shadow-sm"
-                  }`}
-                >
-                  {isUser ? (
-                    <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
-                  ) : isEmergency ? (
-                    <EmergencyAlert content={msg.content} />
-                  ) : (
-                    <MarkdownBlocks content={msg.content} />
-                  )}
+      <div className="min-w-0">
+        {/* Área de mensajes */}
+        <div
+          className={`space-y-[22px] overflow-y-auto px-4 pb-1 pt-5 focus-visible:-outline-offset-4 md:px-6 md:pt-6 ${
+            compact ? "max-h-[420px] min-h-[280px]" : "max-h-[540px] min-h-[360px] lg:px-8 lg:pt-7"
+          }`}
+        >
+          {messages.length === 0 ? (
+            <div className="space-y-[22px]">
+              <div className="flex flex-wrap items-start gap-2.5">
+                <LogoMark className="h-9 w-9 shrink-0" />
+                <div className="min-w-0 flex-1 basis-36">
+                  <p className="text-subtitulo font-bold">
+                    ¡Hola! Soy tu Tutor de mecánica en español claro.
+                  </p>
+                  <p className="mt-1 max-w-[62ch]">
+                    {activeLesson ? (
+                      <>
+                        Veo que estás en la{" "}
+                        <strong className="font-bold">
+                          Lección {activeLesson.order}: {activeLesson.title}
+                        </strong>
+                        . Pregúntame cualquier término, síntoma o duda antes de ir al taller.
+                      </>
+                    ) : (
+                      <>
+                        Pregúntame sobre ruidos, testigos del tablero o qué pedir en el taller. No
+                        uso palabras complicadas.
+                      </>
+                    )}
+                  </p>
                 </div>
               </div>
-            );
-          })
-        )}
 
-        {loading && (
-          <div className="flex justify-start">
-            <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-600">
-              <Loader2 className="h-4 w-4 animate-spin text-blue-700" aria-hidden="true" />
-              Explicando en palabras sencillas...
+              <div>
+                <p className="mb-2 font-bold">Preguntas sugeridas para empezar</p>
+                <div
+                  className={`grid gap-px border-y border-borde bg-borde ${
+                    compact ? "" : "md:grid-cols-2"
+                  }`}
+                >
+                  {suggestions.map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      type="button"
+                      onClick={() => void sendQuestion(suggestion)}
+                      className="fila min-h-[52px] flex-nowrap items-center gap-3 px-2 py-2.5 leading-[1.4] md:px-3"
+                    >
+                      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                        &ldquo;{suggestion}&rdquo;
+                      </span>
+                      <ChevronRight
+                        className="fila-flecha h-5 w-5 shrink-0 text-principal"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
-        )}
+          ) : (
+            messages.map((msg) => {
+              const isUser = msg.role === "user";
+              const isEmergency =
+                !isUser && msg.content.trim().startsWith("🛑 No manejes el carro");
 
-        {error && (
-          <div
-            role="alert"
-            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
-          >
-            {error}
-          </div>
-        )}
+              return (
+                <div
+                  key={msg.id}
+                  className={`flex animate-aparecer ${isUser ? "justify-end" : "justify-start"}`}
+                >
+                  <div
+                    className={
+                      isUser
+                        ? "min-w-0 max-w-[86%] rounded-burbuja rounded-br-[5px] bg-principal px-[15px] py-[11px] text-white md:max-w-[min(86%,480px)]"
+                        : "w-full min-w-0 max-w-[640px]"
+                    }
+                  >
+                    {isUser ? (
+                      <p className="whitespace-pre-wrap leading-[1.45] [overflow-wrap:anywhere]">
+                        {msg.content}
+                      </p>
+                    ) : isEmergency ? (
+                      <EmergencyAlert content={msg.content} />
+                    ) : (
+                      <MarkdownBlocks content={msg.content} />
+                    )}
+                  </div>
+                </div>
+              );
+            })
+          )}
 
-        <div ref={bottomRef} />
-      </div>
+          {loading && (
+            <div
+              role="status"
+              className="flex min-h-9 animate-aparecer flex-wrap items-center gap-2.5 font-medium text-tinta-suave"
+            >
+              <Rueda className="h-9 w-9 text-principal-fuerte" />
+              <span className="min-w-0 flex-1 basis-36">Explicando en palabras sencillas...</span>
+            </div>
+          )}
 
-      {/* Formulario de entrada (16px para evitar zoom automático en móviles) */}
-      <form onSubmit={handleSubmit} className="border-t border-slate-200 bg-white p-3 sm:p-4">
-        <div className="flex items-end gap-2">
-          <label htmlFor="tutor-chat-input" className="sr-only">
-            Escribe tu duda de mecánica
-          </label>
-          <textarea
-            id="tutor-chat-input"
-            rows={2}
-            maxLength={1200}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                void sendQuestion(input);
-              }
-            }}
-            placeholder="Escribe tu duda (ej. ¿Qué significa si huele a gasolina o rechina al frenar?)"
-            className="min-h-[48px] flex-1 resize-none rounded-2xl border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-blue-600"
-          />
-          <button
-            type="submit"
-            disabled={loading || !input.trim()}
-            aria-label="Enviar pregunta"
-            className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-2 rounded-2xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-slate-300"
-          >
-            <Send className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Preguntar</span>
-          </button>
+          {error && (
+            <div className="max-w-[640px]">
+              <AvisoServicio>{error}</AvisoServicio>
+            </div>
+          )}
+
+          <div ref={bottomRef} />
         </div>
-      </form>
+
+        {/* Formulario de entrada (más de 16px para evitar zoom automático en móviles) */}
+        <form
+          onSubmit={handleSubmit}
+          className="border-t border-borde px-[12px] py-2.5 md:px-5 md:py-3.5"
+        >
+          <div className="flex items-end gap-[12px]">
+            <label htmlFor="tutor-chat-input" className="sr-only">
+              Escribe tu duda de mecánica
+            </label>
+            {/* Vacío, crece con la letra agrandada para que el ejemplo se lea completo. El relleno va en
+                px para dejarle más lugar */}
+            <textarea
+              id="tutor-chat-input"
+              rows={2}
+              maxLength={1200}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  void sendQuestion(input);
+                }
+              }}
+              placeholder="Escribe tu duda (ej. ¿Qué significa si huele a gasolina o rechina al frenar?)"
+              className="block h-[5.9rem] min-w-0 flex-1 resize-none rounded-campo border-[1.5px] border-borde-fuerte bg-superficie px-[12px] py-2.5 leading-[1.35] text-tinta transition-colors duration-200 [overflow-wrap:anywhere] placeholder:text-tinta-suave placeholder-shown:h-auto placeholder-shown:min-h-[5.9rem] placeholder-shown:[field-sizing:content] hover:border-principal focus:border-principal md:h-[4.4rem] md:placeholder-shown:min-h-[4.4rem]"
+            />
+            <button
+              type="submit"
+              disabled={loading || !input.trim()}
+              aria-label="Enviar pregunta"
+              className="btn-principal w-[50px] shrink-0 px-0 md:w-auto md:px-5"
+            >
+              <Send className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="hidden md:inline">Preguntar</span>
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }
