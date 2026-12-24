@@ -1,11 +1,13 @@
 import React from "react";
 
+const SUBTITULO = "text-subtitulo font-bold text-principal-fuerte";
+
 function renderInlineBold(text: string): React.ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((part, idx) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
-        <strong key={idx} className="font-bold text-slate-950">
+        <strong key={idx} className="font-bold">
           {part.slice(2, -2)}
         </strong>
       );
@@ -14,7 +16,14 @@ function renderInlineBold(text: string): React.ReactNode[] {
   });
 }
 
-export function MarkdownBlocks({ content }: { content: string }) {
+export function MarkdownBlocks({
+  content,
+  tono = "normal",
+}: {
+  content: string;
+  /** "peligro" pinta de rojo las viñetas, para el aviso de emergencia. */
+  tono?: "normal" | "peligro";
+}) {
   const lines = content.replace(/\r\n/g, "\n").split("\n");
   const elements: React.ReactNode[] = [];
   let bulletBuffer: string[] = [];
@@ -22,14 +31,16 @@ export function MarkdownBlocks({ content }: { content: string }) {
   const flushBullets = (keyPrefix: string) => {
     if (bulletBuffer.length === 0) return;
     elements.push(
-      <ul key={`${keyPrefix}-ul`} className="my-2 space-y-1.5 pl-1">
+      <ul key={`${keyPrefix}-ul`} className="space-y-2 pl-0.5">
         {bulletBuffer.map((item, idx) => (
-          <li key={idx} className="flex items-start gap-2 text-sm leading-relaxed sm:text-[15px]">
+          <li key={idx} className="flex items-start gap-2.5 text-cuerpo">
             <span
-              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-700"
+              className={`mt-[0.62em] h-[7px] w-[7px] shrink-0 rounded-[2px] ${
+                tono === "peligro" ? "bg-peligro" : "bg-principal"
+              }`}
               aria-hidden="true"
             />
-            <span>{renderInlineBold(item)}</span>
+            <span className="min-w-0">{renderInlineBold(item)}</span>
           </li>
         ))}
       </ul>
@@ -53,13 +64,19 @@ export function MarkdownBlocks({ content }: { content: string }) {
     const numberedMatch = line.match(/^(\d+\.)\s+(.*)$/);
     if (numberedMatch) {
       flushBullets(`num-${index}`);
+      // "1. **Todo en negritas**" es un subtítulo; los demás son renglones de una lista
+      if (/^\*\*[^*]+\*\*$/.test(numberedMatch[2])) {
+        elements.push(
+          <h3 key={`num-line-${index}`} className={SUBTITULO}>
+            {numberedMatch[1]} {renderInlineBold(numberedMatch[2])}
+          </h3>
+        );
+        return;
+      }
       elements.push(
-        <div
-          key={`num-line-${index}`}
-          className="my-1.5 flex items-start gap-2 text-sm leading-relaxed sm:text-[15px]"
-        >
-          <span className="font-bold text-blue-800">{numberedMatch[1]}</span>
-          <span>{renderInlineBold(numberedMatch[2])}</span>
+        <div key={`num-line-${index}`} className="flex items-start gap-2 text-cuerpo">
+          <span className="shrink-0 font-bold text-principal-fuerte">{numberedMatch[1]}</span>
+          <span className="min-w-0">{renderInlineBold(numberedMatch[2])}</span>
         </div>
       );
       return;
@@ -72,13 +89,13 @@ export function MarkdownBlocks({ content }: { content: string }) {
 
     if (isHeading) {
       elements.push(
-        <h3 key={`h-${index}`} className="mt-3 text-base font-bold text-slate-950">
+        <h3 key={`h-${index}`} className={SUBTITULO}>
           {renderInlineBold(cleanHeading)}
         </h3>
       );
     } else {
       elements.push(
-        <p key={`p-${index}`} className="my-1.5 text-sm leading-relaxed sm:text-[15px]">
+        <p key={`p-${index}`} className="text-cuerpo">
           {renderInlineBold(line)}
         </p>
       );
@@ -87,5 +104,9 @@ export function MarkdownBlocks({ content }: { content: string }) {
 
   flushBullets("final");
 
-  return <div className="space-y-1">{elements}</div>;
+  return (
+    <div className="min-w-0 max-w-[62ch] [overflow-wrap:anywhere] [&>*+*]:mt-3 [&>*+h3]:mt-4 [&>h3+*]:mt-2">
+      {elements}
+    </div>
+  );
 }
