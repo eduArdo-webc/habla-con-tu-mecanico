@@ -60,6 +60,7 @@
 
   /* Al escribir, el campo completo queda a la vista y, en celular, arriba del menú */
   html:has(:is(input, textarea):focus) {
+    scroll-padding-top: calc(var(--alto-encabezado) + 2rem);
     scroll-padding-bottom: calc(var(--alto-menu) + var(--hueco-sello) + 6rem);
   }
 

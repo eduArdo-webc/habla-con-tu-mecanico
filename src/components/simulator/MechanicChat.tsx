@@ -46,7 +46,11 @@ export function MechanicChat({ scenario }: { scenario: SimulatorScenarioPublic }
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    bottomRef.current?.scrollIntoView({
+      behavior: sinMovimiento ? "auto" : "smooth",
+      block: "nearest",
+    });
   }, [messages, sending, evaluating, feedbackResult]);
 
   const userQuestionCount = messages.filter((m) => m.role === "user").length;

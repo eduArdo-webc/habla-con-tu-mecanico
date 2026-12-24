@@ -71,7 +71,11 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
   }, [initialLessonSlug]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    bottomRef.current?.scrollIntoView({
+      behavior: sinMovimiento ? "auto" : "smooth",
+      block: "nearest",
+    });
   }, [messages, loading]);
 
   const activeLesson = selectedSlug ? getLessonBySlug(selectedSlug) : undefined;
