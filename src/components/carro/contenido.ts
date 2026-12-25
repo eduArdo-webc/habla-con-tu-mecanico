@@ -186,8 +186,8 @@ export const SISTEMAS: { [S in SistemaId]: SistemaDelCarro<PiezasDe[S]> } = {
       },
       {
         id: "marcha",
-        nombre: "Motor de arranque",
-        // aprobado; fuente: https://www.motor.es/que-es/motor-arranque
+        nombre: "Marcha",
+        // aprobado; fuentes: https://www.motor.es/que-es/motor-arranque y, para el nombre, https://www.adn40.mx/es-tendencia/como-diferenciar-una-falla-la-bateria-o-la-marcha-mi-automovil/
         queHace: "Usa la energía de la batería para hacer girar el motor y que encienda.",
         pregunta: SISTEMA_Y_ESPERA,
         seVe: { desde: -65, hasta: 60, mejor: 0, elevacion: 30 },
