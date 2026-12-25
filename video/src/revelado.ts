@@ -1,5 +1,5 @@
 import type { GLProps } from "@react-three/fiber";
-import { getRemotionEnvironment } from "remotion";
+import { getInputProps, getRemotionEnvironment } from "remotion";
 import {
   AdditiveBlending,
   Camera,
@@ -11,13 +11,34 @@ import {
   ShaderMaterial,
   WebGLRenderer,
   WebGLRenderTarget,
+  type Object3D,
   type WebGLRendererParameters,
 } from "three";
-import { camara, encuadrar } from "./camara.ts";
-import { acomodarLuces } from "./luces.ts";
+import { camara, mirar, type Vista } from "./camara.ts";
+import { acomodarLuces, type Sombra } from "./luces.ts";
 
-/** Veces que se dibuja cada cuadro antes de promediar. En el estudio son menos para que responda rápido. */
-const PASADAS = getRemotionEnvironment().isRendering ? 48 : 6;
+/** Veces que se dibuja cada cuadro antes de promediar. En el estudio y en los borradores son menos. */
+const PASADAS = Number(getInputProps().pasadas ?? (getRemotionEnvironment().isRendering ? 48 : 6));
+
+/**
+ * En qué pasadas aparece algo: de `desde` a `hasta`, entre 0 y 1. Lo que sale en la mitad de las
+ * pasadas se ve a la mitad; así se funden piezas y tomas completas con sombras correctas.
+ */
+export type Parte = { desde: number; hasta: number };
+export type DatosToma = Parte & { vista: Vista; sombra: Sombra };
+
+const sale = ({ desde, hasta }: Parte, turno: number) => turno >= desde && turno < hasta;
+
+/** Resumen de todo lo que cambia la imagen; si no cambió, no hace falta volver a dibujar. */
+const resumir = (escena: Object3D, tomas: Object3D[]) => {
+  const datos: unknown[] = tomas.map((toma) => toma.userData.toma);
+  escena.updateMatrixWorld();
+  escena.traverse((objeto) => {
+    if (objeto.userData.parte) datos.push(objeto.userData.parte);
+    if (objeto instanceof Mesh) datos.push(objeto.geometry.uuid, objeto.matrixWorld.elements);
+  });
+  return JSON.stringify(datos);
+};
 
 const lamina = (imagen: WebGLRenderTarget, salida: string, sumando: boolean) => {
   const material = new ShaderMaterial({
@@ -38,7 +59,7 @@ const lamina = (imagen: WebGLRenderTarget, salida: string, sumando: boolean) => 
 
 /**
  * Dibujante que promedia muchas pasadas por cuadro, cada una con las luces y el
- * encuadre movidos menos de un pixel. No depende del reloj: el mismo cuadro sale siempre igual.
+ * encuadre movidos menos de un pixel. Cada pasada muestra una sola toma. No depende del reloj: el mismo cuadro sale siempre igual.
  */
 export const crearDibujante = ((opciones: WebGLRendererParameters) => {
   const dibujante = new WebGLRenderer({
@@ -61,16 +82,34 @@ export const crearDibujante = ((opciones: WebGLRendererParameters) => {
   );
   const nada = new Camera();
 
+  let anterior = "";
+
   dibujante.render = (escena, vista) => {
     if (!(escena instanceof Scene) || vista !== camara) return dibujar(escena, vista);
     const { width, height } = dibujante.domElement;
+    const tomas: Object3D[] = [];
+    const fundidos: Object3D[] = [];
+    escena.traverse((objeto) => {
+      if (objeto.userData.toma) tomas.push(objeto);
+      if (objeto.userData.parte) fundidos.push(objeto);
+    });
+    const actual = resumir(escena, tomas) + width + height;
+    if (actual === anterior) return;
+    anterior = actual;
     pasada.setSize(width, height);
     suma.setSize(width, height);
     dibujante.setRenderTarget(suma);
     dibujante.clear();
     for (let i = 0; i < PASADAS; i++) {
-      acomodarLuces(i, PASADAS);
-      encuadrar(((i * 0.7549) % 1) - 0.5, ((i * 0.5698) % 1) - 0.5);
+      const turno = (((i * 29) % PASADAS) + 0.5) / PASADAS; // salteado, para repartir las luces
+      for (const objeto of fundidos) objeto.visible = sale(objeto.userData.parte, turno);
+      for (const objeto of tomas) {
+        const toma: DatosToma = objeto.userData.toma;
+        objeto.visible = sale(toma, turno);
+        if (!objeto.visible) continue;
+        acomodarLuces(i, PASADAS, toma.sombra);
+        mirar(toma.vista, ((i * 0.7549) % 1) - 0.5, ((i * 0.5698) % 1) - 0.5);
+      }
       dibujante.setRenderTarget(pasada);
       dibujar(escena, camara);
       dibujante.autoClear = false;
@@ -78,7 +117,6 @@ export const crearDibujante = ((opciones: WebGLRendererParameters) => {
       dibujar(sumar, nada);
       dibujante.autoClear = true;
     }
-    encuadrar(0, 0);
     dibujante.setRenderTarget(null);
     dibujar(mostrar, nada);
   };

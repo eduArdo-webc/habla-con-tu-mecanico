@@ -57,6 +57,25 @@ export const SOPORTE = {
   perno: { radio: 0.048, distancia: 1.61, desde: -0.88, hasta: -0.4 },
 } as const;
 
+/** Llanta 205/60R16. Sus medidas en X están puestas como cuando va atornillada a la maza. */
+export const LLANTA = {
+  centro: 0.44, // a la mitad del ancho; libra el poste, que llega a X = -0.66
+  radio: 3.26,
+  tacos: 36,
+  rin: {
+    interior: 1.94,
+    apoyo: DISCO.campana.frente,
+    plato: 0.2,
+    hoyoMaza: 0.36,
+    hoyoBirlo: 0.085,
+  },
+} as const;
+
+export const TUERCA = { radio: 0.125, alto: 0.2 } as const;
+
+/** Punta que rectifica el disco: su ancho a lo largo del radio y la mitad de su alto. */
+export const BURIL = { ancho: 0.035, medioAlto: 0.075 } as const;
+
 export const PEDAL = {
   altura: 0.12, // altura del perno de giro
   recorrido: (21 * Math.PI) / 180,
@@ -64,8 +83,11 @@ export const PEDAL = {
   inclinacion: (34 * Math.PI) / 180,
 } as const;
 
-export const BASE = { arriba: -1.62, alto: 0.28 } as const;
-export const PISO = BASE.arriba - BASE.alto;
+export const BASE = {
+  arriba: -1.62,
+  abajo: -3.5, // cuando lleva la llanta, para que no la toque
+  alto: 0.28,
+} as const;
 
 /** Lugar en X de cada cara, según qué tan cerrada está cada balata (0 = suelta, 1 = apretada). */
 export const lugares = (

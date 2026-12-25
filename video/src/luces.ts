@@ -1,20 +1,22 @@
 import { DirectionalLight, HemisphereLight, Object3D, OrthographicCamera, Vector3 } from "three";
-import { camara, HACIA_CAMARA } from "./camara.ts";
+import { haciaCamara, mirar, VISTA_FRENO } from "./camara.ts";
 
 /**
  * Luces de estudio. Cada cuadro se dibuja varias veces moviendo un poco las luces y
  * se promedia (ver revelado.ts): así las sombras salen suaves, sin grano ni escalones.
  */
-const CENTRO = new Vector3(0.35, -0.7, 0.1);
-const DISTANCIA = 9;
 const APERTURA = 0.15; // qué tan suave es la orilla de la sombra
 
-const derecha = new Vector3().setFromMatrixColumn(camara.matrixWorld, 0);
-const arriba = new Vector3().setFromMatrixColumn(camara.matrixWorld, 1);
+/** Zona que recibe sombras: mientras más chica, más nítidas. */
+export type Sombra = { centro: readonly [number, number, number]; radio: number };
+export const SOMBRA_FRENO: Sombra = { centro: [0.35, -0.7, 0.1], radio: 3.2 };
+
+// La luz se queda fija en la escena aunque la cámara se mueva
+const { matrixWorld } = mirar(VISTA_FRENO);
 const PRINCIPAL = new Vector3()
-  .addScaledVector(derecha, 0.38)
-  .addScaledVector(arriba, 0.8)
-  .addScaledVector(HACIA_CAMARA, 1)
+  .addScaledVector(new Vector3().setFromMatrixColumn(matrixWorld, 0), 0.38)
+  .addScaledVector(new Vector3().setFromMatrixColumn(matrixWorld, 1), 0.8)
+  .addScaledVector(haciaCamara(VISTA_FRENO), 1)
   .normalize();
 const LADO = new Vector3(0, 1, 0).cross(PRINCIPAL).normalize();
 const FRENTE = PRINCIPAL.clone().cross(LADO);
@@ -30,9 +32,7 @@ const crearLuz = (parte: number) => {
   const luz = new DirectionalLight("#FFFFFF", parte * Math.PI);
   luz.castShadow = true;
   luz.shadow.mapSize.set(2048, 2048);
-  luz.shadow.camera = new OrthographicCamera(-3.2, 3.2, 3.2, -3.2, 3, 16);
-  luz.shadow.normalBias = 0.008;
-  luz.shadow.bias = -0.0004;
+  luz.shadow.camera = new OrthographicCamera();
   luz.shadow.radius = 1;
   return luz;
 };
@@ -52,10 +52,16 @@ export const luces = new Object3D().add(
 const AUREO = Math.PI * (3 - Math.sqrt(5)); // reparte puntos parejos en un círculo
 
 /** Pone las luces en el lugar que les toca en la pasada `i` de `total`. */
-export const acomodarLuces = (i: number, total: number) => {
+export const acomodarLuces = (i: number, total: number, { centro, radio }: Sombra) => {
   const colocar = (luz: DirectionalLight, hacia: Vector3) => {
-    luz.target.position.copy(CENTRO);
-    luz.position.copy(CENTRO).addScaledVector(hacia.normalize(), DISTANCIA);
+    const lente = luz.shadow.camera;
+    luz.target.position.set(...centro);
+    luz.position.copy(luz.target.position).addScaledVector(hacia.normalize(), radio * 3);
+    [lente.left, lente.right, lente.top, lente.bottom] = [-radio, radio, radio, -radio];
+    [lente.near, lente.far] = [radio, radio * 5.5];
+    lente.updateProjectionMatrix();
+    luz.shadow.normalBias = 0.0025 * radio;
+    luz.shadow.bias = -0.0004;
   };
   principales.forEach((luz, k) => {
     const n = i * 2 + k;

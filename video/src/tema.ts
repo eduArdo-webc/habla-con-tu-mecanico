@@ -14,6 +14,11 @@ export const COLOR = {
   // Mezclas de "cal" y "apagado", para distinguir el disco de su campana y del pistón
   campana: "#EFE6EF",
   piston: "#E6DBE8",
+  tinta: "#211433", // --tinta: hule de la llanta
+  rin: "#E9DFEC",
+  bien: "#1B7A3D",
+  cuidado: "#F0B400",
+  peligro: "#C8221A",
 } as const;
 
 export const ANCHO = 1080;

@@ -8,8 +8,9 @@
     "estudio": "remotion studio",
     "typecheck": "tsc --noEmit",
     "revisar": "node scripts/revisar-choques.ts",
-    "prueba:maestro": "remotion render PruebaFrenos salida/prueba-frenos-maestro.mp4 --crf=10",
-    "prueba:comprimir": "node scripts/comprimir.mjs salida/prueba-frenos-maestro.mp4 salida/prueba-frenos.mp4 440"
+    "maestro": "node scripts/maestro.mjs",
+    "comprimir": "node scripts/comprimir.mjs salida/frenos-maestro.mp4 ../public/lecciones/frenos/frenos.mp4 448",
+    "portada": "remotion still Portada ../public/lecciones/frenos/portada.jpg --image-format=jpeg --jpeg-quality=90"
   },
   "dependencies": {
     "@fontsource-variable/asap": "5.3.1",

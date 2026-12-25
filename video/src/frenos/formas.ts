@@ -150,8 +150,11 @@ export const barrer = (esquinas: readonly Esquina[], angulo: number, bisel: numb
   return suavizar(geometria);
 };
 
-/** Quita la mitad de arriba (y > 0) para enseñar la pieza por dentro. */
-export const cortar = (geometria: BufferGeometry) => {
+/** Mitad de una pieza: -1 es la de abajo (y < 0) y 1 la de arriba. */
+export type Mitad = -1 | 1;
+
+/** Parte una pieza en y = 0 y se queda con una mitad, para enseñarla por dentro. */
+export const cortar = (geometria: BufferGeometry, mitad: Mitad = -1) => {
   const suelta = geometria.index ? geometria.toNonIndexed() : geometria;
   const p = suelta.getAttribute("position");
   const n = suelta.getAttribute("normal");
@@ -168,8 +171,9 @@ export const cortar = (geometria: BufferGeometry) => {
     ]);
     const queda = triangulo.flatMap((a, k) => {
       const b = triangulo[(k + 1) % 3];
-      const puntos = a[1] <= 0 ? [a] : [];
-      if (a[1] <= 0 !== b[1] <= 0) {
+      const [quedaA, quedaB] = [a[1] * mitad >= 0, b[1] * mitad >= 0];
+      const puntos = quedaA ? [a] : [];
+      if (quedaA !== quedaB) {
         const f = a[1] / (a[1] - b[1]);
         puntos.push(a.map((valor, j) => (j === 1 ? 0 : valor + (b[j] - valor) * f)));
       }

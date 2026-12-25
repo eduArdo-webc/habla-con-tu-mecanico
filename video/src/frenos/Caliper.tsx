@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { BackSide } from "three";
 import { COLOR } from "../tema.ts";
+import { Destapar } from "./Destapar.tsx";
 import { unir } from "./formas.ts";
 import {
   geometriaPiston,
@@ -17,13 +18,14 @@ type Props = {
   corrimiento: number;
   /** Distancia del centro del disco a la cara del pistón. */
   piston: number;
-  /** true: rebanado por la mitad para ver el pistón y las balatas. false: pieza entera. */
-  corte?: boolean;
+  /** 0: pieza entera. 1: sin la mitad de arriba, para ver el pistón y las balatas. */
+  corte?: number;
 };
 
 /** Cáliper flotante: un solo pistón, del lado del carro. Nunca gira. */
-export const Caliper: React.FC<Props> = ({ corrimiento, piston, corte = false }) => {
-  const cuerpo = useMemo(() => unir(...partesCuerpo(corte)), [corte]);
+export const Caliper: React.FC<Props> = ({ corrimiento, piston, corte = 0 }) => {
+  const abajo = useMemo(() => unir(...partesCuerpo(-1)), []);
+  const arriba = useMemo(() => unir(...partesCuerpo(1)), []);
   const tapa = useMemo(tapaDelCorte, []);
   const barreno = useMemo(paredDelBarreno, []);
   const liquido = useMemo(() => unir(...partesLiquido()), []);
@@ -34,8 +36,11 @@ export const Caliper: React.FC<Props> = ({ corrimiento, piston, corte = false })
   return (
     <>
       <group position-x={corrimiento}>
-        <Pieza geometry={cuerpo} color={COLOR.principal} />
-        {corte ? (
+        <Pieza geometry={abajo} color={COLOR.principal} />
+        <Destapar corte={corte}>
+          <Pieza geometry={arriba} color={COLOR.principal} />
+        </Destapar>
+        {corte > 0 ? (
           <>
             <Pieza geometry={tapa} color={COLOR.corte} />
             <mesh geometry={barreno} receiveShadow>
@@ -44,7 +49,7 @@ export const Caliper: React.FC<Props> = ({ corrimiento, piston, corte = false })
           </>
         ) : null}
       </group>
-      {corte ? (
+      {corte > 0 ? (
         <Pieza
           geometry={liquido}
           color={COLOR.liquido}
