@@ -4,25 +4,51 @@ import {
   Component,
   useCallback,
   useEffect,
+  useImperativeHandle,
   useRef,
   useState,
   useSyncExternalStore,
   type KeyboardEvent,
   type ReactNode,
+  type Ref,
 } from "react";
 import dynamic from "next/dynamic";
-import { Power, RotateCcw, RotateCw } from "lucide-react";
+import {
+  ArrowUpDown,
+  CircleStop,
+  Droplets,
+  ListRestart,
+  Power,
+  RotateCcw,
+  RotateCw,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { VideoLeccion } from "@/components/course/visual/VideoLeccion";
-import { buscarPieza, SISTEMA_MOTOR, type PiezaId, type Vista } from "./contenido";
+import { AvisoServicio } from "@/components/ui/AvisoServicio";
+import {
+  buscarPieza,
+  SISTEMAS,
+  type PiezaId,
+  type SistemaDelCarro,
+  type SistemaId,
+  type Vista,
+} from "./contenido";
 import type { Mandos } from "./Escena";
+import type { Aviso } from "./sistemas";
 
 // three y todo el 3D se descargan aparte, y solo en esta página
 const Escena = dynamic(() => import("./Escena"), { ssr: false });
 
-const VISTAS: { id: Vista; nombre: string }[] = [
-  { id: "carro", nombre: "Carro completo" },
-  { id: "motor", nombre: "Motor" },
-];
+const LOS_SISTEMAS = Object.keys(SISTEMAS) as SistemaId[];
+const VISTAS: Vista[] = ["carro", ...LOS_SISTEMAS];
+const ICONOS: Record<SistemaId, LucideIcon> = {
+  motor: Power,
+  enfriamiento: Droplets,
+  electrico: Zap,
+  suspension: ArrowUpDown,
+  frenos: CircleStop,
+};
 
 const MENOS_MOVIMIENTO = "(prefers-reduced-motion: reduce)";
 const useMenosMovimiento = () =>
@@ -59,6 +85,39 @@ class SiFalla extends Component<{ alFallar: () => void; children: ReactNode }> {
   }
 }
 
+/** Lo que se le dice al lector de pantalla: solo los cambios de color, no cada número. */
+const dichoDe = (carga: number) => {
+  if (carga === 100) return "Batería llena.";
+  if (carga < 20) return "Batería abajo de 20 %.";
+  return carga < 50 ? "Batería abajo de 50 %." : "";
+};
+/** Carga de la batería. La escena la cambia sola, para no repetir toda la página en cada número. */
+function Medidor({ ref }: { ref: Ref<(carga: number) => void> }) {
+  const [carga, setCarga] = useState(100);
+  useImperativeHandle(ref, () => (nueva) => setCarga(Math.ceil(nueva * 100)), []);
+  const color = carga < 20 ? "bg-peligro" : carga < 50 ? "bg-cuidado" : "bg-principal";
+  return (
+    <div className="rounded-control border-2 border-principal bg-superficie px-3 py-1.5 sm:ml-auto">
+      <p aria-hidden="true" className="text-apoyo font-bold tabular-nums text-principal-fuerte">
+        Batería {carga} %
+      </p>
+      <div
+        role="meter"
+        aria-label="Carga de la batería"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={carga}
+        className="mt-1 h-2.5 overflow-hidden rounded-tramo border border-borde-fuerte bg-suave"
+      >
+        <div className={`h-full ${color}`} style={{ width: `${carga}%` }} />
+      </div>
+      <p role="status" className="sr-only">
+        {dichoDe(carga)}
+      </p>
+    </div>
+  );
+}
+
 interface CarroInteractivoProps {
   /** Lo que se ve cuando no hay 3D. */
   video: { carpeta: string; segundos: number; nombre: string; texto: string[] };
@@ -70,16 +129,27 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
     "revisando"
   );
   const [avance, setAvance] = useState(0);
-  const [vista, setVista] = useState<Vista>("carro");
+  const [vistaElegida, setVista] = useState<Vista>("carro");
   const [piezaId, setPiezaId] = useState<PiezaId | null>(null);
+  /** La acción del sistema que se está viendo: motor encendido, pedal pisado… */
   const [encendido, setEncendido] = useState(false);
+  const [vacia, setVacia] = useState(false);
+  const [intento, setIntento] = useState(0);
   const reducido = useMenosMovimiento();
   const mandos = useRef<Mandos | null>(null);
+  const medidor = useRef<((carga: number) => void) | null>(null);
   const cajaRef = useRef<HTMLDivElement>(null);
   const fichaRef = useRef<HTMLDivElement>(null);
 
   const pieza = buscarPieza(piezaId);
   const con3D = estado !== "sin3D" && estado !== "perdido";
+  // Sin el 3D no hay carro completo que ver: se empieza en el motor
+  const vista = !con3D && vistaElegida === "carro" ? "motor" : vistaElegida;
+  const sistema: SistemaDelCarro | null = vista === "carro" ? null : SISTEMAS[vista];
+  // En el carro completo, el botón enciende el motor
+  const { accion, nota } = sistema ?? SISTEMAS.motor;
+  const textoAccion = vacia ? "Volver a empezar" : encendido ? accion.terminar : accion.empezar;
+  const IconoAccion = vacia ? ListRestart : ICONOS[vista === "carro" ? "motor" : vista];
 
   const abrir = useCallback(() => {
     setAvance(0);
@@ -89,28 +159,47 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
 
   const alTerminar = useCallback(() => setEstado("listo"), []);
   const alFallar = useCallback(() => setEstado("sin3D"), []);
+  const alEsperar = useCallback(() => {
+    setAvance(0);
+    setEstado("cargando");
+  }, []);
   const alPerder = useCallback(() => {
     setEncendido(false);
+    setVacia(false);
     setEstado("perdido");
   }, []);
 
+  /** Cada vista empieza quieta y sin nada elegido. */
   function verVista(nueva: Vista) {
+    if (nueva === vista) return;
     setVista(nueva);
-    if (nueva === "motor") return;
-    // El carro completo es el punto de partida: pintado, quieto y sin nada elegido
     setPiezaId(null);
     setEncendido(false);
+    setVacia(false);
   }
 
   /** Volver a tocar la misma pieza la suelta. */
   function elegir(id: PiezaId) {
     setPiezaId(id === piezaId ? null : id);
-    setVista("motor");
   }
 
-  function alternarMotor() {
-    setVista("motor");
-    setEncendido(!encendido);
+  function accionar() {
+    if (vista === "carro") {
+      setVista("motor");
+      setEncendido(true);
+    } else if (vacia) {
+      setVacia(false);
+      setEncendido(false);
+      setIntento(intento + 1);
+    } else {
+      // El tope se pasa una sola vez: mientras tanto, otro toque no lo interrumpe
+      setEncendido(vista === "suspension" || !encendido);
+    }
+  }
+
+  function alAvisar(aviso: Aviso) {
+    if (aviso === "vacia") setVacia(true);
+    else setEncendido(false);
   }
 
   function girarConTeclas(e: KeyboardEvent) {
@@ -148,10 +237,14 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
                       vista={vista}
                       pieza={piezaId}
                       encendido={encendido}
+                      intento={intento}
                       reducido={reducido}
                       mandos={mandos}
+                      medidor={medidor}
                       alTocarPieza={elegir}
-                      alTocarCarro={() => verVista("motor")}
+                      alTocarCarro={verVista}
+                      alAvisar={alAvisar}
+                      alEsperar={alEsperar}
                       alAvanzar={setAvance}
                       alTerminar={alTerminar}
                       alFallar={alFallar}
@@ -177,16 +270,21 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
                 </div>
               )}
 
-              {pieza && estado === "listo" && (
-                <div className="absolute left-3 top-3 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-x-1 rounded-control bg-principal-fuerte px-3.5 text-apoyo font-bold text-white sobre-oscuro">
-                  <span className="py-2.5">{pieza.nombre}</span>
-                  <button
-                    type="button"
-                    onClick={verFicha}
-                    className="-mr-2 min-h-[44px] px-2 underline decoration-2 underline-offset-[5px] lg:hidden"
-                  >
-                    Ver qué hace
-                  </button>
+              {estado === "listo" && (
+                <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-wrap items-start gap-2">
+                  {pieza && (
+                    <div className="pointer-events-auto flex max-w-full flex-wrap items-center gap-x-1 rounded-control bg-principal-fuerte px-3.5 text-apoyo font-bold text-white sobre-oscuro">
+                      <span className="py-2.5">{pieza.nombre}</span>
+                      <button
+                        type="button"
+                        onClick={verFicha}
+                        className="-mr-2 min-h-[44px] px-2 underline decoration-2 underline-offset-[5px] lg:hidden"
+                      >
+                        Ver qué hace
+                      </button>
+                    </div>
+                  )}
+                  {vista === "electrico" && <Medidor ref={medidor} />}
                 </div>
               )}
             </div>
@@ -194,11 +292,23 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
             <div className="mt-3 flex gap-2">
               <button
                 type="button"
-                onClick={alternarMotor}
+                onClick={accionar}
                 className="btn-principal min-w-0 flex-1 px-3 sm:flex-none sm:px-6"
               >
-                <Power className="h-5 w-5 shrink-0" aria-hidden="true" />
-                {encendido ? "Apagar motor" : "Encender motor"}
+                {/* El otro texto también ocupa su lugar: así el botón no cambia de tamaño */}
+                <span className="grid items-center">
+                  {[...new Set([accion.empezar, accion.terminar, textoAccion])].map((texto) => (
+                    <span
+                      key={texto}
+                      className={`flex items-center justify-center gap-2 [grid-area:1/1] ${
+                        texto === textoAccion ? "" : "invisible"
+                      }`}
+                    >
+                      <IconoAccion className="h-5 w-5 shrink-0" aria-hidden="true" />
+                      {texto}
+                    </span>
+                  ))}
+                </span>
               </button>
               <button
                 type="button"
@@ -217,7 +327,16 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
                 <RotateCw className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            <p className="mt-3 text-apoyo text-tinta-suave">{SISTEMA_MOTOR.nota}</p>
+            <div role="status">
+              {vacia && (
+                <div className="mt-3">
+                  <AvisoServicio anuncia={false}>
+                    La batería se vació y el carro se apagó. Sin el alternador, nada la recarga.
+                  </AvisoServicio>
+                </div>
+              )}
+            </div>
+            <p className="mt-3 text-apoyo text-tinta-suave">{nota}</p>
           </>
         ) : (
           <>
@@ -253,58 +372,65 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
       </div>
 
       <div className="min-w-0">
-        {con3D && (
-          <div
-            role="group"
-            aria-label="Qué parte ver"
-            className="mb-6 grid grid-cols-2 overflow-hidden rounded-control border-2 border-principal"
-          >
-            {VISTAS.map(({ id, nombre }) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={vista === id}
-                onClick={() => verVista(id)}
-                className={`min-h-[48px] px-2 py-2 text-cuerpo font-bold leading-tight transition-colors duration-200 focus-visible:-outline-offset-4 ${
-                  vista === id
-                    ? "bg-principal text-white focus-visible:outline-white"
-                    : "bg-superficie text-principal hover:bg-suave"
-                }`}
-              >
-                {nombre}
-              </button>
-            ))}
-          </div>
-        )}
-
-        <h2 className="text-seccion text-principal-fuerte md:text-seccion-ancha">
-          {SISTEMA_MOTOR.tituloPiezas}
-        </h2>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          {SISTEMA_MOTOR.piezas.map(({ id, nombre }) => (
+        {/* Las líneas entre los botones son el fondo, que se asoma por los huecos */}
+        <div
+          role="group"
+          aria-label="Qué parte ver"
+          className={`mb-6 grid grid-cols-2 gap-0.5 overflow-hidden rounded-control border-2 border-principal bg-principal lg:grid-cols-2 ${
+            con3D ? "md:grid-cols-3" : ""
+          }`}
+        >
+          {(con3D ? VISTAS : LOS_SISTEMAS).map((id) => (
             <button
               key={id}
               type="button"
-              aria-pressed={id === piezaId}
-              onClick={() => elegir(id)}
-              className={`min-h-[48px] rounded-control border-2 border-principal px-2 py-2 text-apoyo font-bold leading-tight transition-colors duration-200 ${
-                id === piezaId
-                  ? "bg-principal text-white"
-                  : "bg-superficie text-principal hover:bg-suave hover:text-principal-fuerte active:bg-suave"
+              aria-pressed={vista === id}
+              onClick={() => verVista(id)}
+              className={`min-h-[48px] px-2 py-2 text-cuerpo font-bold leading-tight transition-colors duration-200 last:odd:col-span-2 focus-visible:-outline-offset-4 ${
+                vista === id
+                  ? "bg-principal text-white focus-visible:outline-white"
+                  : "bg-superficie text-principal hover:bg-suave"
               }`}
             >
-              {nombre}
+              {id === "carro" ? "Carro completo" : SISTEMAS[id].nombre}
             </button>
           ))}
         </div>
+
+        {sistema && (
+          <>
+            <h2 className="text-seccion text-principal-fuerte md:text-seccion-ancha">
+              {sistema.tituloPiezas}
+            </h2>
+            <div className="mb-4 mt-3 grid grid-cols-2 gap-2">
+              {sistema.piezas.map(({ id, nombre }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={id === piezaId}
+                  onClick={() => elegir(id)}
+                  className={`min-h-[48px] rounded-control border-2 border-principal px-2 py-2 text-apoyo font-bold leading-tight transition-colors duration-200 ${
+                    id === piezaId
+                      ? "bg-principal text-white"
+                      : "bg-superficie text-principal hover:bg-suave hover:text-principal-fuerte active:bg-suave"
+                  }`}
+                >
+                  {nombre}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
 
         <div
           ref={fichaRef}
           tabIndex={-1}
           aria-live="polite"
-          className="mt-4 rounded-panel bg-suave p-4 md:p-5"
+          className="rounded-panel bg-suave p-4 md:p-5"
         >
-          {pieza ? (
+          {!sistema ? (
+            <p className="text-cuerpo">Elige un sistema para ver sus piezas y cómo trabaja.</p>
+          ) : pieza ? (
             <>
               <h3 className="text-fila font-bold text-principal-fuerte">{pieza.nombre}</h3>
               <p className="mt-3 text-apoyo font-bold">Qué hace</p>

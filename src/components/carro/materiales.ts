@@ -28,6 +28,8 @@ export const ELEGIDA: Paleta = { ...ENCENDIDO, detalle: COLOR.liquido };
 export const CON_ACEITE: Paleta = { ...ENCENDIDO, hule: COLOR.liquido };
 /** Pistones y bielas sin nada elegido: claros, para que se vean moverse dentro del bloque. */
 export const EN_EL_CORTE: Paleta = { ...ENCENDIDO, cuerpo: COLOR.corte, oscuro: COLOR.liquido };
+/** Las marcas que caminan por las mangueras y los cables: blancas, para distinguirse del añil. */
+export const CON_MARCAS: Paleta = { ...ENCENDIDO, detalle: COLOR.blanco };
 export { APAGADO, ENCENDIDO };
 
 const hechos = new Map<string, MeshStandardMaterial>();
@@ -40,6 +42,19 @@ export const mate = (color: string, aspereza: number, mascara: Mascara) => {
     hechos.set(clave, material);
   }
   return material;
+};
+
+const [LUZ, SIN_LUZ] = [new Color("#FFF6E8"), new Color(APAGADO.oscuro)]; // blanco cálido y lila
+/** Los focos: dan luz, así que se ven igual de claros por todos lados. */
+export const foco = unaVez(
+  () => new MeshStandardMaterial({ color: COLOR.blanco, roughness: 0.4, ...MASCARAS.pone })
+);
+/** Qué tanto alumbran los focos, de 0 a 1. */
+export const alumbrar = (brillo: number) => {
+  foco()
+    .color.copy(SIN_LUZ)
+    .multiplyScalar(1 - brillo);
+  foco().emissive.copy(LUZ).multiplyScalar(brillo);
 };
 
 /** Cristal de juguete: casi invisible de frente y más marcado donde la superficie se va de lado. */

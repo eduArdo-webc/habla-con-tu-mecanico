@@ -6,6 +6,8 @@ export type LugarEnCarro = {
   en: Punto;
   giro: number;
   eje?: "x" | "y" | "z";
+  /** Hacia dónde apunta su eje X, para lo que sigue un camino. Con esto no cuentan `giro` ni `eje`. */
+  hacia?: Punto;
   escala?: Punto;
 };
 

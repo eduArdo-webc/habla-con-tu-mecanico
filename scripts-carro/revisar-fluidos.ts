@@ -6,7 +6,7 @@
  *   node scripts-carro/revisar-fluidos.ts
  */
 import { registerHooks } from "node:module";
-import { Matrix4, Vector3, type BufferGeometry } from "three";
+import { Matrix4, Quaternion, Vector3, type BufferGeometry } from "three";
 import type { LugarEnCarro, ParteDe } from "../src/components/carro/piezas/partes";
 import type { Cuerpo, Punto } from "./cruces";
 
@@ -225,9 +225,15 @@ const formaDe = (parte: { nombre: string; trozos: () => { forma: BufferGeometry 
   }
   return hecha;
 };
-const matriz = ({ en, giro, eje = "z", escala = [1, 1, 1] }: LugarEnCarro) => {
+const DE_FRENTE = new Vector3(1, 0, 0);
+/** Lo mismo que hace la escena al poner una pieza en su lugar. */
+const matriz = ({ en, giro, eje = "z", hacia, escala = [1, 1, 1] }: LugarEnCarro) => {
   const m = new Matrix4();
-  if (eje === "x") m.makeRotationX(giro);
+  if (hacia)
+    m.makeRotationFromQuaternion(
+      new Quaternion().setFromUnitVectors(DE_FRENTE, new Vector3(...hacia))
+    );
+  else if (eje === "x") m.makeRotationX(giro);
   else if (eje === "y") m.makeRotationY(giro);
   else m.makeRotationZ(giro);
   return m.scale(new Vector3(...escala)).setPosition(...en);
@@ -373,7 +379,7 @@ for (const [nombre, cuerpos] of Object.entries(
         const m = muestras.reduce((a, b) =>
           a.punto.distanceToSquared(en) < b.punto.distanceToSquared(en) ? a : b
         );
-        const eje = new Vector3(1, 0, 0).transformDirection(matriz(l));
+        const eje = DE_FRENTE.clone().transformDirection(matriz(l));
         lejos = Math.max(lejos, m.punto.distanceTo(en));
         chueca = Math.max(chueca, eje.angleTo(m.hacia));
         const previo = antes.get(i);
@@ -387,8 +393,8 @@ for (const [nombre, cuerpos] of Object.entries(
       `  ${nombre.padEnd(34)}largo ${camino.largo.toFixed(1)}, se aparta ${mm(lejos)}, chueca hasta ${grados(chueca)}, brinco de ${grados(salto)}`
     );
     exigir(lejos < 0.02, `las fichas se salen de ${nombre}`);
-    exigir(chueca < 0.42, `las fichas van chuecas en ${nombre} (${grados(chueca)})`);
-    exigir(salto < 0.42, `las fichas brincan en ${nombre} (${grados(salto)})`);
+    exigir(chueca < 0.05, `las fichas van chuecas en ${nombre} (${grados(chueca)})`);
+    exigir(salto < 0.15, `las fichas brincan en ${nombre} (${grados(salto)})`);
   };
   console.log("Fichas sobre su camino");
   seguir("manguera de abajo", agua.MANGUERA_ABAJO);

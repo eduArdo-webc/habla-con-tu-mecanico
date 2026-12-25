@@ -17,7 +17,7 @@ export default function CarroMuestraPage() {
       <CabeceraMuro
         etiqueta="Muestra"
         titulo="Cómo funciona tu carro"
-        texto="Gira el carro, entra al motor y toca sus piezas para saber qué hacen."
+        texto="Gira el carro, elige un sistema y toca sus piezas para saber qué hacen."
       />
       <CarroInteractivo video={{ carpeta, segundos, nombre, texto }} />
     </>

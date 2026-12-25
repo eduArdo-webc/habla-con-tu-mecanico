@@ -57,9 +57,8 @@ export const formaFicha = (radio: number, largo: number) =>
 export const ESCONDIDA = 0.0001;
 const PUNTA = 0.5; // al entrar o salir de un tramo, la ficha crece o se encoge
 /**
- * Lugares de las fichas que van por un camino, cada `separacion`, cuando ya avanzaron `va`. Una
- * ficha solo puede girar sobre un eje: por eso las mangueras y los cables se doblan casi siempre en
- * un solo plano (acostado, o de costado) y no en los tres a la vez.
+ * Lugares de las fichas que van por un camino, cada `separacion`, cuando ya avanzaron `va`. Cada
+ * una apunta hacia donde va su camino en ese punto.
  */
 export const lugaresFichas = (
   camino: Camino,
@@ -76,12 +75,11 @@ export const lugaresFichas = (
     const { punto, hacia } = camino.en(d);
     const cabe = tamano * Math.min(1, d / PUNTA, (largo - d) / PUNTA);
     const escala = Math.max(ESCONDIDA, cabe);
-    const acostada = Math.abs(hacia.y) <= Math.abs(hacia.z);
     // Cada ficha conserva su casilla mientras cruza el camino
     lugares[((n % cuantas) + cuantas) % cuantas] = {
       en: [punto.x, punto.y, punto.z],
-      giro: acostada ? Math.atan2(-hacia.z, hacia.x) : Math.atan2(hacia.y, hacia.x),
-      eje: acostada ? "y" : "z",
+      giro: 0,
+      hacia: [hacia.x, hacia.y, hacia.z],
       escala: [escala, escala, escala],
     };
   }
