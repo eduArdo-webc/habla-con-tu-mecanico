@@ -28,21 +28,27 @@ export const SISTEMA_MOTOR = {
     {
       id: "pistones",
       nombre: "Pistones",
-      queHace: null, // no está en las lecciones: falta aprobar el texto
+      // lección 01 y https://www.motorpasion.com/revision/funcionamiento-motor-combustion-paso-a-paso-video/amp
+      queHace:
+        "Suben y bajan dentro del motor. Al quemarse, la mezcla de aire y gasolina los empuja hacia abajo: de ahí sale la fuerza.",
       pregunta: SISTEMA_Y_ESPERA,
       seVe: { desde: -80, hasta: 25, mejor: -25 },
     },
     {
       id: "ciguenal",
       nombre: "Cigüeñal",
-      queHace: null, // no está en las lecciones: falta aprobar el texto
+      // https://www.motor.es/que-es/ciguenal
+      queHace:
+        "Convierte el sube y baja de los pistones en giro. Esa fuerza pasa por la caja y llega a las llantas.",
       pregunta: SISTEMA_Y_ESPERA,
       seVe: { desde: -80, hasta: 25, mejor: -25 },
     },
     {
       id: "filtroAire",
       nombre: "Filtro de aire",
-      queHace: null, // falta aprobar el texto
+      // lección 04 y https://www.kia.com/es/todo-sobre-kia/territorio-kia/mantenimiento-y-cuidado-del-vehiculo/importancia-filtros-aire-coche/
+      queHace:
+        "Retiene polvo y otras partículas antes de que el aire entre al motor. No es el filtro de cabina, que limpia el aire del interior del carro.",
       pregunta: "¿Lo pide el manual a este kilometraje?",
       seVe: { desde: -240, hasta: 40, mejor: -35 },
     },
