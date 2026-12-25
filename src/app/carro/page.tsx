@@ -15,7 +15,6 @@ export default function CarroPage() {
   return (
     <>
       <CabeceraMuro
-        etiqueta="5 sistemas en 3D"
         titulo="Cómo funciona tu carro"
         texto="Gira el carro, elige un sistema y toca sus piezas para saber qué hacen."
       />
