@@ -65,14 +65,6 @@ export function QuoteForm({ loading, onSubmit }: QuoteFormProps) {
     }
   }
 
-  function loadSampleExplorer() {
-    setBrand("Ford");
-    setModel("Explorer Limited");
-    setYear("2016");
-    setQuoteText("Balatas delanteras, Ford Explorer 2016 Limited, $1,600");
-    clearImage();
-  }
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (loading || compressing) return;
@@ -94,14 +86,9 @@ export function QuoteForm({ loading, onSubmit }: QuoteFormProps) {
       onSubmit={handleSubmit}
       className="-mx-4 space-y-6 bg-superficie px-4 py-6 md:mx-0 md:rounded-panel md:border md:border-borde md:px-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <h2 className="text-seccion text-principal-fuerte md:text-seccion-ancha">
-          1. Datos de tu carro y cotización
-        </h2>
-        <button type="button" onClick={loadSampleExplorer} className="btn-discreto -mx-3.5">
-          Probar con ejemplo (Explorer 2016)
-        </button>
-      </div>
+      <h2 className="text-seccion text-principal-fuerte md:text-seccion-ancha">
+        1. Datos de tu carro y cotización
+      </h2>
 
       {/* Datos del carro */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_1fr_8rem]">
