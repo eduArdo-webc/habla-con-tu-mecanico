@@ -434,7 +434,7 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
             <>
               <h3 className="text-fila font-bold text-principal-fuerte">{pieza.nombre}</h3>
               <p className="mt-3 text-apoyo font-bold">Qué hace</p>
-              <p className="text-cuerpo">{pieza.queHace ?? "Texto por aprobar"}</p>
+              <p className="text-cuerpo">{pieza.queHace}</p>
               <p className="mt-3 text-apoyo font-bold">Pregúntale a tu mecánico</p>
               <p className="text-cuerpo">&ldquo;{pieza.pregunta}&rdquo;</p>
             </>

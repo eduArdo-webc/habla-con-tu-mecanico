@@ -22,8 +22,7 @@ export type Vista = "carro" | SistemaId;
 export interface PiezaDelCarro<Id extends PiezaId = PiezaId> {
   id: Id;
   nombre: string;
-  /** null: el texto todavía no está aprobado. */
-  queHace: string | null;
+  queHace: string;
   pregunta: string;
   /**
    * Desde dónde se alcanza a ver, en grados alrededor del carro: 0 es de frente, 90 del lado del
@@ -138,21 +137,25 @@ export const SISTEMAS: { [S in SistemaId]: SistemaDelCarro<PiezasDe[S]> } = {
       {
         id: "ventilador",
         nombre: "Ventilador",
-        queHace: null,
+        // aprobado; fuente: https://www.motor.es/que-es/ventilador y https://www.race.es/comprobar-ventilador-coche
+        queHace:
+          "Hace pasar aire por el radiador. Ayuda sobre todo cuando el carro está detenido o va despacio.",
         pregunta: SISTEMA_Y_ESPERA,
         seVe: { desde: -230, hasta: -100, mejor: -120, elevacion: 25 },
       },
       {
         id: "bomba",
         nombre: "Bomba de agua",
-        queHace: null,
+        // aprobado; fuente: https://www.motor.es/que-es/bomba-agua
+        queHace: "Hace circular el anticongelante por el motor y el radiador.",
         pregunta: SISTEMA_Y_ESPERA,
         seVe: { desde: 25, hasta: 135, mejor: 60, elevacion: 20 },
       },
       {
         id: "mangueras",
         nombre: "Mangueras",
-        queHace: null,
+        // aprobado; fuente: https://www.kavak.com/mx/blog/refrigeracion-automotriz-como-funciona-este-sistema-de-un-vehiculo
+        queHace: "Llevan el anticongelante entre el motor y el radiador.",
         pregunta: SISTEMA_Y_ESPERA,
         seVe: { desde: 30, hasta: 250, mejor: 80, elevacion: 40 },
       },
@@ -184,7 +187,8 @@ export const SISTEMAS: { [S in SistemaId]: SistemaDelCarro<PiezasDe[S]> } = {
       {
         id: "marcha",
         nombre: "Motor de arranque",
-        queHace: null,
+        // aprobado; fuente: https://www.motor.es/que-es/motor-arranque
+        queHace: "Usa la energía de la batería para hacer girar el motor y que encienda.",
         pregunta: SISTEMA_Y_ESPERA,
         seVe: { desde: -65, hasta: 60, mejor: 0, elevacion: 30 },
       },
@@ -207,7 +211,9 @@ export const SISTEMAS: { [S in SistemaId]: SistemaDelCarro<PiezasDe[S]> } = {
       {
         id: "resorte",
         nombre: "Resorte",
-        queHace: null,
+        // aprobado; fuente: https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/muelles-helicoidales/
+        queHace:
+          "Sostiene el peso del carro y se comprime con los baches. El amortiguador controla su rebote.",
         pregunta: SISTEMA_Y_ESPERA,
         seVe: { desde: -180, hasta: 180, mejor: 30 },
       },
@@ -248,7 +254,9 @@ export const SISTEMAS: { [S in SistemaId]: SistemaDelCarro<PiezasDe[S]> } = {
       {
         id: "caliper",
         nombre: "Cáliper",
-        queHace: null,
+        // aprobado; fuente: https://www.bremboparts.com/america/en/support/insights/brake-caliper-technology-and-operation-324333
+        queHace:
+          "Con la presión del líquido de frenos, su pistón aprieta las balatas contra el disco.",
         pregunta: SISTEMA_Y_ESPERA,
         seVe: { desde: -240, hasta: -115, mejor: -150, elevacion: 42 },
         deCerca: EN_LA_RUEDA,
