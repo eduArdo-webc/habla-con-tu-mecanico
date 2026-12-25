@@ -14,12 +14,14 @@
   },
   "dependencies": {
     "@google/genai": "1.52.0",
+    "@react-three/fiber": "9.2.0",
     "firebase": "13.5.1",
     "jose": "6.3.1",
     "lucide-react": "0.511.0",
     "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0",
+    "three": "0.185.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -27,6 +29,7 @@
     "@types/node": "22.20.8",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "@types/three": "0.185.0",
     "autoprefixer": "10.7.1",
     "eslint": "9.39.5",
     "eslint-config-next": "15.5.29",
