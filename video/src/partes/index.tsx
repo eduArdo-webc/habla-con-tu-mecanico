@@ -1,21 +1,26 @@
-import { Still } from "remotion";
+import { Composition, Still } from "remotion";
+import { FPS } from "../guion.ts";
 import { ALTO, ANCHO } from "../tema.ts";
-import { MuestraPartes } from "./MuestraPartes.tsx";
-import { PiezasCarro, VISTAS_PIEZAS } from "./PiezasCarro.tsx";
+import { DURACION } from "./guion.ts";
+import { VideoPartes } from "./VideoPartes.tsx";
 
-/** Video e imágenes de la lección "partes". Raiz.tsx lo registra una sola vez. */
+/** Video y portada de la lección "partes". Raiz.tsx los registra una sola vez. */
 export const RegistroPartes: React.FC = () => (
   <>
-    <Still id="MuestraPartes" component={MuestraPartes} width={ANCHO} height={ALTO} />
-    {VISTAS_PIEZAS.map((_, i) => (
-      <Still
-        key={i}
-        id={`PiezasCarro${i + 1}`}
-        component={PiezasCarro}
-        width={ANCHO}
-        height={ALTO}
-        defaultProps={{ numero: i }}
-      />
-    ))}
+    <Composition
+      id="VideoPartes"
+      component={VideoPartes}
+      width={ANCHO}
+      height={ALTO}
+      fps={FPS}
+      durationInFrames={DURACION * FPS}
+    />
+    <Still
+      id="PortadaPartes"
+      component={VideoPartes}
+      width={ANCHO}
+      height={ALTO}
+      defaultProps={{ segundo: 4 }}
+    />
   </>
 );

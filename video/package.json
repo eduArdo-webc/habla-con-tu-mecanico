@@ -8,9 +8,11 @@
     "estudio": "remotion studio",
     "typecheck": "tsc --noEmit",
     "revisar": "node scripts/revisar-choques.ts",
+    "revisar:partes": "node scripts/revisar-partes.ts",
+    "revisar:servicio": "node scripts/revisar-servicio.ts",
     "maestro": "node scripts/maestro.mjs",
-    "comprimir": "node scripts/comprimir.mjs salida/frenos-maestro.mp4 ../public/lecciones/frenos/frenos.mp4 448",
-    "portada": "remotion still Portada ../public/lecciones/frenos/portada.jpg --image-format=jpeg --jpeg-quality=90"
+    "comprimir": "node scripts/comprimir.mjs",
+    "portada": "node scripts/portada.mjs"
   },
   "dependencies": {
     "@fontsource-variable/asap": "5.3.1",

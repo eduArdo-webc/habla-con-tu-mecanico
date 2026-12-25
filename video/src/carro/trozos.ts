@@ -4,15 +4,27 @@ import { lista } from "./Pintura.tsx";
 
 // Qué piezas forman cada sistema y con qué pincel se pintan.
 
-/** Motor completo, sin alternador, arranque, filtro de aceite ni bujías. */
+/** Motor completo, sin poleas, alternador, arranque, filtro de aceite ni bujías. */
 export const motor = lista(() => [
   ["cuerpo", m.partesBloque(), m.partesCulata(), m.partesTapaBanda(), m.partesBaseFiltro()],
   ["tapa", m.partesTapa(), m.partesOrejasTapa(), m.partesMultiple()],
-  ["detalle", m.partesPoleas(), m.partesVarilla(), [m.geometriaCuello()], m.partesTornillosTapa()],
+  ["detalle", m.partesVarilla(), [m.geometriaCuello()], m.partesTornillosTapa()],
   ["oscuro", m.partesCarter(), m.partesJunta(), m.partesPozos(), m.partesAgua()],
-  ["hule", m.partesCentros(), m.partesFondoAgua(), m.partesRosca(), m.partesTornillosCarter()],
+  ["hule", m.partesFondoAgua(), m.partesRosca(), m.partesTornillosCarter()],
 ]);
+const polea = (nombre: m.NombrePolea) =>
+  lista(() => [
+    ["detalle", m.partesPolea(nombre)],
+    ["hule", m.partesCentro(nombre)],
+  ]);
+/** Cada una con su centro en el origen, para que gire. */
+export const poleas = {
+  ciguenal: polea("ciguenal"),
+  bomba: polea("bomba"),
+  alternador: polea("alternador"),
+};
 export const bandaMotor = lista(() => [["hule", [m.geometriaBanda()]]]);
+export const marcaBanda = lista(() => [["detalle", [m.geometriaMarcaBanda()]]]);
 export const aire = lista(() => [
   ["cuerpo", m.partesCajaAire()],
   ["tapa", m.partesTapaAire()],
@@ -31,7 +43,6 @@ export const filtroAceite = lista(() => [
 ]);
 export const alternador = lista(() => [
   ["cuerpo", m.partesAlternador()],
-  ["detalle", m.partesPoleaAlternador()],
   ["oscuro", m.partesEmbobinado()],
 ]);
 export const arranque = lista(() => [
@@ -42,16 +53,21 @@ export const cajaVelocidades = lista(() => [
   ["cuerpo", m.partesCaja()],
   ["detalle", m.partesTornillosCaja(), m.partesSelector()],
 ]);
-export const flechas = lista(() => [
-  ["detalle", c.partesFlechas()],
-  ["oscuro", c.partesFuelles()],
-]);
+const flecha = (cual: keyof typeof c.FLECHAS) =>
+  lista(() => [
+    ["detalle", c.partesFlecha(cual)],
+    ["oscuro", c.partesFuelles(cual)],
+  ]);
+export const flechas = { larga: flecha("larga"), corta: flecha("corta") };
 export const enfriamiento = lista(() => [
   ["cuerpo", c.partesTanques()],
   ["detalle", c.partesRadiador()],
   ["tapa", c.partesMangueras()],
-  ["oscuro", c.partesVentilador()],
+  ["oscuro", c.partesAroVentilador()],
 ]);
+/** Bocas del motor donde entra cada manguera. */
+export const bocasAgua = lista(() => [["cuerpo", m.partesAgua()]]);
+export const aspas = lista(() => [["oscuro", c.partesAspas()]]);
 export const bateria = lista(() => [
   ["cuerpo", c.partesBateria()],
   ["tapa", c.partesTapaBateria()],
@@ -62,15 +78,26 @@ export const cables = lista(() => [
   ["cuerpo", c.partesFocos()],
   ["detalle", c.partesBombillas()],
 ]);
+export const cableArranque = lista(() => [["tapa", c.partesCableArranque()]]);
+// Un solo lado del carro: el otro es su reflejo
+
 export const suspension = lista(() => [
   ["cuerpo", c.partesSuspension()],
   ["detalle", c.partesVastagos()],
-  ["tapa", c.partesResortes()],
+  ["tapa", c.partesResorteAtras()],
 ]);
-export const frenos = lista(() => [
-  ["detalle", c.partesDiscos(), c.partesCampanas()],
+export const nudo = lista(() => [["cuerpo", c.partesNudo()]]);
+export const horquilla = lista(() => [["cuerpo", c.partesHorquilla()]]);
+export const barraDireccion = lista(() => [["detalle", c.partesBarraDireccion()]]);
+export const resorte = lista(() => [["tapa", c.partesResorte()]]);
+/** Lo que gira con la llanta y lo que se queda fijo en el nudo. */
+export const discos = lista(() => [
+  ["detalle", c.partesDiscos()],
+  ["oscuro", c.partesMazas()],
+]);
+export const calipers = lista(() => [
   ["cuerpo", c.partesCalipers()],
-  ["oscuro", c.partesPlacas(), c.partesMazas()],
+  ["oscuro", c.partesPlacas()],
   ["pasta", c.partesPastas()],
 ]);
 export const hules = lista(() => [["hule", c.partesHules()]]);

@@ -1,5 +1,12 @@
 import { useMemo } from "react";
-import { BackSide, BufferGeometry, Color, MeshBasicMaterial, MeshStandardMaterial } from "three";
+import {
+  BackSide,
+  BufferGeometry,
+  Color,
+  DoubleSide,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+} from "three";
 import { unir } from "../frenos/formas.ts";
 import { Pieza } from "../frenos/Pieza.tsx";
 import { COLOR } from "../tema.ts";
@@ -47,6 +54,14 @@ const inflar = (g: BufferGeometry) => {
   return grande;
 };
 
+let abiertas: ReturnType<typeof hacerAbiertas> | undefined;
+/** La carrocería con el cofre levantado. */
+const hacerAbiertas = () => {
+  const cuerpo = formas.geometriaSinCofre();
+  return { cuerpo, contorno: inflar(cuerpo), cofre: formas.geometriaCofre() };
+};
+const APERTURA = (58 * Math.PI) / 180;
+
 let hechas: ReturnType<typeof hacer> | undefined;
 const hacer = () => {
   const cuerpo = formas.geometriaCarroceria();
@@ -65,17 +80,26 @@ const hacer = () => {
 type Props = {
   /** 1: carro pintado. 0: solo queda el cristal transparente. */
   pintura?: number;
+  /** Con el cofre levantado. Solo para el carro transparente. */
+  abierto?: boolean;
+  /** Qué tanto se ven las micas de los faros en el carro transparente. */
+  faros?: number;
 };
 
 /** Carrocería: pintada, transparente o pasando de una a otra. */
-export const Carroceria: React.FC<Props> = ({ pintura = 0 }) => {
+export const Carroceria: React.FC<Props> = ({ pintura = 0, abierto = false, faros = 1 }) => {
   const f = useMemo(() => (hechas ??= hacer()), []);
+  const { cuerpo, contorno } = useMemo(
+    () => (abierto ? (abiertas ??= hacerAbiertas()) : f),
+    [abierto, f]
+  );
   const m = useMemo(
     () => ({
       // Primero se marca dónde está la superficie; así solo se ve la cara de enfrente del cristal
       tapa: new MeshBasicMaterial({ colorWrite: false, transparent: true }),
       cuerpo: cristal(0.1, 0.9, ORILLA),
       vidrio: cristal(0.68, 0.92, COLOR.liquido, 0.92),
+      cofre: Object.assign(cristal(0.4, 0.9, ORILLA, 0.45), { side: DoubleSide }),
       faro: cristal(0.8, 0.95, ORILLA, 0.1),
       // Va después de la carrocería: así no se ven las rayas del otro lado
       raya: new MeshBasicMaterial({
@@ -114,14 +138,21 @@ export const Carroceria: React.FC<Props> = ({ pintura = 0 }) => {
         <Pieza geometry={f.espejos} color={COLOR.corte} aspereza={0.42} />
       </EnParte>
       <EnParte desde={pintura} hasta={1}>
-        <mesh geometry={f.cuerpo} material={m.fondo} receiveShadow />
-        <mesh geometry={f.cuerpo} material={m.tapa} renderOrder={1} />
-        <mesh geometry={f.contorno} material={m.contorno} renderOrder={2} />
-        <mesh geometry={f.cuerpo} material={m.cuerpo} renderOrder={2} />
+        <mesh geometry={cuerpo} material={m.fondo} receiveShadow />
+        <mesh geometry={cuerpo} material={m.tapa} renderOrder={1} />
+        <mesh geometry={contorno} material={m.contorno} renderOrder={2} />
+        <mesh geometry={cuerpo} material={m.cuerpo} renderOrder={2} />
+        {abierto && abiertas ? (
+          <group position={formas.BISAGRA} rotation-z={APERTURA}>
+            <mesh geometry={abiertas.cofre} material={m.cofre} renderOrder={3} />
+          </group>
+        ) : null}
         <mesh geometry={f.vidrios} material={m.vidrio} renderOrder={3} />
         <mesh geometry={f.calaveras} material={m.vidrio} renderOrder={3} />
         <mesh geometry={f.parrilla} material={m.vidrio} renderOrder={3} />
-        <mesh geometry={f.faros} material={m.faro} renderOrder={3} />
+        <EnParte desde={0} hasta={pintura + (1 - pintura) * faros}>
+          <mesh geometry={f.faros} material={m.faro} renderOrder={3} />
+        </EnParte>
         <mesh geometry={f.espejos} material={m.vidrio} renderOrder={3} />
         <mesh geometry={f.rayas} material={m.raya} renderOrder={4} />
       </EnParte>

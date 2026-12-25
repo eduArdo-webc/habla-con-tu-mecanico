@@ -1,5 +1,6 @@
 /**
- * Dibuja el video completo con buena calidad. Uso: pnpm maestro
+ * Dibuja un video completo con buena calidad. Uso: pnpm maestro [id] [salida]
+ * Por ejemplo: pnpm maestro VideoPartes salida/partes-maestro.mp4 (sin datos, el de frenos).
  *
  * Es el modo rápido: unos 2 minutos en vez de media hora. `remotion render` deja que Chrome
  * use la tarjeta gráfica integrada; aquí se le pide la potente y se dibujan 6 cuadros a la vez.
@@ -10,6 +11,7 @@ import { readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
+const [id = "VideoFrenos", salida = "salida/frenos-maestro.mp4"] = process.argv.slice(2);
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
 
 const abrir = childProcess.spawn;
@@ -33,13 +35,13 @@ const serveUrl = await bundle({ entryPoint: `${process.cwd()}/src/index.ts` });
 const chromiumOptions = { gl: "angle" };
 const puppeteerInstance = await openBrowser("chrome", { chromiumOptions });
 const comunes = { serveUrl, chromiumOptions, puppeteerInstance, onBrowserLog: () => {} };
-const composition = await selectComposition({ ...comunes, id: "VideoFrenos" });
+const composition = await selectComposition({ ...comunes, id });
 
 let decena = 0;
 await renderMedia({
   ...comunes,
   composition,
-  outputLocation: "salida/frenos-maestro.mp4",
+  outputLocation: salida,
   codec: "h264",
   crf: 10,
   imageFormat: "png",

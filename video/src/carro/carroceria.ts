@@ -62,7 +62,7 @@ export const carroceria: Campo = (x, y, z) => {
 const MIN = [-15.4, 1.5, -9] as const;
 const MAX = [19.6, 16, 9] as const;
 
-export const geometriaCarroceria = () => mallar(carroceria, MIN, MAX, 0.16, true);
+export const geometriaCarroceria = () => mallar(carroceria, MIN, MAX, 0.2, true);
 
 let piel: BufferGeometry | undefined;
 const laPiel = () => (piel ??= geometriaCarroceria());
@@ -275,3 +275,26 @@ export const partesEspejos = () => {
   };
   return [conEspejo(unir(espejo, brazo, manija(-0.7), manija(-6.9)))];
 };
+
+// ---- Cofre aparte, para abrirlo ----
+
+const BISAGRA_X = 8.6;
+const FORMA_COFRE = zonaPlana(
+  [
+    [BISAGRA_X, -1],
+    [17.5, -1],
+    [17.5, 0],
+    [17.1, 4.2],
+    [15.6, 5.9],
+    [BISAGRA_X, 6.7],
+  ],
+  0.4
+);
+const cofreDesdeArriba: Campo = (x, y, z) =>
+  Math.max(FORMA_COFRE(x, Math.abs(z)), x < BISAGRA_X + 1 ? 9.5 - y : 7.4 - y);
+/** Donde gira el cofre al abrirse. */
+export const BISAGRA = [BISAGRA_X, deArriba([BISAGRA_X, 0]).y, 0] as const;
+export const geometriaSinCofre = () => calca((x, y, z) => -cofreDesdeArriba(x, y, z), 0);
+/** El cofre y su orilla, con la bisagra en el origen. */
+export const geometriaCofre = () =>
+  calca(cofreDesdeArriba, 0).translate(-BISAGRA[0], -BISAGRA[1], 0);

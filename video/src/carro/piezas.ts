@@ -1,4 +1,5 @@
 import {
+  CapsuleGeometry,
   CatmullRomCurve3,
   Path,
   Shape,
@@ -124,7 +125,7 @@ export const resorte = (radio: number, alambre: number, [desde, hasta]: Tramo, e
 export type Polea = { en: readonly [x: number, y: number]; radio: number };
 
 /** Contorno de una banda bien estirada alrededor de las poleas, a `extra` de su superficie. */
-const vueltaDeBanda = (poleas: readonly Polea[], extra: number) => {
+export const vueltaDeBanda = (poleas: readonly Polea[], extra: number) => {
   const tangentes = poleas.map((a, i) => {
     const b = poleas[(i + 1) % poleas.length];
     const [dx, dy] = [b.en[0] - a.en[0], b.en[1] - a.en[1]];
@@ -194,3 +195,7 @@ export const anillo = ([dentro, fuera]: Tramo, x: Tramo, orilla = 0.02) =>
     ],
     vueltas(fuera)
   );
+
+/** Cápsula centrada en el origen, a lo largo de X. `largo` incluye las puntas. */
+export const capsula = (radio: number, largo: number) =>
+  new CapsuleGeometry(radio, largo - 2 * radio, 8, 20).rotateZ(Math.PI / 2);

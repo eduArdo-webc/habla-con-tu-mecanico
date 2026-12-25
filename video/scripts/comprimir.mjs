@@ -1,17 +1,25 @@
 /**
- * Comprime el video maestro en dos pasadas para que pese poco en la web.
+ * Comprime el video maestro de una lección en dos pasadas para que pese poco en la web.
  * El archivo final se cambia de un solo golpe, y solo si el nuevo cabe en el límite de peso.
- * Uso: node scripts/comprimir.mjs entrada.mp4 salida.mp4 kbps
+ * Uso: pnpm comprimir [leccion] [kbps]. Por ejemplo: pnpm comprimir partes 420
+ * Lee salida/<leccion>-maestro.mp4 y escribe public/lecciones/<leccion>/<leccion>.mp4
  */
 import { spawnSync } from "node:child_process";
-import { renameSync, rmSync, statSync } from "node:fs";
-import { TOMAS } from "../src/guion.ts";
+import { mkdirSync, renameSync, rmSync, statSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
-const [entrada, salida, kbps] = process.argv.slice(2);
-if (!kbps) throw new Error("Faltan datos: entrada.mp4 salida.mp4 kbps");
+process.chdir(fileURLToPath(new URL("..", import.meta.url)));
+const [leccion = "frenos", kbps = "448"] = process.argv.slice(2);
+const entrada = `salida/${leccion}-maestro.mp4`;
+const carpeta = `../public/lecciones/${leccion}`;
+const salida = `${carpeta}/${leccion}.mp4`;
+mkdirSync(carpeta, { recursive: true });
 
 // Los cuadros completos van en los cambios de toma: en una imagen quieta se notaría un brinquito
-const completos = [6.9, 13.1, 21.9, ...Object.values(TOMAS).map(({ entra }) => entra[0])];
+// Cada lección los da en su guion como COMPLETOS: una lista de segundos.
+const { COMPLETOS: completos } = await import(
+  leccion === "frenos" ? "../src/guion.ts" : `../src/${leccion}/guion.ts`
+);
 
 const LIMITE = 2_950_000; // bytes
 const nuevo = `${entrada}.comprimido.mp4`;

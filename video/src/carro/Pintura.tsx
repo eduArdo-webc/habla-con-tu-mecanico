@@ -1,48 +1,17 @@
 import type { ReactNode } from "react";
-import { NotEqualStencilFunc, ReplaceStencilOp, ZeroStencilOp, type BufferGeometry } from "three";
-import { unir } from "../frenos/formas.ts";
+import { NotEqualStencilFunc, ReplaceStencilOp, ZeroStencilOp } from "three";
 import type { Parte } from "../revelado.ts";
-import { COLOR } from "../tema.ts";
+import { APAGADO, ENCENDIDO, NATURAL, type Paleta, type Trozo } from "./pinceles.ts";
 
-/** Pinceles: cada trozo dice qué papel tiene y el color sale de la paleta que se esté usando. */
-export type Pincel = "cuerpo" | "tapa" | "detalle" | "oscuro" | "hule" | "pasta";
-export type Trozo = { forma: BufferGeometry; pincel: Pincel };
-type Paleta = Record<Pincel, string>;
-
-/** Colores de cerca, cuando el motor es el protagonista. */
-export const NATURAL: Paleta = {
-  cuerpo: COLOR.campana,
-  tapa: COLOR.principal,
-  detalle: COLOR.corte,
-  oscuro: COLOR.bordeFuerte,
-  hule: COLOR.tinta,
-  pasta: COLOR.acento,
-};
-/** El sistema del que se está hablando: añil sólido. */
-export const ENCENDIDO: Paleta = {
-  cuerpo: COLOR.principal,
-  tapa: "#45309F", // entre "principal" y "liquido"
-  detalle: COLOR.corte,
-  oscuro: COLOR.principalFuerte,
-  hule: COLOR.tinta,
-  pasta: COLOR.acento,
-};
-/** Los demás sistemas: lila claro. */
-export const APAGADO: Paleta = {
-  cuerpo: "#DACBEA",
-  tapa: "#CDBBE2",
-  detalle: "#EBE1F4",
-  oscuro: "#BDAAD3",
-  hule: "#A48FC0",
-  pasta: "#F3CFE0",
-};
-
-/** Hace la lista una sola vez y une las formas del mismo color. */
-export const lista = (hacer: () => [Pincel, ...BufferGeometry[][]][]) => {
-  let hecha: Trozo[] | undefined;
-  return () =>
-    (hecha ??= hacer().map(([pincel, ...grupos]) => ({ pincel, forma: unir(...grupos.flat()) })));
-};
+export {
+  APAGADO,
+  ENCENDIDO,
+  lista,
+  NATURAL,
+  POLEAS_OSCURAS,
+  type Pincel,
+  type Trozo,
+} from "./pinceles.ts";
 
 /**
  * El sistema encendido se dibuja primero y deja una marca donde se ve. Con ella, lo que va
@@ -91,12 +60,15 @@ export type Estado = {
   presencia?: number;
   /** Cuánto tapa, cuando está apagado, al sistema encendido que tiene detrás. */
   tapa?: number;
+  /** Colores de cuando está encendido. */
+  paleta?: Paleta;
 };
 
 export const Sistema: React.FC<Estado & { trozos: Trozo[] }> = ({
   encendido = 0,
   presencia = 1,
   tapa = 1,
+  paleta = ENCENDIDO,
   trozos,
 }) => {
   const visible = (1 - encendido) * presencia;
@@ -104,7 +76,7 @@ export const Sistema: React.FC<Estado & { trozos: Trozo[] }> = ({
   return (
     <>
       <EnParte desde={0} hasta={encendido}>
-        <Pintado trozos={trozos} paleta={ENCENDIDO} mascara="pone" />
+        <Pintado trozos={trozos} paleta={paleta} mascara="pone" />
       </EnParte>
       <EnParte desde={encendido} hasta={medio}>
         <Pintado trozos={trozos} paleta={APAGADO} mascara="borra" />
@@ -115,3 +87,11 @@ export const Sistema: React.FC<Estado & { trozos: Trozo[] }> = ({
     </>
   );
 };
+
+/** Repite lo que lleva dentro, reflejado del otro lado del carro (z negativo). */
+export const LosDosLados: React.FC<{ children: ReactNode }> = ({ children }) => (
+  <>
+    {children}
+    <group scale-z={-1}>{children}</group>
+  </>
+);

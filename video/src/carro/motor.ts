@@ -14,6 +14,7 @@ import {
   manguera,
   polea,
   tornillo,
+  vueltaDeBanda,
   type Polea,
   type Punto,
   type Tramo,
@@ -199,8 +200,8 @@ export const partesBote = () => {
       [largo - 0.02, r - 0.03, 0.24],
       [largo, 0.3, 0.1],
       [largo - 0.05, 0],
-      [0.3, 0],
-      [0.3, 0.24],
+      [0.46, 0],
+      [0.46, 0.24],
     ]),
     // Canales para agarrarlo con la llave
     ...Array.from({ length: canales }, (_, i) =>
@@ -248,19 +249,47 @@ export const partesTapaBanda = () => [
     0.08
   ),
 ];
-export const geometriaBanda = () =>
-  banda([POLEAS.ciguenal, POLEAS.alternador, POLEAS.bomba], [PLANO[0] + 0.07, PLANO[1] - 0.07]);
-export const partesPoleas = () => [
-  polea(POLEAS.ciguenal, PLANO),
-  polea(POLEAS.bomba, PLANO),
-  cilZ(0.4, [2.7, 3.0], POLEAS.ciguenal.en, 0.02),
-  cilZ(0.3, [2.7, 3.0], POLEAS.bomba.en, 0.02),
+const EN_LA_BANDA = [POLEAS.ciguenal, POLEAS.alternador, POLEAS.bomba];
+export const geometriaBanda = () => banda(EN_LA_BANDA, [PLANO[0] + 0.07, PLANO[1] - 0.07]);
+
+export type NombrePolea = keyof typeof POLEAS;
+const EJES = { ciguenal: 0.4, bomba: 0.3, alternador: 0.16 } as const;
+/** Una polea con su centro en el origen, para que pueda girar. */
+export const partesPolea = (nombre: NombrePolea) => [
+  polea({ en: [0, 0], radio: POLEAS[nombre].radio }, PLANO),
+  cilZ(EJES[nombre], [nombre === "alternador" ? 2.45 : 2.7, 3.0], [0, 0], 0.02),
 ];
-/** Tornillo al centro de cada polea y marcas para que se note que gira. */
-export const partesCentros = () =>
-  [POLEAS.ciguenal, POLEAS.bomba].map(({ en, radio }) =>
-    haciaZ(tornillo(radio * 0.2, 0.12)).translate(en[0], en[1], PLANO[1] + 0.01)
-  );
+/** Tornillo del centro y tres hoyos para que se note que gira. */
+export const partesCentro = (nombre: NombrePolea) => {
+  const { radio } = POLEAS[nombre];
+  return [
+    haciaZ(tornillo(radio * 0.2, 0.12)).translate(0, 0, PLANO[1] + 0.01),
+    ...[0, 1, 2].map((i) =>
+      cilZ(radio * 0.13, [PLANO[1] - 0.2, PLANO[1] - 0.14], [radio * 0.51, 0], 0.01).rotateZ(
+        (i * 2 * Math.PI) / 3
+      )
+    ),
+  ];
+};
+
+const CAMINO_BANDA = vueltaDeBanda(EN_LA_BANDA, 0.09);
+const LARGOS_BANDA = CAMINO_BANDA.map((p, i) =>
+  p.distanceTo(CAMINO_BANDA[(i + 1) % CAMINO_BANDA.length])
+);
+const VUELTA_BANDA = LARGOS_BANDA.reduce((a, b) => a + b, 0);
+export const MARCAS_BANDA = 7;
+/** Lugar y ángulo de una marca de la banda cuando ya avanzó `d`, en el sentido del reloj. */
+export const enBanda = (marca: number, d: number) => {
+  const vueltas = marca / MARCAS_BANDA - d / VUELTA_BANDA;
+  let falta = (vueltas - Math.floor(vueltas)) * VUELTA_BANDA;
+  let i = 0;
+  while (falta > LARGOS_BANDA[i] && i < LARGOS_BANDA.length - 1) falta -= LARGOS_BANDA[i++];
+  const [a, b] = [CAMINO_BANDA[i], CAMINO_BANDA[(i + 1) % CAMINO_BANDA.length]];
+  const p = a.clone().lerp(b, falta / LARGOS_BANDA[i]);
+  return { x: p.x, y: p.y, angulo: Math.atan2(b.y - a.y, b.x - a.x) };
+};
+export const geometriaMarcaBanda = () =>
+  caja([-0.13, 0.13], [-0.03, 0.03], [PLANO[0] + 0.1, PLANO[1] - 0.1], 0.02);
 
 // ---- Alternador: aparte, porque es del sistema eléctrico ----
 
@@ -297,10 +326,6 @@ export const partesEmbobinado = () => [
       .rotateZ((i * Math.PI) / 6)
       .translate(AX, AY, 0)
   ),
-];
-export const partesPoleaAlternador = () => [
-  polea(POLEAS.alternador, PLANO),
-  cilZ(0.16, [2.45, 3.0], [AX, AY], 0.02),
 ];
 /** De aquí sale el cable hacia la batería. */
 export const BORNE_ALTERNADOR: Punto = [AX, AY + 0.35, 0.96];

@@ -50,10 +50,19 @@ type Barra = {
   alto?: number;
   color: string;
   radio?: number;
+  /** Va encima de otra barra. */
+  encima?: boolean;
 };
 
 /** Renglón de texto dibujado como barra: no hay letras chiquitas que no se puedan leer. */
-export const Barra: React.FC<Barra> = ({ en, largo, alto = 0.13, color, radio = alto / 2.05 }) => {
+export const Barra: React.FC<Barra> = ({
+  en,
+  largo,
+  alto = 0.13,
+  color,
+  radio = alto / 2.05,
+  encima = false,
+}) => {
   const forma = useMemo(() => {
     const y = alto / 2;
     return new ShapeGeometry(
@@ -68,7 +77,12 @@ export const Barra: React.FC<Barra> = ({ en, largo, alto = 0.13, color, radio = 
     );
   }, [largo, alto, radio]);
   return (
-    <mesh geometry={forma} position={[en[0], 0, en[1]]} rotation-x={-Math.PI / 2} receiveShadow>
+    <mesh
+      geometry={forma}
+      position={[en[0], encima ? 0.004 : 0, en[1]]}
+      rotation-x={-Math.PI / 2}
+      receiveShadow
+    >
       <meshStandardMaterial color={color} roughness={0.7} metalness={0} />
     </mesh>
   );

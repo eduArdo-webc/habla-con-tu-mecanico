@@ -229,3 +229,6 @@ export const acomodo = (s: number, desde: number) =>
 
 export const VEREDICTOS = { liso: 34.9, surcos: 39.1, delgado: 44 } as const;
 export const SELLOS = [47.8, 48.1, 48.4] as const;
+
+/** Segundos en los que el video comprimido lleva un cuadro completo (ver scripts/comprimir.mjs). */
+export const COMPLETOS = [6.9, 13.1, 21.9, ...Object.values(TOMAS).map(({ entra }) => entra[0])];
