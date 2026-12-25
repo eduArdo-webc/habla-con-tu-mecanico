@@ -51,8 +51,8 @@ export default async function LessonDetailPage({ params }: { params: Promise<{ s
       lessonSlug={lesson.slug}
       courseSlugs={ALL_LESSONS.map((l) => l.slug)}
       questions={lesson.quiz}
-      nextLessonHref={next ? `/curso/${next.slug}` : "/simulador"}
-      nextLessonTitle={next ? next.shortTitle : "Practicar en el simulador"}
+      nextLessonHref={next ? `/curso/${next.slug}` : "/carro"}
+      nextLessonTitle={next ? next.shortTitle : "Cómo funciona tu carro"}
     />
   );
 

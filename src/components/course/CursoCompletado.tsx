@@ -67,11 +67,11 @@ export function CursoCompletado({
           ¡Felicidades! Completaste las {total} lecciones
         </h2>
         <p className="mt-2 text-cuerpo">
-          Ya sabes qué preguntar en el taller. Ahora practica una visita en el simulador.
+          Ya sabes qué preguntar en el taller. Ahora mira cómo funciona tu carro por dentro.
         </p>
         <div className="mt-4 grid grid-cols-1 gap-3 md:flex md:flex-wrap">
-          <Link href="/simulador" className="btn-principal gap-[8px] px-[12px] md:px-5">
-            Practicar en el simulador
+          <Link href="/carro" className="btn-principal gap-[8px] px-[12px] md:px-5">
+            Ver cómo funciona
             <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
           </Link>
           {conEnlaceAlCurso && (

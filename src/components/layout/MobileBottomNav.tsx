@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, BookOpen, MessageCircleQuestion, FileSearch, Wrench } from "lucide-react";
+import { Home, BookOpen, MessageCircleQuestion, FileSearch, CarFront } from "lucide-react";
 
 const MOBILE_ITEMS = [
   { href: "/", label: "Inicio", icon: Home },
   { href: "/curso", label: "Curso", icon: BookOpen },
   { href: "/tutor", label: "Tutor", icon: MessageCircleQuestion },
   { href: "/revisor", label: "Revisor", icon: FileSearch },
-  { href: "/simulador", label: "Taller", icon: Wrench },
+  { href: "/carro", label: "Carro", icon: CarFront },
 ];
 
 export function MobileBottomNav() {

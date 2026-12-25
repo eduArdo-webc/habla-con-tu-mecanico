@@ -19,9 +19,9 @@ export function SafetyBanner() {
           guarda en tu navegador
         </p>
         <p className="mt-4 max-w-[75ch] text-suave">
-          Privacidad: lo que escribes al Tutor, al Simulador y al Revisor se procesa con la IA de
-          Google (Gemini) y Google puede usarlo para mejorar sus servicios. No compartas datos
-          personales como tu nombre, teléfono, dirección o placas.
+          Privacidad: lo que escribes al Tutor y al Revisor se procesa con la IA de Google (Gemini)
+          y Google puede usarlo para mejorar sus servicios. No compartas datos personales como tu
+          nombre, teléfono, dirección o placas.
         </p>
       </div>
     </footer>

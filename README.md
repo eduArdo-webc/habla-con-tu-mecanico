@@ -26,17 +26,20 @@ Plataforma web educativa gratuita, _mobile-first_ y en **español de México**, 
    - Si la foto es ilegible o faltan datos clave, pide lo que falta antes de opinar.
    - Entrega siempre el formato estructurado: 📋 **Tu cotización**, **¿Qué es?**, **Rango aproximado** en MXN (taller independiente vs. agencia, siempre con la advertencia `⚠️ Es solo una referencia: varía según ciudad, marca de la refacción y taller`), **Pregúntale a tu mecánico**, 🚩 **Señales de alerta** y **Semáforo** (`🟢` / `🟡` / `🔴`).
 
-4. **Visita al taller simulada (`/simulador`):**
-   - 5 escenarios base (`src/content/scenarios/scenarios.json`): frenos, afinación, batería, suspensión y testigo de _Check Engine_, combinando mecánicos honestos y cotizaciones infladas.
-   - Al tomar una decisión final, el evaluador entrega retroalimentación sobre la realidad del caso, qué hizo bien el usuario, qué se le pasó y qué debió preguntar.
+4. **Cómo funciona tu carro (`/carro`):**
+   - Carro en 3D que se gira con el dedo, el mouse o el teclado. Muestra cinco sistemas en movimiento: motor, enfriamiento, eléctrico, suspensión y frenos.
+   - Al tocar una pieza dice su nombre, qué hace y qué preguntarle al mecánico. No usa IA.
+   - Si el navegador no puede con el 3D, muestra el video de la lección con los mismos textos.
+   - Los enlaces viejos de `/simulador` llevan aquí.
 
 ---
 
 ## Stack técnico y arquitectura de seguridad
 
 - **Frontend y Backend:** Next.js 15 (App Router) + TypeScript + Tailwind CSS + `lucide-react`.
+- **Carro en 3D:** `three` y `@react-three/fiber`, que solo se descargan en `/carro`. Las piezas se arman con código en `src/components/carro/piezas/`; `scripts-carro/` revisa que no se atraviesen (`node scripts-carro/revisar-motor.ts`).
 - **Gestor de paquetes y calidad:** `pnpm`, ESLint y Prettier.
-- **IA (Proxy _server-side_):** Route Handlers en `src/app/api/{tutor,revisor,simulador}/route.ts` con `@google/genai` (`gemini-3.5-flash-lite`). **La API Key jamás se envía ni expone al navegador.**
+- **IA (Proxy _server-side_):** Route Handlers en `src/app/api/{tutor,revisor}/route.ts` con `@google/genai` (`gemini-3.5-flash-lite`). **La API Key jamás se envía ni expone al navegador.**
 - **Protección de costos:**
   - **Firebase App Check:** cliente en `src/lib/security/app-check-client.ts` (`X-Firebase-AppCheck`) y verificación _server-side_ con `jose` y las llaves públicas de Firebase (sin `firebase-admin`, que falla en Netlify) en `src/lib/security/app-check.ts`.
   - **Rate Limiting por IP + sesión:** ventana deslizante de 10 minutos (`src/lib/security/rate-limit.ts`).
@@ -131,4 +134,4 @@ El repositorio incluye [netlify.toml](./netlify.toml). Cada `git push` a `main` 
 ## Cómo editar contenido educativo
 
 - **Lecciones del curso:** edita cualquiera de los archivos JSON en `src/content/lessons/` y regístralo en `src/lib/course/lessons.ts`.
-- **Escenarios del simulador:** edita o agrega objetos en `src/content/scenarios/scenarios.json`. Los campos `honestyProfile`, `hiddenTruth`, `fairPriceRangeMxn` y `cluesOnGoodQuestions` permanecen exclusivamente en el servidor y nunca se envían al navegador antes de terminar la simulación.
+- **Piezas del carro en 3D:** edita los textos y las preguntas en `src/components/carro/contenido.ts`. Si una pieza no está explicada en las lecciones, anota la fuente junto a su texto.

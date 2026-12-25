@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, MessageCircleQuestion, FileSearch, Wrench } from "lucide-react";
+import { BookOpen, MessageCircleQuestion, FileSearch, CarFront } from "lucide-react";
 import { LogoMark } from "@/components/layout/LogoMark";
 
 const NAV_ITEMS = [
   { href: "/curso", label: "Curso", icon: BookOpen },
   { href: "/tutor", label: "Tutor IA", icon: MessageCircleQuestion },
   { href: "/revisor", label: "Revisor", icon: FileSearch },
-  { href: "/simulador", label: "Simulador", icon: Wrench },
+  { href: "/carro", label: "Tu carro", icon: CarFront },
 ];
 
 export function Navbar() {

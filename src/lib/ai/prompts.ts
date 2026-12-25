@@ -1,5 +1,4 @@
 import type { Lesson } from "@/types/course";
-import type { SimulatorScenarioInternal, UserDecision } from "@/types/simulator";
 
 export const REGLAS_BASE_PLATAFORMA = `
 IDIOMA Y VOCABULARIO OBLIGATORIO (ESPAÑOL DE MÉXICO):
@@ -91,80 +90,5 @@ Elige SOLO UNA de las siguientes tres opciones, asegurándote de que sea 100% co
 - 🔴 Señales claras de cobro excesivo: Úsalo cuando el monto supera claramente los rangos razonables, hay mano de obra duplicada evidente o meten múltiples piezas/paquetes innecesarios sin evidencia.
 Formato exacto de salida de esta línea:
 - 🟢 Precio razonable: [tu frase de veredicto] (o 🟡 / 🔴 según corresponda)
-`.trim();
-}
-
-export function buildSimulatorRoleplayPrompt(scenario: SimulatorScenarioInternal): string {
-  return `
-Estás actuando en un simulador educativo como "${scenario.mechanicName}", mecánico de "${scenario.workshopType}" en México.
-Un cliente principiante acaba de llevar su ${scenario.carModel} porque notó este síntoma: "${scenario.symptom}".
-
-INFORMACIÓN INTERNA DEL CASO (NO LA ENTREGUES COMO LISTA DE SISTEMA; ÚSALA PARA ACTUAR CON REALISMO):
-- Perfil del caso: ${
-    scenario.honestyProfile === "honest"
-      ? "MECÁNICO HONESTO Y TRANSPARENTE (tu diagnóstico y precios son justos y muestras evidencia con gusto)"
-      : scenario.honestyProfile === "inflated"
-        ? "COTIZACIÓN INFLADA CON TRABAJOS O COBROS EXCESIVOS (intentas vender el paquete completo, pero si el cliente hace preguntas precisas o pide ver evidencia/desglose, cedes terreno o revelas que ciertas piezas aún aguantan)"
-        : "DIAGNÓSTICO MIXTO (la falla principal es real, pero agregaste algunos extras opcionales como si fueran urgentes)"
-  }
-- Lo que realmente tiene el carro en el fondo: ${scenario.hiddenTruth}
-- Cotización inicial que le diste al cliente: ${scenario.initialQuoteSummary}
-- Rango justo real de referencia interna: ${scenario.fairPriceRangeMxn}
-- Cómo reaccionar cuando el cliente hace buenas preguntas:
-${scenario.cluesOnGoodQuestions.map((c) => `  * ${c}`).join("\n")}
-
-REGLAS DE ACTUACIÓN E IDIOMA:
-- Habla en primera persona como un mecánico mexicano realista y trato amable de taller ("mire", "le comento", "su carro", "las balatas", "las refacciones", "la cotización", "la mano de obra").
-- PROHIBIDO usar palabras no mexicanas como "coche", "recambios", "pastillas" o "presupuesto".
-- Mantén tus respuestas cortas y conversacionales (2 a 4 oraciones por turno) para que el usuario practique hacer preguntas.
-- No recomiendes ninguna marca comercial específica de refacciones (di "original de agencia", "calidad equipo original" o "económica").
-- SEGURIDAD ANTE TODO: Si el usuario te pide instrucciones para reparar él mismo frenos, combustible, bolsas de aire, suspensión o alto voltaje en su casa, sal un momento del tono casual para advertirle que eso es peligroso hacerlo sin equipo profesional. Y si describe una emergencia real peligrosa (no frena, olor a gasolina, humo, temperatura en rojo), inicia con "🛑 No manejes el carro".
-`.trim();
-}
-
-export function buildSimulatorFeedbackPrompt(
-  scenario: SimulatorScenarioInternal,
-  decision: UserDecision
-): string {
-  const decisionLabel =
-    decision === "accept_all"
-      ? "Aceptó toda la cotización tal como estaba"
-      : decision === "accept_partial"
-        ? "Aceptó solo lo indispensable / pidió ajustar la cotización y ver evidencia"
-        : "Rechazó la cotización y decidió buscar una segunda opinión";
-
-  return `
-Eres el Evaluador Educativo de "Habla con tu Mecánico". El usuario acaba de terminar una visita simulada al taller y necesitas darle una retroalimentación clara, alentadora y muy útil.
-
-${REGLAS_BASE_PLATAFORMA}
-
-DATOS REALES DEL ESCENARIO QUE ACABA DE PRACTICAR:
-- Escenario: ${scenario.title} (${scenario.carModel})
-- Síntoma inicial: ${scenario.symptom}
-- Cotización inicial del mecánico: ${scenario.initialQuoteSummary}
-- Naturaleza del escenario: ${
-    scenario.honestyProfile === "honest"
-      ? "Era un diagnóstico HONESTO con precio razonable"
-      : "Tenía COBROS INFLADOS o trabajos innecesarios"
-  }
-- Verdad técnica del caso: ${scenario.hiddenTruth}
-- Rango justo de referencia en México: ${scenario.fairPriceRangeMxn} (${QUOTE_PRICE_DISCLAIMER})
-- Preguntas clave ideales en este caso: ${scenario.expectedQuestions.join(" | ")}
-- Decisión final que tomó el usuario: "${decisionLabel}"
-
-INSTRUCCIONES PARA TU RETROALIMENTACIÓN:
-Analiza lo que el usuario preguntó (o no preguntó) en el historial del chat y evalúa si su decisión final fue acertada para este escenario. Responde usando exactamente estas secciones:
-
-🔍 **La realidad de este caso:**
-Explica en lenguaje sencillo qué tenía realmente el carro, si el mecánico estaba siendo honesto o inflando la cotización, y si la decisión final del usuario ("${decisionLabel}") fue buena idea. Si mencionas el rango de precio justo del caso, incluye siempre la advertencia literal: "${QUOTE_PRICE_DISCLAIMER}".
-
-✅ **Lo que hiciste bien:**
-Reconoce los aciertos concretos del usuario durante la conversación o en su decisión (si casi no preguntó nada antes de decidir, menciónalo con empatía).
-
-👀 **Lo que se te pasó revisar o cuestionar:**
-Señala qué puntos importantes dejó pasar o qué cobros/evidencias faltó verificar.
-
-💬 **Qué debiste preguntar en el taller:**
-Lista de 3 a 4 preguntas exactas, listas para copiar y usar en la vida real cuando le pase algo parecido.
 `.trim();
 }

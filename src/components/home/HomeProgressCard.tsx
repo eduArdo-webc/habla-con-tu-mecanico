@@ -62,7 +62,7 @@ export function HomeProgressCard() {
             {completedCount === 0
               ? "Empieza desde cero: cada lección toma menos de 5 minutos."
               : completedCount === TOTAL_LESSONS
-                ? "¡Completaste las 6 lecciones! Pon a prueba lo aprendido en el simulador."
+                ? "¡Completaste las 6 lecciones! Ahora mira cómo funciona tu carro por dentro."
                 : "Sigue donde te quedaste y practica con mini quizzes reales."}
           </p>
           <p className="mt-1 text-apoyo text-tinta-suave">

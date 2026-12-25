@@ -3,7 +3,7 @@ import {
   BookOpen,
   MessageCircleQuestion,
   FileSearch,
-  Wrench,
+  CarFront,
   Check,
   BadgeCheck,
   AlertTriangle,
@@ -43,13 +43,13 @@ const MODULES = [
     icon: MessageCircleQuestion,
   },
   {
-    href: "/simulador",
-    badge: "5 escenarios reales",
-    title: "Visita al taller simulada",
+    href: "/carro",
+    badge: "5 sistemas en 3D",
+    title: "Cómo funciona tu carro",
     description:
-      "Practica frente a un mecánico virtual antes de ir al taller real: descubre cuándo el cobro es honesto y cuándo está inflado.",
-    cta: "Practicar en el taller",
-    icon: Wrench,
+      "Gira el carro, míralo por dentro y toca sus piezas: te decimos qué hace cada una y qué preguntarle a tu mecánico.",
+    cta: "Ver el carro por dentro",
+    icon: CarFront,
   },
 ];
 

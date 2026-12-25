@@ -21,7 +21,7 @@ const texto = Asap({
 export const metadata: Metadata = {
   title: "Habla con tu Mecánico | Entiende tu carro y evita cobros de más",
   description:
-    "Plataforma gratuita en español de México para principiantes: aprende las partes básicas de tu carro, revisa cotizaciones de taller y practica cómo hablar con tu mecánico.",
+    "Plataforma gratuita en español de México para principiantes: aprende las partes básicas de tu carro, mira en 3D cómo funciona y revisa cotizaciones de taller.",
 };
 
 export const viewport: Viewport = {
