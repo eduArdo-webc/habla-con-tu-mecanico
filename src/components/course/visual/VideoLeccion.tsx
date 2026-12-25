@@ -4,11 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { AvisoServicio } from "@/components/ui/AvisoServicio";
 
-const VIDEO = "/lecciones/frenos/frenos.mp4";
-const PORTADA = "/lecciones/frenos/portada.jpg";
+interface VideoLeccionProps {
+  /** Carpeta en public/lecciones; el video lleva el mismo nombre. */
+  carpeta: string;
+  segundos: number;
+  nombre: string;
+  /** Id de la versión escrita del video. */
+  descritoPor: string;
+}
 
-/** `descritoPor` es el id de la versión escrita del video. */
-export function VideoLeccion({ descritoPor }: { descritoPor: string }) {
+export function VideoLeccion({ carpeta, segundos, nombre, descritoPor }: VideoLeccionProps) {
   const marcoRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const botonRef = useRef<HTMLButtonElement>(null);
@@ -18,7 +23,7 @@ export function VideoLeccion({ descritoPor }: { descritoPor: string }) {
     const video = videoRef.current;
     if (!video) return;
     // El MP4 se pide hasta aquí. play() va en el mismo toque: si no, iPhone lo bloquea
-    video.src = VIDEO;
+    video.src = `/lecciones/${carpeta}/${carpeta}.mp4`;
     // Si no carga, avisa onError; en otro caso quedan los controles para volver a intentar
     video.play().catch(() => {});
     setEstado("iniciado");
@@ -57,7 +62,7 @@ export function VideoLeccion({ descritoPor }: { descritoPor: string }) {
       >
         <video
           ref={videoRef}
-          poster={PORTADA}
+          poster={`/lecciones/${carpeta}/portada.jpg`}
           width={1080}
           height={1350}
           preload="none"
@@ -65,7 +70,7 @@ export function VideoLeccion({ descritoPor }: { descritoPor: string }) {
           controls={estado === "iniciado"}
           tabIndex={estado === "iniciado" ? 0 : undefined}
           onError={avisarError}
-          aria-label="Video: cómo frenan las balatas y el disco"
+          aria-label={`Video: ${nombre}`}
           aria-describedby={descritoPor}
           className="block aspect-[4/5] w-full focus-visible:-outline-offset-4"
         />
@@ -85,7 +90,7 @@ export function VideoLeccion({ descritoPor }: { descritoPor: string }) {
         )}
       </div>
 
-      <p className="mt-2 text-apoyo text-tinta-suave">52 segundos · sin sonido</p>
+      <p className="mt-2 text-apoyo text-tinta-suave">{segundos} segundos · sin sonido</p>
 
       {estado === "error" && (
         <div className="mt-3 max-w-[440px]">

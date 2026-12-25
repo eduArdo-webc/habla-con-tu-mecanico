@@ -7,7 +7,8 @@ import { GlossaryList } from "@/components/course/GlossaryList";
 import { MiniQuiz } from "@/components/course/MiniQuiz";
 import { LessonProgressTracker } from "@/components/course/LessonProgressTracker";
 import { ContextualTutorDrawer } from "@/components/course/ContextualTutorDrawer";
-import { LeccionFrenos } from "@/components/course/frenos/LeccionFrenos";
+import { CONTENIDO_VISUAL } from "@/components/course/visual/contenido";
+import { LeccionVisual } from "@/components/course/visual/LeccionVisual";
 import { CabeceraMuro } from "@/components/ui/Muro";
 
 export function generateStaticParams() {
@@ -78,9 +79,16 @@ export default async function LessonDetailPage({ params }: { params: Promise<{ s
     </nav>
   );
 
-  if (lesson.slug === "frenos-balatas-discos-rectificado") {
+  const contenido = CONTENIDO_VISUAL[lesson.slug];
+  if (contenido) {
     return (
-      <LeccionFrenos lesson={lesson} encabezado={encabezado} quiz={quiz} paginacion={paginacion} />
+      <LeccionVisual
+        lesson={lesson}
+        contenido={contenido}
+        encabezado={encabezado}
+        quiz={quiz}
+        paginacion={paginacion}
+      />
     );
   }
 
