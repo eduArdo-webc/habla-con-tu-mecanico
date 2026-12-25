@@ -33,18 +33,10 @@
     /* Alto de las barras fijas; sirve para que nada quede tapado */
     --alto-encabezado: 61px;
     --alto-menu: calc(61px + env(safe-area-inset-bottom));
-    /* Lugar para el sello de Netlify, que mide 197 × 64 px abajo a la derecha. Si se apaga, poner 0px
-       en los dos (y en la regla de celular acostado) */
-    --hueco-sello: 64px;
+    /* Lugar para el sello de Netlify, que está apagado. Si vuelve, mide 197 × 64 px abajo a la derecha:
+       poner --hueco-sello en 64px y, en celular acostado (640 a 767 px), 0px y --lado-sello en 200px */
+    --hueco-sello: 0px;
     --lado-sello: 0px;
-  }
-
-  /* Celular acostado: hay poco alto, así que el menú se recorre a la izquierda en vez de subir */
-  @media (min-width: 640px) and (max-width: 767px) {
-    :root {
-      --hueco-sello: 0px;
-      --lado-sello: 200px;
-    }
   }
 
   @media (min-width: 768px) {
