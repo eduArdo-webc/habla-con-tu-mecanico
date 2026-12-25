@@ -49,6 +49,7 @@ export default async function LessonDetailPage({ params }: { params: Promise<{ s
   const quiz = (
     <MiniQuiz
       lessonSlug={lesson.slug}
+      courseSlugs={ALL_LESSONS.map((l) => l.slug)}
       questions={lesson.quiz}
       nextLessonHref={next ? `/curso/${next.slug}` : "/simulador"}
       nextLessonTitle={next ? next.shortTitle : "Practicar en el simulador"}

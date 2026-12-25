@@ -5,11 +5,14 @@ import Link from "next/link";
 import { CircleCheck, CircleX, HelpCircle, RotateCcw, ArrowRight, Award } from "lucide-react";
 import type { QuizQuestion } from "@/types/course";
 import { progressRepository } from "@/lib/storage/progress";
+import { CursoCompletado } from "@/components/course/CursoCompletado";
 import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
 import { Ficha } from "@/components/ui/Ficha";
 
 interface MiniQuizProps {
   lessonSlug: string;
+  /** Todas las lecciones del curso, para saber cuándo se completó. */
+  courseSlugs: string[];
   questions: [QuizQuestion, QuizQuestion, QuizQuestion];
   nextLessonHref?: string;
   nextLessonTitle?: string;
@@ -17,12 +20,14 @@ interface MiniQuizProps {
 
 export function MiniQuiz({
   lessonSlug,
+  courseSlugs,
   questions,
   nextLessonHref,
   nextLessonTitle,
 }: MiniQuizProps) {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [courseDone, setCourseDone] = useState(false);
   const [savedBest, setSavedBest] = useState<number | null>(null);
 
   useEffect(() => {
@@ -60,6 +65,7 @@ export function MiniQuiz({
       questions.length
     );
     setSavedBest(updated.lessons[lessonSlug]?.quizScore ?? currentScore);
+    setCourseDone(courseSlugs.every((slug) => updated.lessons[slug]?.completed));
   }
 
   function handleRetry() {
@@ -219,13 +225,22 @@ export function MiniQuiz({
                 Volver a intentar
               </button>
 
-              {passed && nextLessonHref && (
+              {passed && !courseDone && nextLessonHref && (
                 <Link href={nextLessonHref} className="btn-principal gap-[8px] px-[12px] md:px-5">
                   Siguiente: {nextLessonTitle}
                   <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
                 </Link>
               )}
             </div>
+          </div>
+        )}
+      </div>
+
+      {/* Siempre presente para que el lector de pantalla anuncie la felicitación */}
+      <div role="status">
+        {submitted && passed && courseDone && (
+          <div className="mt-6">
+            <CursoCompletado total={courseSlugs.length} conEnlaceAlCurso />
           </div>
         )}
       </div>

@@ -5,6 +5,7 @@ import { RotateCcw } from "lucide-react";
 import { ALL_LESSONS } from "@/lib/course/lessons";
 import { progressRepository } from "@/lib/storage/progress";
 import type { UserProgressState } from "@/types/course";
+import { CursoCompletado } from "@/components/course/CursoCompletado";
 import { LessonCard } from "@/components/course/LessonCard";
 import { CabeceraMuro } from "@/components/ui/Muro";
 import { Tramos } from "@/components/ui/Tramos";
@@ -55,6 +56,8 @@ export default function CursoPage() {
       />
 
       <div className="max-w-[760px] space-y-6 md:space-y-8">
+        {completedCount === ALL_LESSONS.length && <CursoCompletado total={ALL_LESSONS.length} />}
+
         {/* Los tramos dicen cuántas lecciones van; el camino de abajo, cuáles */}
         <section className="rounded-panel bg-suave px-4 py-5 text-cuerpo md:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 font-bold">
