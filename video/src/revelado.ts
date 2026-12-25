@@ -68,7 +68,8 @@ export const crearDibujante = ((opciones: WebGLRendererParameters) => {
     preserveDrawingBuffer: true,
   });
   const dibujar = dibujante.render.bind(dibujante);
-  const pasada = new WebGLRenderTarget(1, 1, { type: HalfFloatType });
+  // La plantilla (stencil) la usa el carro transparente; las demás escenas no la tocan
+  const pasada = new WebGLRenderTarget(1, 1, { type: HalfFloatType, stencilBuffer: true });
   const suma = new WebGLRenderTarget(1, 1, { type: FloatType, depthBuffer: false });
   const sumar = lamina(
     pasada,

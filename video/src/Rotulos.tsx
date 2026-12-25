@@ -91,15 +91,16 @@ export const Medida: React.FC<{ opacidad: number; de: Punto; a: Punto }> = ({
   );
 };
 
-export type Veredicto = "bien" | "cuidado" | "peligro";
+export type Veredicto = "bien" | "cuidado" | "peligro" | "alto";
 
 const VEREDICTO = {
   bien: { fondo: COLOR.bien, tinta: COLOR.blanco },
   cuidado: { fondo: COLOR.cuidado, tinta: COLOR.tinta },
   peligro: { fondo: COLOR.peligro, tinta: COLOR.blanco },
+  alto: { fondo: COLOR.peligro, tinta: COLOR.blanco }, // cuando hay que hacer algo ya: un tache diría "no lo hagas"
 } as const;
 
-/** Palomita, llave de taller o tache, en un cuadro de 100 × 100. */
+/** Palomita, llave de taller, tache o signo de admiración, en un cuadro de 100 × 100. */
 const Icono: React.FC<{ tipo: Veredicto }> = ({ tipo }) => {
   const { tinta } = VEREDICTO[tipo];
   if (tipo === "cuidado") {
@@ -108,6 +109,14 @@ const Icono: React.FC<{ tipo: Veredicto }> = ({ tipo }) => {
         transform="rotate(45 50 50)"
         fill={tinta}
         d="M41 6V24a9 9 0 0 0 18 0V6A21 21 0 0 1 59 43V86a9 9 0 0 1 -18 0V43A21 21 0 0 1 41 6Z"
+      />
+    );
+  }
+  if (tipo === "alto") {
+    return (
+      <path
+        fill={tinta}
+        d="M36 26a14 14 0 0 1 28 0L59 50a9 9 0 0 1 -18 0ZM50 67a11.5 11.5 0 1 0 .01 0Z"
       />
     );
   }
