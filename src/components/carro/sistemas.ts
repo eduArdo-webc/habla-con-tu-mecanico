@@ -1,5 +1,6 @@
 import type { SistemaId } from "./contenido";
 import type { Trozo } from "./piezas";
+import { avanzarCaja, ESTADO_CAJA, giroLlantas, PIEZAS_CAJA, quietoCaja } from "./piezas/caja";
 import {
   avanzarElectrico,
   ESTADO_ELECTRICO,
@@ -141,6 +142,17 @@ export const armarMaquinas = (): Record<SistemaId, Maquina> => ({
     piezas: PIEZAS_FRENOS,
     enElCarro: ({ giro }) => ({ llanta: { sube: 0, gira: -giro } }),
   }),
+  caja: maquina({
+    inicial: ESTADO_CAJA,
+    avanzar: avanzarCaja,
+    quieto: quietoCaja,
+    piezas: PIEZAS_CAJA,
+    // El motor cuenta su ángulo hacia adelante
+    enElCarro: (estado) => ({
+      motor: MOTOR_QUIETO - estado.motor,
+      llanta: { sube: 0, gira: giroLlantas(estado) },
+    }),
+  }),
 });
 
 const formasDe = (piezas: Record<string, readonly { trozos: () => Trozo[] }[]>) =>
@@ -154,4 +166,5 @@ export const TAREAS_DE: Record<SistemaId, (() => unknown)[]> = {
   electrico: formasDe(PIEZAS_ELECTRICO),
   suspension: formasDe(PIEZAS_SUSPENSION),
   frenos: formasDe(PIEZAS_FRENOS),
+  caja: formasDe(PIEZAS_CAJA),
 };

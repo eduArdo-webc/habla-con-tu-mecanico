@@ -27,7 +27,7 @@ Plataforma web educativa gratuita, _mobile-first_ y en **español de México**, 
    - Entrega siempre el formato estructurado: 📋 **Tu cotización**, **¿Qué es?**, **Rango aproximado** en MXN (taller independiente vs. agencia, siempre con la advertencia `⚠️ Es solo una referencia: varía según ciudad, marca de la refacción y taller`), **Pregúntale a tu mecánico**, 🚩 **Señales de alerta** y **Semáforo** (`🟢` / `🟡` / `🔴`).
 
 4. **Cómo funciona tu carro (`/carro`):**
-   - Carro en 3D que se gira con el dedo, el mouse o el teclado. Muestra cinco sistemas en movimiento: motor, enfriamiento, eléctrico, suspensión y frenos.
+   - Carro en 3D que se gira con el dedo, el mouse o el teclado. Muestra seis sistemas en movimiento: motor, enfriamiento, eléctrico, suspensión, frenos y caja.
    - Al tocar una pieza dice su nombre, qué hace y qué preguntarle al mecánico. No usa IA.
    - Si el navegador no puede con el 3D, muestra el video de la lección con los mismos textos.
    - Los enlaces viejos de `/simulador` llevan aquí.

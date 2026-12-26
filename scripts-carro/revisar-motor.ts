@@ -154,8 +154,8 @@ const UNIONES: Union[] = [
   },
   {
     entre: ["filtro de aire", "caja de velocidades"],
-    razon: "la pata de la caja del filtro se apoya en la caja de velocidades",
-    donde: ([x, y, z]) => cerca(x, -1.35, -0.75) && cerca(y, 0.9, 1.5) && cerca(z, -4.75, -4.2),
+    razon: "la caja del filtro se apoya en la pata de la caja de velocidades",
+    donde: ([x, y, z]) => cerca(x, -1.35, -0.75) && cerca(y, 2.45, 2.5) && cerca(z, -4.75, -4.2),
   },
   {
     entre: ["alternador", "bloque"],

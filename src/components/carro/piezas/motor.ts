@@ -424,8 +424,6 @@ const partesCajaAire = () => {
   const { x, y, z } = AIRE;
   return [
     caja(x, [y[0], 3.2], z, 0.12),
-    // Pata que la apoya en la caja de velocidades
-    caja([-1.35, -0.75], [0.9, 2.5], [-4.75, -4.2], 0.08),
     caja([x[0] - 0.06, x[1] + 0.06], [3.14, 3.3], [z[0] - 0.06, z[1] + 0.06], 0.05),
   ];
 };

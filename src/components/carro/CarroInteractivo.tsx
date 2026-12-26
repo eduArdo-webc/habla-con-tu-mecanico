@@ -16,6 +16,7 @@ import dynamic from "next/dynamic";
 import {
   ArrowUpDown,
   CircleStop,
+  Cog,
   Droplets,
   ListRestart,
   Power,
@@ -48,6 +49,7 @@ const ICONOS: Record<SistemaId, LucideIcon> = {
   electrico: Zap,
   suspension: ArrowUpDown,
   frenos: CircleStop,
+  caja: Cog,
 };
 
 const MENOS_MOVIMIENTO = "(prefers-reduced-motion: reduce)";
@@ -386,7 +388,7 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
               type="button"
               aria-pressed={vista === id}
               onClick={() => verVista(id)}
-              className={`min-h-[48px] px-2 py-2 text-cuerpo font-bold leading-tight transition-colors duration-200 last:odd:col-span-2 focus-visible:-outline-offset-4 ${
+              className={`min-h-[48px] px-2 py-2 text-cuerpo font-bold leading-tight transition-colors duration-200 last:odd:col-span-2 md:last:odd:col-span-3 lg:last:odd:col-span-2 focus-visible:-outline-offset-4 ${
                 vista === id
                   ? "bg-principal text-white focus-visible:outline-white"
                   : "bg-superficie text-principal hover:bg-suave"

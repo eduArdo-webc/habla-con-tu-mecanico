@@ -1,4 +1,5 @@
 import type { PiezaMotor } from "./piezas";
+import type { PIEZAS_CAJA } from "./piezas/caja";
 import type { PIEZAS_ELECTRICO } from "./piezas/electrico";
 import type { PIEZAS_ENFRIAMIENTO } from "./piezas/enfriamiento";
 import type { PIEZAS_FRENOS } from "./piezas/frenos";
@@ -14,6 +15,7 @@ type PiezasDe = {
   electrico: Exclude<keyof typeof PIEZAS_ELECTRICO, "resto">;
   suspension: Exclude<keyof typeof PIEZAS_SUSPENSION, "resto">;
   frenos: Exclude<keyof typeof PIEZAS_FRENOS, "resto">;
+  caja: keyof typeof PIEZAS_CAJA;
 };
 export type SistemaId = keyof PiezasDe;
 export type PiezaId = PiezasDe[SistemaId];
@@ -278,6 +280,60 @@ export const SISTEMAS: { [S in SistemaId]: SistemaDelCarro<PiezasDe[S]> } = {
         pregunta: "¿Qué grosor tienen y cuál es su mínimo?",
         seVe: { desde: -150, hasta: -20, mejor: -110, elevacion: 30 },
         deCerca: EN_LA_RUEDA,
+      },
+    ],
+  },
+  caja: {
+    nombre: "Caja",
+    tituloPiezas: "Piezas de la caja",
+    accion: { empezar: "Meter segunda", terminar: "Volver a primera" },
+    nota: "Es una maqueta de una caja estándar en cámara lenta. Solo muestra dos velocidades.",
+    piezas: [
+      {
+        id: "cuerpoCaja",
+        nombre: "Caja",
+        // lección 01
+        queHace: "Lleva la fuerza del motor hasta las llantas y cambia de velocidad.",
+        pregunta: SISTEMA_Y_ESPERA,
+        seVe: { desde: -140, hasta: 20, mejor: -48, elevacion: 28 },
+      },
+      {
+        id: "clutch",
+        nombre: "Clutch",
+        // aprobado; fuente: https://www.motor.es/que-es/transmision
+        queHace:
+          "Conecta y desconecta el giro del motor con la caja. En una automática, ese trabajo lo hace un convertidor de par.",
+        pregunta: SISTEMA_Y_ESPERA,
+        seVe: { desde: -140, hasta: 20, mejor: -48, elevacion: 28 },
+      },
+      {
+        id: "engranes",
+        nombre: "Engranes",
+        // aprobado; fuente: https://www.motor.es/noticias/como-funciona-caja-de-cambios-202065744.html
+        queHace:
+          "Son de distintos tamaños. En primera dan más fuerza y menos velocidad; al subir de velocidad, es al revés.",
+        pregunta: SISTEMA_Y_ESPERA,
+        seVe: { desde: -140, hasta: 20, mejor: -48, elevacion: 28 },
+      },
+      {
+        id: "diferencial",
+        nombre: "Diferencial",
+        // aprobado; fuentes: https://www.motor.es/que-es/diferencial y https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/diferencial-coche/
+        queHace:
+          "Reparte el giro entre las dos llantas y deja que la de afuera gire más rápido en las curvas.",
+        pregunta: SISTEMA_Y_ESPERA,
+        // Desde atrás: por delante lo tapan los engranes
+        seVe: { desde: -175, hasta: -115, mejor: -140, elevacion: 34 },
+        deCerca: { objetivo: [11.2, 3.7, -3.2], largo: 5.5, alto: 4 },
+      },
+      {
+        id: "flechas",
+        nombre: "Flechas",
+        // aprobado; fuente: https://www.motor.es/que-es/palier
+        queHace: "Llevan el giro del diferencial a las llantas.",
+        pregunta: SISTEMA_Y_ESPERA,
+        seVe: { desde: -140, hasta: 20, mejor: -48, elevacion: 28 },
+        deCerca: { objetivo: [11.6, 4.2, 0], largo: 14.5, alto: 4.5 },
       },
     ],
   },

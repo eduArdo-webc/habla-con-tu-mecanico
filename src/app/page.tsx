@@ -44,7 +44,7 @@ const MODULES = [
   },
   {
     href: "/carro",
-    badge: "5 sistemas en 3D",
+    badge: "6 sistemas en 3D",
     title: "Cómo funciona tu carro",
     description:
       "Gira el carro, míralo por dentro y toca sus piezas: te decimos qué hace cada una y qué preguntarle a tu mecánico.",

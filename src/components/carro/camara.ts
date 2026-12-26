@@ -17,6 +17,7 @@ const ENCUADRES: Record<Vista, Encuadre> = {
   electrico: { objetivo: [15.1, 7.2, 0], largo: 14.5, alto: 5, azimut: 20, elevacion: 32 },
   suspension: { objetivo: [11, 5, 5.5], largo: 9, alto: 12.2, azimut: 60, elevacion: 16 },
   frenos: { objetivo: [9.8, 4.75, -5.1], largo: 7, alto: 4.6, azimut: -135, elevacion: 30 },
+  caja: { objetivo: [12.1, 4.7, -3.1], largo: 8, alto: 5.6, azimut: -48, elevacion: 28 },
 };
 
 /** El mismo ángulo, contado para llegar por el camino más corto desde `cerca`. */

@@ -199,6 +199,7 @@ const SOMBRAS: Record<Vista, { centro: readonly [number, number, number]; radio:
   electrico: { centro: LUGAR_MOTOR, radio: 11 },
   suspension: { centro: [11, 4, 0], radio: 11 },
   frenos: { centro: [10, 4, -2.5], radio: 9 },
+  caja: { centro: [12, 4, -1.5], radio: 10 },
 };
 
 function Luces({ vista }: { vista: Vista }) {

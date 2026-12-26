@@ -160,12 +160,17 @@ const colorDe = (pieza: string, parte: string, elegida: PiezaId | null): Paleta 
 
 const DEL_MOTOR = Object.entries(MOTOR);
 const DE_JUNTO = Object.entries(VECINOS);
+/** Los sistemas que traen su versión de algo que va atornillado al motor. */
+const SU_PROPIO: Partial<Record<SistemaId, keyof typeof VECINOS>> = {
+  electrico: "alternador",
+  caja: "cajaVelocidades",
+};
 type PropsMotor = {
   /** Falso cuando solo acompaña a otro sistema: va pálido y no tapa nada. */
   encendido: boolean;
   elegida: PiezaId | null;
-  /** El sistema eléctrico trae su propio alternador. */
-  conAlternador: boolean;
+  /** Lo que no se dibuja, porque el sistema que se está viendo trae el suyo. */
+  sin: keyof typeof VECINOS | null;
   moviles: Moviles;
   motor: (grupo: Group | null) => void;
 };
@@ -173,14 +178,14 @@ type PropsMotor = {
 const MotorEnCarro = memo(function MotorEnCarro({
   encendido,
   elegida,
-  conAlternador,
+  sin,
   moviles,
   motor,
 }: PropsMotor) {
   const dibujar = ([nombre, partes]: (typeof DEL_MOTOR)[number] | (typeof DE_JUNTO)[number]) => {
     const suyo = encendido && nombre in MOTOR;
     return (
-      <group key={nombre} name={nombre} visible={nombre !== "alternador" || conAlternador}>
+      <group key={nombre} name={nombre} visible={nombre !== sin}>
         {partes.map((parte) => (
           <ParteEnCarro
             key={parte.nombre}
@@ -292,6 +297,7 @@ export function Carro3D({
       electrico: en("electrico"),
       suspension: en("suspension"),
       frenos: en("frenos"),
+      caja: en("caja"),
     } satisfies Record<Vista, unknown>;
   });
   const pintura = useRef<number | null>(null); // 1: pintado. 0: transparente
@@ -372,7 +378,7 @@ export function Carro3D({
           <MotorEnCarro
             encendido={sistema === "motor"}
             elegida={sistema === "motor" ? pieza : null}
-            conAlternador={sistema !== "electrico"}
+            sin={SU_PROPIO[sistema] ?? null}
             moviles={moviles}
             motor={guardar.motor}
           />

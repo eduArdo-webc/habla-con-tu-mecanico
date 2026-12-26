@@ -199,6 +199,8 @@ export const cajaVelocidades = lista(() => [
       ),
       cilZ(1.12, [-4.75, -3.05], DIFERENCIAL, 0.16),
       cilZ(0.55, [-5.0, -2.8], DIFERENCIAL, 0.08),
+      // Pata en la que se apoya la caja del filtro de aire
+      caja([-1.35, -0.75], [0.9, 2.5], [-4.75, -4.2], 0.08),
     ],
   ],
   [
