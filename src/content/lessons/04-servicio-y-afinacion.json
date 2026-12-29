@@ -26,17 +26,17 @@
         "Muchos talleres y agencias arman 'paquetes plus' llenos de químicos o limpiezas que tu carro no necesita si funciona parejito:"
       ],
       "bullets": [
-        "Aditivos 'mágicos' para aceite o gasolina: un buen aceite moderno ya trae todos los aditivos necesarios.",
+        "Aditivos 'mágicos': un buen aceite ya trae los que necesita. Los de gasolina solo acéptalos si los pide tu manual, como pasa con algunos motores turbo.",
         "Lavado de inyectores en cada visita: si el carro arranca bien, no tironea ni gasta gasolina de más, no siempre es obligatorio en servicios menores.",
-        "Cambio de bujías de iridio antes de tiempo: las bujías convencionales de cobre duran unos 20,000 km, pero muchas de iridio o platino duran de 60,000 a 100,000 km.",
+        "Cambio de bujías de iridio antes de tiempo: las de cobre suelen durar entre 30,000 y 50,000 km, y muchas de iridio o platino, de 60,000 a 100,000 km o más. Tu manual dice cuándo le tocan a tu motor.",
         "Lavado de motor a chorro de agua a presión: puede mojar sensores y bobinas eléctricas provocando fallas que no tenías."
       ]
     }
   ],
   "realWorldExample": {
     "title": "La afinación de $6,900 MXN llena de aditivos",
-    "situation": "Jorge llevó su Kia Rio con 20,000 km a servicio. Le entregaron una hoja con 'paquete premium' de $6,900 MXN que incluía descarbonización, tres aditivos distintos, lavado de cuerpo de aceleración, bujías nuevas y sanitización.",
-    "whatHappened": "Jorge revisó la tabla del manual de su carro para los 20,000 km: solo correspondía aceite sintético, filtro de aceite, filtro de aire y filtro de cabina. Pidió cotizar únicamente lo indicado en el manual y pagó $2,450 MXN.",
+    "situation": "Jorge llevó su Kia Rio 2018 con 20,000 km a servicio. Le entregaron una hoja con 'paquete premium' de $6,900 MXN que incluía descarbonización, tres aditivos distintos, lavado de cuerpo de aceleración, bujías nuevas y sanitización.",
+    "whatHappened": "Jorge revisó la tabla del manual de su carro para los 20,000 km: no aparecían ni los aditivos ni la descarbonización ni las bujías. Pidió cotizar únicamente lo indicado en el manual y pagó cerca de $3,300 MXN.",
     "keyTakeaway": "El manual de propietario de tu carro es tu mejor escudo: pide que coticen solo lo que marca el kilometraje actual y que separen cualquier sugerencia opcional."
   },
   "glossary": [

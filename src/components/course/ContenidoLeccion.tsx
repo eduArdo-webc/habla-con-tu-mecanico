@@ -47,11 +47,11 @@ export function SeccionesLeccion({ sections }: { sections: LessonSection[] }) {
   );
 }
 
-/** Ejemplo real */
+/** Ejemplo ilustrativo: los casos no son de personas reales */
 export function EjemploLeccion({ example }: { example: RealWorldExample }) {
   return (
     <section className="min-w-0 max-w-[640px] rounded-panel bg-suave p-4 md:p-6">
-      <p className="text-apoyo font-semibold text-tinta-suave">Ejemplo de la vida real en México</p>
+      <p className="text-apoyo font-semibold text-tinta-suave">Ejemplo para entenderlo</p>
       <h2 className="mt-1 text-seccion text-principal-fuerte md:text-seccion-ancha">
         {example.title}
       </h2>
@@ -69,6 +69,9 @@ export function EjemploLeccion({ example }: { example: RealWorldExample }) {
         <Lightbulb className="mt-[0.1875rem] h-5 w-5 shrink-0 text-principal" aria-hidden="true" />
         <p className="min-w-0">Moraleja práctica: {example.keyTakeaway}</p>
       </div>
+      <p className="mt-4 text-apoyo text-tinta-suave">
+        Caso y precios ilustrativos. Los precios cambian según el carro, la ciudad y el taller.
+      </p>
     </section>
   );
 }

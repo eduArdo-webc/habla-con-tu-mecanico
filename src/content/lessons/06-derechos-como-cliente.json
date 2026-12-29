@@ -11,10 +11,11 @@
       "heading": "Nadie puede hacerle trabajos extra a tu carro sin tu permiso",
       "paragraphs": [
         "En México, los talleres mecánicos y agencias están regulados por la Ley Federal de Protección al Consumidor y normas oficiales vigiladas por PROFECO.",
-        "Uno de los abusos más comunes es llegar por tu carro y que te digan: 'De una vez le cambiamos también esto otro y ahora son $3,000 más'. Legalmente, ningún trabajo adicional puede cobrarse si tú no aprobaste antes la cotización."
+        "Uno de los abusos más comunes es llegar por tu carro y que te digan: 'De una vez le cambiamos también esto otro y ahora son $3,000 más'. Legalmente, ningún trabajo adicional puede cobrarse si tú no aprobaste antes la cotización (Ley Federal de Protección al Consumidor, Art. 10)."
       ],
       "bullets": [
-        "Orden de servicio al dejar el carro: debe anotar fecha, kilometraje, nivel de gasolina, estado exterior del carro y el motivo exacto por el que entra.",
+        "Presupuesto por escrito: por ley, el taller debe dártelo antes de empezar, con el costo de refacciones y mano de obra y hasta cuándo es válido (Art. 59).",
+        "Orden de servicio al dejar el carro: pide que anote fecha, kilometraje, nivel de gasolina, estado exterior del carro y el motivo exacto por el que entra.",
         "Autorización previa obligatoria: si al revisar encuentran otra falla, tienen que avisarte el costo y esperar tu autorización (aunque sea por escrito en WhatsApp o correo) antes de hacerlo.",
         "Precios visibles y en pesos mexicanos: el costo de diagnóstico o revisión debe informarse desde el principio."
       ],
@@ -27,8 +28,8 @@
       ],
       "bullets": [
         "Pide tus piezas viejas desde que autorizas: avisa al inicio 'Por favor guárdame las refacciones usadas y las cajas de las nuevas para verlas al recoger'. Eso frena al instante el cobro de piezas que nunca se cambiaron.",
-        "Garantía por escrito: de acuerdo con la Ley Federal de Protección al Consumidor (Art. 77), toda garantía de bienes o servicios no puede ser inferior a 90 días, salvo condiciones específicas documentadas; exige siempre nota o factura donde conste qué se hizo y qué garantía tiene.",
-        "¿Qué hacer si no cumplen?: guarda tu orden de servicio, cotización, mensajes de WhatsApp y comprobante de pago. Con esos documentos puedes levantar queja o conciliación ante PROFECO (Concilianet / Teléfono del Consumidor)."
+        "Garantía por escrito: si la reparación queda mal por culpa del taller y falla dentro de los 90 días naturales después de que te entregan el carro, tienen que repararlo otra vez sin cobrarte (Ley Federal de Protección al Consumidor, Art. 81). Si te dan garantía, no puede ser menor a 90 días (Art. 77). Pide siempre nota o factura donde conste qué se hizo y qué garantía tiene.",
+        "¿Qué hacer si no cumplen?: guarda tu orden de servicio, cotización, mensajes de WhatsApp y comprobante de pago. Con esos documentos puedes levantar queja o conciliación ante PROFECO (Concilianet / Teléfono del Consumidor: 55 5568 8722 en Ciudad de México y zona metropolitana, u 800 468 8722 en el resto del país). Tienes un año para presentarla (Art. 105)."
       ]
     }
   ],
@@ -53,7 +54,7 @@
     },
     {
       "term": "Piezas reemplazadas (piezas viejas)",
-      "definition": "Las refacciones desgastadas o dañadas que retiraron de tu carro; siguen siendo de tu propiedad salvo piezas a cambio acordadas explícitamente."
+      "definition": "Las refacciones desgastadas o dañadas que retiraron de tu carro; el contrato del taller debe decir que te las entregan, salvo que tú no las quieras, que se cambien por garantía o que sean residuos peligrosos."
     }
   ],
   "quiz": [
