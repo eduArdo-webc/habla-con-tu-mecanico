@@ -45,14 +45,10 @@ export default function RevisorPage() {
   }
 
   return (
-    <div className="space-y-9 md:space-y-[52px]">
-      <CabeceraMuro
-        etiqueta="Revisor de cotizaciones · Texto o foto · Pesos mexicanos (MXN)"
-        titulo="¿Te están cobrando lo justo en el taller?"
-        texto="Escribe lo que te quieren cobrar o sube una foto de la hoja de cotización indicando marca, modelo y año de tu carro. Te explicamos cada concepto en español claro, rangos de referencia para taller independiente y agencia, qué preguntar y señales de alerta."
-      />
+    <div className="space-y-8">
+      <CabeceraMuro titulo="¿Te están cobrando lo justo?" />
 
-      <div className="max-w-[760px] space-y-6 md:space-y-8">
+      <div className="max-w-[760px] space-y-8">
         <QuoteForm loading={loading} onSubmit={handleReview} />
 
         {error && <AvisoServicio>{error}</AvisoServicio>}

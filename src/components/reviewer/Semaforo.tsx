@@ -15,26 +15,37 @@ const LUCES = [
   { color: "green", icono: Check, encendida: "bg-[#1B8A43] text-white" },
 ] as const;
 
+const CAJAS: Record<TrafficLightStatus, string> = {
+  green: "border-bien-borde bg-bien-suave",
+  yellow: "border-cuidado-borde bg-cuidado-suave",
+  red: "border-peligro-borde bg-peligro-suave",
+};
+
 /** Se entiende por color, posición, ícono y texto. Las luces no se leen: el texto manda. */
 export function Semaforo({ color, frase }: { color: TrafficLightStatus; frase?: string }) {
   return (
-    <div className="flex flex-wrap items-center gap-4 text-tinta">
-      <div className="grid shrink-0 gap-[5px] rounded-control bg-tinta p-1.5" aria-hidden="true">
+    <div
+      className={`flex flex-wrap items-center gap-[16px] rounded-panel border-[1.5px] p-[20px] text-tinta md:gap-[24px] md:p-[28px] ${CAJAS[color]}`}
+    >
+      <div className="grid shrink-0 gap-[7px] rounded-[14px] bg-tinta p-[8px]" aria-hidden="true">
         {LUCES.map(({ color: luz, icono: Icono, encendida }) => (
-          <span key={luz} className="h-7 w-7 rounded-full bg-[#4A3D59]">
+          <span key={luz} className="h-[44px] w-[44px] rounded-full bg-[#3A5059]">
             {luz === color && (
               <span
                 className={`grid h-full w-full animate-encender place-items-center rounded-full ${encendida}`}
               >
-                <Icono className="h-[1.1875rem] w-[1.1875rem]" strokeWidth={2.6} />
+                <Icono className="h-[26px] w-[26px]" strokeWidth={2.6} />
               </span>
             )}
           </span>
         ))}
       </div>
-      <div className="min-w-0 flex-1 basis-36 [overflow-wrap:anywhere]">
-        <p className="text-fila font-bold">{TITULOS_SEMAFORO[color]}</p>
-        {frase && <p className="mt-1 text-cuerpo">{frase}</p>}
+      {/* Con el texto agrandado baja de las luces; el vw evita que se corten las palabras */}
+      <div className="min-w-0 flex-1 basis-[9.5rem] [overflow-wrap:anywhere]">
+        <p className="text-[min(1.75rem,13vw)] font-bold leading-[1.2] md:text-[2.125rem]">
+          {TITULOS_SEMAFORO[color]}
+        </p>
+        {frase && <p className="mt-1 text-cuerpo first-letter:uppercase">{frase}</p>}
       </div>
     </div>
   );

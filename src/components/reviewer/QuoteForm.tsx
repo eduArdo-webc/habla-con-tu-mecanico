@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Camera, CircleAlert, CircleCheck, FileSearch, Lock, X } from "lucide-react";
+import { Camera, CircleAlert, CircleCheck, FileSearch, Pencil, X } from "lucide-react";
 import { prepareClientImage } from "@/lib/security/image-validator";
 import type { QuoteReviewInput } from "@/types/reviewer";
 import { Rueda } from "@/components/ui/Rueda";
@@ -9,6 +9,31 @@ import { Rueda } from "@/components/ui/Rueda";
 const ETIQUETA = "block text-cuerpo font-bold leading-snug";
 const CAMPO =
   "mt-1.5 w-full rounded-campo border-[1.5px] border-borde-fuerte bg-superficie px-3 py-2.5 text-cuerpo leading-snug text-tinta transition-colors duration-200 placeholder:text-tinta-suave hover:border-principal focus:border-principal";
+
+const TITULO = "mb-3 text-seccion text-principal-fuerte md:text-seccion-ancha";
+const NOMBRE_VIA = "flex items-center gap-2 text-subtitulo font-bold text-principal-fuerte";
+
+/** Una hoja con los datos personales tapados. El texto de al lado dice lo mismo. */
+function DibujoHojaTapada() {
+  return (
+    <svg viewBox="0 0 76 92" className="h-auto w-[64px] shrink-0" aria-hidden="true" fill="none">
+      <path
+        className="fill-superficie stroke-principal-fuerte"
+        strokeWidth="4"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        d="M6 5h46l18 18v64H6Z"
+      />
+      <path className="stroke-principal-fuerte" strokeWidth="10" d="M18 27h28M18 41h38" />
+      <path
+        className="stroke-borde-fuerte"
+        strokeWidth="4"
+        strokeLinecap="round"
+        d="M18 58h38M18 70h26"
+      />
+    </svg>
+  );
+}
 
 interface QuoteFormProps {
   loading: boolean;
@@ -82,168 +107,170 @@ export function QuoteForm({ loading, onSubmit }: QuoteFormProps) {
   const canSubmit = Boolean(quoteText.trim() || imagePayload) && !loading && !compressing;
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="-mx-4 space-y-6 bg-superficie px-4 py-6 md:mx-0 md:rounded-panel md:border md:border-borde md:px-6"
-    >
-      <h2 className="text-seccion text-principal-fuerte md:text-seccion-ancha">
-        1. Datos de tu carro y cotización
-      </h2>
-
-      {/* Datos del carro */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_1fr_8rem]">
-        <div>
-          <label htmlFor="car-brand" className={ETIQUETA}>
-            Marca del carro
-          </label>
-          <input
-            id="car-brand"
-            type="text"
-            maxLength={60}
-            value={brand}
-            onChange={(e) => setBrand(e.target.value)}
-            placeholder="Ej. Nissan, Ford, VW"
-            className={`min-h-[48px] ${CAMPO}`}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="car-model" className={ETIQUETA}>
-            Modelo / versión
-          </label>
-          <input
-            id="car-model"
-            type="text"
-            maxLength={80}
-            value={model}
-            onChange={(e) => setModel(e.target.value)}
-            placeholder="Ej. Versa, Explorer Limited"
-            className={`min-h-[48px] ${CAMPO}`}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="car-year" className={ETIQUETA}>
-            Año
-          </label>
-          <input
-            id="car-year"
-            type="text"
-            inputMode="numeric"
-            maxLength={4}
-            value={year}
-            onChange={(e) => setYear(e.target.value.replace(/[^0-9]/g, ""))}
-            placeholder="Ej. 2016"
-            className={`min-h-[48px] ${CAMPO}`}
-          />
-        </div>
-      </div>
-
-      {/* Texto de la cotización */}
+    <form onSubmit={handleSubmit} className="grid grid-cols-[minmax(0,1fr)] gap-7">
       <div>
-        <label htmlFor="quote-text" className={ETIQUETA}>
-          Escribe lo que te cotizaron (o pega el mensaje de WhatsApp del mecánico)
-        </label>
-        <textarea
-          id="quote-text"
-          rows={4}
-          maxLength={3500}
-          value={quoteText}
-          onChange={(e) => setQuoteText(e.target.value)}
-          placeholder="Ejemplo: Balatas delanteras $1,600, o pega aquí la lista de refacciones y mano de obra..."
-          className={`block placeholder-shown:min-h-[calc(7.09rem+2px)] placeholder-shown:[field-sizing:content] ${CAMPO}`}
-        />
-      </div>
-
-      {/* Subida de foto opcional o alternativa */}
-      <div>
-        <span className={ETIQUETA}>
-          O sube una foto de la hoja / nota de cotización (JPG, PNG o WebP · máx. 3 MB)
-        </span>
-        <p className="mt-2 flex items-start gap-2 text-apoyo">
-          <Lock className="h-5 w-5 shrink-0 text-principal" aria-hidden="true" />
-          <span className="min-w-0">
-            Antes de subirla, tapa o recorta tu nombre, teléfono, dirección y placas: la foto se
-            analiza con la IA de Google.
-          </span>
-        </p>
-
-        {/* Está oculto, pero es quien recibe el foco: el contorno se dibuja en lo que le sigue */}
-        <input
-          ref={fileInputRef}
-          id="quote-photo-input"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          onChange={(e) => void handleFileChange(e)}
-          aria-label={imagePreview ? "Cambiar foto de la cotización" : undefined}
-          aria-describedby={imageError ? "quote-photo-error" : undefined}
-          className="peer sr-only scroll-mb-32"
-        />
-
-        {!imagePreview ? (
-          <div className="mt-3 rounded-control peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-principal md:w-fit">
-            <label
-              htmlFor="quote-photo-input"
-              className={`btn-secundario w-full cursor-pointer gap-[8px] px-[12px] md:px-5 ${
-                imageError ? "border-peligro" : ""
-              }`}
-            >
-              <Camera className="h-5 w-5 shrink-0" aria-hidden="true" />
-              Elegir foto o tomar con cámara
+        <h2 className={TITULO}>Tu carro</h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_1fr_8rem]">
+          <div>
+            <label htmlFor="car-brand" className={ETIQUETA}>
+              Marca
             </label>
-          </div>
-        ) : (
-          <div className="mt-3 flex flex-wrap items-center gap-3 rounded-control border-[1.5px] border-bien-borde bg-bien-suave p-3 peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-principal">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={imagePreview}
-              alt="Vista previa de tu cotización"
-              className="h-[64px] w-[64px] shrink-0 rounded-etiqueta border border-borde object-cover"
+            <input
+              id="car-brand"
+              type="text"
+              maxLength={60}
+              value={brand}
+              onChange={(e) => setBrand(e.target.value)}
+              placeholder="Ej. Nissan, Ford, VW"
+              className={`min-h-[48px] ${CAMPO}`}
             />
-            <div className="min-w-0 flex-1 basis-28">
-              <p className="font-bold leading-snug [overflow-wrap:anywhere]">
-                {imagePayload?.fileName}
-              </p>
-              <p className="mt-1 flex items-start gap-1.5 text-apoyo text-bien-fuerte">
-                <CircleCheck className="h-5 w-5 shrink-0 text-bien" aria-hidden="true" />
-                <span className="min-w-0">Foto lista y optimizada para análisis</span>
+          </div>
+
+          <div>
+            <label htmlFor="car-model" className={ETIQUETA}>
+              Modelo
+            </label>
+            <input
+              id="car-model"
+              type="text"
+              maxLength={80}
+              value={model}
+              onChange={(e) => setModel(e.target.value)}
+              placeholder="Ej. Versa, Explorer Limited"
+              className={`min-h-[48px] ${CAMPO}`}
+            />
+          </div>
+
+          <div>
+            <label htmlFor="car-year" className={ETIQUETA}>
+              Año
+            </label>
+            <input
+              id="car-year"
+              type="text"
+              inputMode="numeric"
+              maxLength={4}
+              value={year}
+              onChange={(e) => setYear(e.target.value.replace(/[^0-9]/g, ""))}
+              placeholder="Ej. 2016"
+              className={`min-h-[48px] ${CAMPO}`}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 className={TITULO}>Tu cotización</h2>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
+          {/* El campo llena la tarjeta: el borde y el foco se dibujan en ella */}
+          <div className="flex min-w-0 flex-col rounded-panel border-[1.5px] border-borde-fuerte bg-superficie transition-colors duration-200 focus-within:border-principal focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-principal hover:border-principal">
+            <label htmlFor="quote-text" className={`px-4 pb-2.5 pt-4 ${NOMBRE_VIA}`}>
+              <Pencil className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="min-w-0">
+                Escríbela<span className="sr-only">: lo que te cotizaron</span>
+              </span>
+            </label>
+            <textarea
+              id="quote-text"
+              rows={4}
+              maxLength={3500}
+              value={quoteText}
+              onChange={(e) => setQuoteText(e.target.value)}
+              placeholder="Ej. Balatas delanteras $1,600. También puedes pegar el mensaje de WhatsApp."
+              className="block min-h-[7.525rem] w-full flex-auto rounded-b-panel bg-transparent px-4 pb-4 text-cuerpo leading-[1.45] text-tinta placeholder:text-tinta-suave placeholder-shown:[field-sizing:content] focus-visible:outline-none"
+            />
+          </div>
+
+          <div className="relative flex min-w-0 flex-col gap-2.5 rounded-panel border-[1.5px] border-principal bg-suave p-4">
+            <p className={NOMBRE_VIA}>
+              <Camera className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="min-w-0">O tómale foto</span>
+            </p>
+            <div className="flex items-center gap-3.5">
+              <DibujoHojaTapada />
+              <p className="min-w-0 text-apoyo leading-[1.35]">
+                Antes, tapa tu nombre, teléfono, dirección y placas. La foto la analiza la IA de
+                Google.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={clearImage}
-              aria-label="Quitar foto"
-              className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-campo border-[1.5px] border-borde-fuerte bg-superficie text-tinta transition-colors duration-200 hover:border-principal hover:bg-suave active:bg-suave"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
+
+            {/* Está oculto, pero es quien recibe el foco: el contorno se dibuja en lo que le sigue */}
+            <input
+              ref={fileInputRef}
+              id="quote-photo-input"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={(e) => void handleFileChange(e)}
+              aria-label={imagePreview ? "Cambiar foto de la cotización" : undefined}
+              aria-describedby={imageError ? "quote-photo-error" : undefined}
+              className="peer sr-only scroll-mb-32"
+            />
+
+            {!imagePreview ? (
+              <div className="rounded-control peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-principal">
+                <label
+                  htmlFor="quote-photo-input"
+                  className={`btn-secundario w-full cursor-pointer px-[12px] ${
+                    imageError ? "border-peligro" : ""
+                  }`}
+                >
+                  Elegir foto
+                </label>
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center gap-3 rounded-control border-[1.5px] border-bien-borde bg-bien-suave p-3 peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-principal">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={imagePreview}
+                  alt="Vista previa de tu cotización"
+                  className="h-[64px] w-[64px] shrink-0 rounded-etiqueta border border-borde object-cover"
+                />
+                <div className="min-w-0 flex-1 basis-28">
+                  <p className="font-bold leading-snug [overflow-wrap:anywhere]">
+                    {imagePayload?.fileName}
+                  </p>
+                  <p className="mt-1 flex items-start gap-1.5 text-apoyo text-bien-fuerte">
+                    <CircleCheck className="h-5 w-5 shrink-0 text-bien" aria-hidden="true" />
+                    <span className="min-w-0">Foto lista</span>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={clearImage}
+                  aria-label="Quitar foto"
+                  className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-campo border-[1.5px] border-borde-fuerte bg-superficie text-tinta transition-colors duration-200 hover:border-principal hover:bg-suave active:bg-suave"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+
+            {compressing && (
+              <p role="status" className="flex items-center gap-2 text-apoyo">
+                <Rueda className="h-6 w-6 text-principal-fuerte" />
+                Optimizando imagen...
+              </p>
+            )}
+
+            {imageError && (
+              <p
+                id="quote-photo-error"
+                role="alert"
+                className="flex items-start gap-2 text-apoyo font-semibold text-peligro-fuerte"
+              >
+                <CircleAlert className="h-5 w-5 shrink-0 text-peligro" aria-hidden="true" />
+                <span className="min-w-0">{imageError}</span>
+              </p>
+            )}
           </div>
-        )}
-
-        {compressing && (
-          <p role="status" className="mt-3 flex items-center gap-2 text-apoyo">
-            <Rueda className="h-6 w-6 text-principal-fuerte" />
-            Optimizando imagen...
-          </p>
-        )}
-
-        {imageError && (
-          <p
-            id="quote-photo-error"
-            role="alert"
-            className="mt-2 flex items-start gap-2 text-apoyo font-semibold text-peligro-fuerte"
-          >
-            <CircleAlert className="h-5 w-5 shrink-0 text-peligro" aria-hidden="true" />
-            <span className="min-w-0">{imageError}</span>
-          </p>
-        )}
+        </div>
       </div>
 
       <button
         type="submit"
         disabled={!canSubmit}
         aria-busy={loading}
-        className="btn-principal w-full gap-[8px] px-[12px] md:w-auto md:px-5"
+        className="btn-principal gap-[8px] justify-self-start px-[16px] md:px-5"
       >
         {loading ? (
           <>
@@ -253,7 +280,7 @@ export function QuoteForm({ loading, onSubmit }: QuoteFormProps) {
         ) : (
           <>
             <FileSearch className="h-5 w-5 shrink-0" aria-hidden="true" />
-            Revisar cotización ahora
+            Revisar cotización
           </>
         )}
       </button>
