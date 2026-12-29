@@ -13,7 +13,7 @@ export function AvisoServicio({
   return (
     <div
       role={anuncia ? "alert" : undefined}
-      className="flex flex-wrap items-start gap-x-3 gap-y-2 rounded-control border-[1.5px] border-cuidado-borde bg-cuidado-suave px-3.5 py-3 text-cuerpo text-tinta"
+      className="flex flex-wrap items-start gap-x-3 gap-y-2 rounded-control border-[1.5px] border-cuidado-borde bg-cuidado-suave p-4 text-cuerpo text-tinta"
     >
       <CircleAlert className="h-7 w-7 shrink-0 text-cuidado-fuerte" aria-hidden="true" />
       <div className="min-w-0 flex-1 basis-36 [overflow-wrap:anywhere]">{children}</div>

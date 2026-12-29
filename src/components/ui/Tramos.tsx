@@ -23,7 +23,7 @@ export function Tramos({
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}
-          className={`h-3.5 min-w-0 flex-1 rounded-tramo border-2 border-principal transition-colors duration-300 first:rounded-l-etiqueta last:rounded-r-etiqueta ${
+          className={`h-3 min-w-0 flex-1 rounded-tramo border-[1.5px] border-principal transition-colors duration-300 ${
             i < llenos ? "bg-principal" : "bg-superficie"
           }`}
         />
