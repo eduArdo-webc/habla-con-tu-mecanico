@@ -56,7 +56,7 @@ export function CursoCompletado({
   return (
     <section
       aria-labelledby="curso-completado"
-      className="grid min-w-0 grid-cols-1 items-center gap-4 rounded-panel bg-acento p-4 text-tinta md:grid-cols-[auto_minmax(0,1fr)] md:gap-6 md:p-6 [&_:focus-visible]:outline-principal-fuerte"
+      className="grid min-w-0 grid-cols-1 items-center gap-4 rounded-panel bg-suave p-4 text-tinta md:grid-cols-[auto_minmax(0,1fr)] md:gap-6 md:p-6 [&_:focus-visible]:outline-principal-fuerte"
     >
       <DibujoFelicidades className="h-auto w-40 max-w-full md:w-44" />
       <div className="min-w-0">

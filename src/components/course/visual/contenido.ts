@@ -5,6 +5,14 @@ import {
   DibujoEje,
 } from "@/components/course/frenos/DibujosFrenos";
 import {
+  DibujoDesglose,
+  DibujoManual,
+  DibujoMedir,
+  DibujoPedal,
+  DibujoPermiso,
+  DibujoTemperatura,
+} from "@/components/course/visual/DibujosAvisos";
+import {
   DibujoFuerza,
   DibujoRecarga,
   DibujoAnticongelante,
@@ -22,6 +30,8 @@ import {
   DibujoPapeles,
 } from "@/components/course/visual/DibujosLecciones";
 
+type Dibujo = ComponentType<{ className?: string }>;
+
 export interface ContenidoVisual {
   video: {
     /** Carpeta en public/lecciones; el video lleva el mismo nombre. */
@@ -33,11 +43,10 @@ export interface ContenidoVisual {
     nota?: string;
   };
   /** `peligro` va en rojo y es solo para riesgos; `clave`, para el consejo más importante. */
-  aviso: { tipo: "peligro" | "clave"; titulo: string; texto: string };
-  puntos: { Dibujo: ComponentType<{ className?: string }>; texto: string; clave: string }[];
+  aviso: { tipo: "peligro" | "clave"; titulo: string; texto: string; Dibujo: Dibujo };
+  /** `senal`: el punto del dibujo, en porcentajes, de donde sale la línea hacia el texto. */
+  puntos: { Dibujo: Dibujo; texto: string; senal: { x: number; y: number } }[];
   preguntas: string[];
-  /** Nombre de la persona del ejemplo real, para el botón "Leer más". */
-  ejemploDe: string;
 }
 
 const frenos: ContenidoVisual = {
@@ -57,32 +66,32 @@ const frenos: ContenidoVisual = {
   },
   aviso: {
     tipo: "peligro",
-    titulo: "No lo manejes: pide grúa",
-    texto: "Si el pedal se va hasta el fondo o el carro casi no frena.",
+    titulo: "Pide grúa",
+    texto: "Si el pedal se va al fondo o casi no frena.",
+    Dibujo: DibujoPedal,
   },
   puntos: [
     {
       Dibujo: DibujoDesgaste,
-      texto: "Las balatas se gastan con el uso.",
-      clave: "Eso es normal.",
+      texto: "Las balatas se gastan. Es normal.",
+      senal: { x: 75, y: 50 },
     },
     {
       Dibujo: DibujoDiscoLiso,
-      texto: "Un disco liso y sin vibración",
-      clave: "no necesita rectificado.",
+      texto: "Disco liso y sin vibrar: no se rectifica.",
+      senal: { x: 75, y: 50 },
     },
     {
       Dibujo: DibujoEje,
-      texto: "Las balatas se cambian",
-      clave: "en las dos ruedas del mismo eje.",
+      texto: "Se cambian las dos del mismo eje.",
+      senal: { x: 75, y: 61 },
     },
   ],
   preguntas: [
-    "¿Me muestra cuánta vida les queda a las balatas?",
-    "¿Por qué hay que rectificar los discos?",
-    "¿Qué grosor tienen los discos y cuál es el mínimo del fabricante?",
+    "¿Cuánta vida les queda a las balatas?",
+    "¿Por qué hay que rectificar?",
+    "¿Qué grosor tienen los discos y cuál es el mínimo?",
   ],
-  ejemploDe: "Sofía",
 };
 
 const partes: ContenidoVisual = {
@@ -102,31 +111,31 @@ const partes: ContenidoVisual = {
   aviso: {
     tipo: "clave",
     titulo: "Antes de comprar una batería",
-    texto: "Pide que midan la batería y la carga del alternador.",
+    texto: "Pide que midan la batería y el alternador.",
+    Dibujo: DibujoMedir,
   },
   puntos: [
     {
       Dibujo: DibujoFuerza,
-      texto: "El motor da la fuerza y la caja",
-      clave: "la lleva a las llantas.",
+      texto: "El motor y la caja mueven las llantas.",
+      senal: { x: 38, y: 46 },
     },
     {
       Dibujo: DibujoRecarga,
-      texto: "La batería arranca el carro;",
-      clave: "el alternador la recarga.",
+      texto: "La batería arranca; el alternador la recarga.",
+      senal: { x: 90, y: 66 },
     },
     {
       Dibujo: DibujoAnticongelante,
-      texto: "El anticongelante evita que el motor se caliente.",
-      clave: "Nunca uses agua de la llave.",
+      texto: "Anticongelante sí; agua de la llave, nunca.",
+      senal: { x: 92, y: 38 },
     },
   ],
   preguntas: [
-    "¿De qué sistema es esa refacción?",
+    "¿De qué sistema es esa pieza?",
     "¿Qué pasa si todavía no se cambia?",
     "¿Midió la batería y el alternador?",
   ],
-  ejemploDe: "Mariana",
 };
 
 const testigos: ContenidoVisual = {
@@ -147,22 +156,30 @@ const testigos: ContenidoVisual = {
     tipo: "peligro",
     titulo: "Rojo o parpadeando: detente",
     texto: "Oríllate en un lugar seguro y apaga el motor. Nunca abras el tapón caliente.",
+    Dibujo: DibujoTemperatura,
   },
   puntos: [
-    { Dibujo: DibujoAviso, texto: "Verde o azul:", clave: "solo te avisa." },
-    { Dibujo: DibujoRevisar, texto: "Amarillo fijo:", clave: "revísalo pronto en el taller." },
+    {
+      Dibujo: DibujoAviso,
+      texto: "Verde o azul: solo te avisa.",
+      senal: { x: 86, y: 50 },
+    },
+    {
+      Dibujo: DibujoRevisar,
+      texto: "Amarillo fijo: revísalo pronto en el taller.",
+      senal: { x: 88, y: 42 },
+    },
     {
       Dibujo: DibujoEscaner,
-      texto: "Check Engine:",
-      clave: "pide el código antes de cambiar piezas.",
+      texto: "Check Engine: primero pide el código.",
+      senal: { x: 88, y: 34 },
     },
   ],
   preguntas: [
-    "¿Qué código exacto dio el escáner?",
-    "¿Qué falla indica ese código?",
+    "¿Qué código dio el escáner?",
+    "¿Qué falla indica?",
     "¿Por qué hay que cambiar esta pieza?",
   ],
-  ejemploDe: "Luis",
 };
 
 const servicio: ContenidoVisual = {
@@ -181,23 +198,31 @@ const servicio: ContenidoVisual = {
   aviso: {
     tipo: "clave",
     titulo: "Pide solo lo que marca tu manual",
-    texto: "Que coticen lo que toca por kilometraje y separen lo opcional.",
+    texto: "Lo que toca por kilometraje. Lo opcional, aparte.",
+    Dibujo: DibujoManual,
   },
   puntos: [
-    { Dibujo: DibujoMenor, texto: "Servicio menor:", clave: "aceite y filtro de aceite." },
+    {
+      Dibujo: DibujoMenor,
+      texto: "Menor: aceite y filtro de aceite.",
+      senal: { x: 80, y: 55 },
+    },
     {
       Dibujo: DibujoMayor,
-      texto: "Servicio mayor:",
-      clave: "suma filtros de aire y de cabina, y bujías si tocan.",
+      texto: "Mayor: también filtros de aire y cabina, y bujías si tocan.",
+      senal: { x: 82, y: 50 },
     },
-    { Dibujo: DibujoAditivos, texto: "Con un buen aceite,", clave: "no hacen falta aditivos." },
+    {
+      Dibujo: DibujoAditivos,
+      texto: "Con buen aceite no hacen falta aditivos.",
+      senal: { x: 88, y: 52 },
+    },
   ],
   preguntas: [
     "¿Qué incluye exactamente?",
-    "¿Qué tipo de aceite y qué viscosidad lleva?",
+    "¿Qué aceite lleva y de qué viscosidad?",
     "¿Lo pide el manual a este kilometraje?",
   ],
-  ejemploDe: "Jorge",
 };
 
 const cotizacion: ContenidoVisual = {
@@ -216,23 +241,31 @@ const cotizacion: ContenidoVisual = {
   aviso: {
     tipo: "clave",
     titulo: "No autorices sin desglose",
-    texto: "Pide la cotización por escrito, en papel o por WhatsApp.",
+    texto: "Pídelo por escrito, en papel o por WhatsApp.",
+    Dibujo: DibujoDesglose,
   },
   puntos: [
-    { Dibujo: DibujoPiezas, texto: "Cada pieza va", clave: "con su cantidad y su calidad." },
-    { Dibujo: DibujoManoDeObra, texto: "La mano de obra va", clave: "aparte de las piezas." },
+    {
+      Dibujo: DibujoPiezas,
+      texto: "Cada pieza, con su cantidad y calidad.",
+      senal: { x: 90, y: 69 },
+    },
+    {
+      Dibujo: DibujoManoDeObra,
+      texto: "La mano de obra va aparte.",
+      senal: { x: 84, y: 36 },
+    },
     {
       Dibujo: DibujoJuntas,
-      texto: "Si dos piezas salen juntas,",
-      clave: "no pagues doble mano de obra.",
+      texto: "Si dos piezas salen juntas, no pagues doble mano de obra.",
+      senal: { x: 95, y: 58 },
     },
   ],
   preguntas: [
     "¿Qué piezas son y de qué calidad?",
     "¿El total ya incluye IVA?",
-    "¿Qué material es ‘Varios’?",
+    "¿Qué es ‘Varios’?",
   ],
-  ejemploDe: "Daniel",
 };
 
 const derechos: ContenidoVisual = {
@@ -251,23 +284,31 @@ const derechos: ContenidoVisual = {
   aviso: {
     tipo: "clave",
     titulo: "No te pueden cobrar lo que no autorizaste",
-    texto: "Si hallan otra falla, primero te avisan el costo y esperan tu permiso.",
+    texto: "Primero te avisan el costo y esperan tu permiso.",
+    Dibujo: DibujoPermiso,
   },
   puntos: [
-    { Dibujo: DibujoOrden, texto: "Al dejar el carro,", clave: "pide tu orden de servicio." },
-    { Dibujo: DibujoPiezasViejas, texto: "Desde que autorizas,", clave: "pide tus piezas viejas." },
+    {
+      Dibujo: DibujoOrden,
+      texto: "Al dejar el carro, pide tu orden de servicio.",
+      senal: { x: 88, y: 34 },
+    },
+    {
+      Dibujo: DibujoPiezasViejas,
+      texto: "Al autorizar, pide tus piezas viejas.",
+      senal: { x: 84, y: 32 },
+    },
     {
       Dibujo: DibujoPapeles,
-      texto: "Orden, cotización, mensajes y nota:",
-      clave: "guárdalos, son tu respaldo.",
+      texto: "Guarda orden, cotización, mensajes y nota.",
+      senal: { x: 92, y: 30 },
     },
   ],
   preguntas: [
     "¿Me da mi orden de servicio?",
     "¿Me guarda las piezas viejas y las cajas de las nuevas?",
-    "¿Qué garantía tiene? ¿Me la da por escrito?",
+    "¿Me da la garantía por escrito?",
   ],
-  ejemploDe: "Claudia",
 };
 
 /** Por slug. La lección que no esté aquí se muestra con la página clásica. */

@@ -2,12 +2,22 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CircleCheck, CircleX, HelpCircle, RotateCcw, ArrowRight, Award } from "lucide-react";
+import { ArrowRight, Award, CircleCheck, CircleX, RotateCcw, TriangleAlert } from "lucide-react";
 import type { QuizQuestion } from "@/types/course";
 import { progressRepository } from "@/lib/storage/progress";
 import { CursoCompletado } from "@/components/course/CursoCompletado";
 import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
-import { Ficha } from "@/components/ui/Ficha";
+
+const BIEN = "bg-bien-suave";
+const CUIDADO = "border-[1.5px] border-cuidado-borde bg-cuidado-suave";
+
+function IconoResultado({ bien }: { bien: boolean }) {
+  return bien ? (
+    <CircleCheck className="h-6 w-6 shrink-0 text-bien" aria-hidden="true" />
+  ) : (
+    <TriangleAlert className="h-6 w-6 shrink-0 text-cuidado-fuerte" aria-hidden="true" />
+  );
+}
 
 interface MiniQuizProps {
   lessonSlug: string;
@@ -78,16 +88,15 @@ export function MiniQuiz({
   return (
     <section aria-labelledby="quiz-heading" className="min-w-0 max-w-[640px]">
       <div className="flex flex-wrap items-start gap-3">
-        <Ficha icono={HelpCircle} tono="adorno" chica />
         <div className="min-w-0 flex-1 basis-36">
           <h2
             id="quiz-heading"
             className="text-seccion text-principal-fuerte md:text-seccion-ancha"
           >
-            Mini quiz: comprueba lo aprendido
+            Mini quiz
           </h2>
           <p className="mt-1 text-apoyo text-tinta-suave">
-            Responde 3 preguntas rápidas (con 2 aciertos completas la lección)
+            3 preguntas. Con 2 aciertos completas la lección.
           </p>
         </div>
 
@@ -109,26 +118,23 @@ export function MiniQuiz({
                 {qIdx + 1}. {q.question}
               </legend>
 
-              <div className="mt-4 grid grid-cols-1 gap-3">
+              <div className="mt-3.5 grid grid-cols-1 gap-2.5">
                 {q.options.map((option, optIdx) => {
                   const isPicked = picked === optIdx;
                   const isRightOption = q.correctIndex === optIdx;
 
-                  let styleClass = "border-[1.5px] border-borde-fuerte bg-superficie px-3.5 py-2.5";
+                  let styleClass = "border-borde-fuerte bg-superficie";
 
                   if (!submitted && isPicked) {
-                    styleClass =
-                      "border-2 border-principal bg-suave px-[calc(0.875rem-0.5px)] py-[calc(0.625rem-0.5px)] font-semibold active:shadow-[inset_6px_0_0_rgb(var(--principal))]";
+                    styleClass = "border-principal bg-suave font-semibold";
                   } else if (!submitted) {
-                    // El borde de 2 px se completa hacia adentro para que nada se mueva
+                    // El borde se engruesa hacia adentro para que nada se mueva
                     styleClass +=
-                      " hover:border-principal hover:shadow-[inset_0_0_0_1px_rgb(var(--principal))] active:bg-suave active:shadow-[inset_6px_0_0_rgb(var(--principal))]";
+                      " hover:border-principal hover:shadow-[inset_0_0_0_1px_rgb(var(--principal))] active:bg-suave";
                   } else if (isRightOption) {
-                    styleClass =
-                      "border-2 border-bien bg-bien-suave px-[calc(0.875rem-0.5px)] py-[calc(0.625rem-0.5px)] font-semibold";
+                    styleClass = "border-bien bg-bien-suave font-semibold";
                   } else if (isPicked) {
-                    styleClass =
-                      "border-2 border-peligro bg-peligro-suave px-[calc(0.875rem-0.5px)] py-[calc(0.625rem-0.5px)] font-semibold";
+                    styleClass = "border-peligro bg-peligro-suave font-semibold";
                   }
 
                   return (
@@ -138,7 +144,7 @@ export function MiniQuiz({
                       disabled={submitted}
                       aria-pressed={isPicked}
                       onClick={() => handleSelect(q.id, optIdx)}
-                      className={`flex min-h-[50px] w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-control text-left text-cuerpo leading-snug text-tinta transition-colors duration-200 ${styleClass}`}
+                      className={`flex min-h-[52px] w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-control border-[1.5px] px-3.5 py-2.5 text-left text-cuerpo leading-[1.35] text-tinta transition-colors duration-200 ${styleClass}`}
                     >
                       {submitted && isRightOption ? (
                         <CircleCheck
@@ -176,14 +182,17 @@ export function MiniQuiz({
 
               {submitted && (
                 <div
-                  className={`mt-3 rounded-control px-3.5 py-3 text-cuerpo ${
-                    isCorrect ? "bg-bien-suave" : "bg-cuidado-suave"
+                  className={`mt-3 flex flex-wrap items-start gap-x-3 gap-y-1 rounded-control px-3.5 py-3 text-cuerpo ${
+                    isCorrect ? BIEN : CUIDADO
                   }`}
                 >
-                  <strong className="font-bold">
-                    {isCorrect ? "¡Exacto! " : "Para tomar en cuenta: "}
-                  </strong>
-                  {q.explanation}
+                  <IconoResultado bien={isCorrect} />
+                  <p className="min-w-0 flex-1 basis-36 break-words">
+                    <strong className="font-bold">
+                      {isCorrect ? "¡Exacto! " : "Para tomar en cuenta: "}
+                    </strong>
+                    {q.explanation}
+                  </p>
                 </div>
               )}
             </fieldset>
@@ -202,14 +211,15 @@ export function MiniQuiz({
             Calificar mis respuestas
           </button>
         ) : (
-          <div
-            className={`rounded-panel p-4 md:p-6 ${passed ? "bg-bien-suave" : "bg-cuidado-suave"}`}
-          >
-            <p className="text-subtitulo font-bold">
-              {passed
-                ? `¡Muy bien! Obtuviste ${currentScore} de ${questions.length} aciertos. Lección completada.`
-                : `Obtuviste ${currentScore} de ${questions.length}. Repasa las explicaciones e inténtalo de nuevo para completar la lección.`}
-            </p>
+          <div className={`rounded-panel p-4 md:p-6 ${passed ? BIEN : CUIDADO}`}>
+            <div className="flex flex-wrap items-start gap-x-3 gap-y-1">
+              <IconoResultado bien={passed} />
+              <p className="min-w-0 flex-1 basis-36 break-words text-subtitulo font-bold">
+                {passed
+                  ? `¡Muy bien! Obtuviste ${currentScore} de ${questions.length} aciertos. Lección completada.`
+                  : `Obtuviste ${currentScore} de ${questions.length}. Repasa las explicaciones e inténtalo de nuevo para completar la lección.`}
+              </p>
+            </div>
             {/* Relleno en px en celular: con el texto al 200 % los botones siguen cabiendo en el panel */}
             <div className="mt-4 grid grid-cols-1 gap-3 md:flex md:flex-wrap">
               <button

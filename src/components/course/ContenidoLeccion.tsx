@@ -1,11 +1,9 @@
-import { Lightbulb } from "lucide-react";
 import type { LessonSection, RealWorldExample } from "@/types/course";
-import { Ficha } from "@/components/ui/Ficha";
 
 /** Secciones de explicación sencilla */
 export function SeccionesLeccion({ sections }: { sections: LessonSection[] }) {
   return (
-    <div className="min-w-0 max-w-[640px] space-y-9 md:space-y-[52px]">
+    <div className="min-w-0 max-w-[640px] space-y-9 md:space-y-12">
       {sections.map((section) => (
         <section key={section.heading}>
           <h2 className="text-seccion text-principal-fuerte md:text-seccion-ancha">
@@ -33,13 +31,10 @@ export function SeccionesLeccion({ sections }: { sections: LessonSection[] }) {
           )}
 
           {section.tip && (
-            <div className="mt-4 flex flex-wrap items-start gap-3 rounded-panel bg-suave p-4 text-cuerpo md:p-6">
-              <Ficha icono={Lightbulb} tono="adorno" chica />
-              <p className="min-w-0 flex-1 basis-36">
-                <strong className="font-bold">Tip para el taller: </strong>
-                {section.tip}
-              </p>
-            </div>
+            <p className="mt-4 rounded-panel bg-arena px-[1.125rem] py-5 text-cuerpo md:px-7 md:py-6">
+              <strong className="font-bold">Tip para el taller: </strong>
+              {section.tip}
+            </p>
           )}
         </section>
       ))}
@@ -50,11 +45,9 @@ export function SeccionesLeccion({ sections }: { sections: LessonSection[] }) {
 /** Ejemplo ilustrativo: los casos no son de personas reales */
 export function EjemploLeccion({ example }: { example: RealWorldExample }) {
   return (
-    <section className="min-w-0 max-w-[640px] rounded-panel bg-suave p-4 md:p-6">
+    <section className="min-w-0 max-w-[640px] rounded-panel bg-arena px-[1.125rem] py-5 md:px-7 md:py-6">
       <p className="text-apoyo font-semibold text-tinta-suave">Ejemplo para entenderlo</p>
-      <h2 className="mt-1 text-seccion text-principal-fuerte md:text-seccion-ancha">
-        {example.title}
-      </h2>
+      <h2 className="mt-1 text-seccion md:text-seccion-ancha">{example.title}</h2>
       <div className="mt-3 space-y-3 text-cuerpo">
         <p>
           <strong className="font-bold">La situación: </strong>
@@ -65,10 +58,7 @@ export function EjemploLeccion({ example }: { example: RealWorldExample }) {
           {example.whatHappened}
         </p>
       </div>
-      <div className="mt-4 flex items-start gap-2 text-cuerpo font-semibold">
-        <Lightbulb className="mt-[0.1875rem] h-5 w-5 shrink-0 text-principal" aria-hidden="true" />
-        <p className="min-w-0">Moraleja práctica: {example.keyTakeaway}</p>
-      </div>
+      <p className="mt-4 text-cuerpo font-semibold">Moraleja práctica: {example.keyTakeaway}</p>
       <p className="mt-4 text-apoyo text-tinta-suave">
         Caso y precios ilustrativos. Los precios cambian según el carro, la ciudad y el taller.
       </p>

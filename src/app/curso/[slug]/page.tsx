@@ -24,6 +24,7 @@ export default async function LessonDetailPage({ params }: { params: Promise<{ s
   }
 
   const { prev, next } = getAdjacentLessons(lesson.slug);
+  const contenido = CONTENIDO_VISUAL[lesson.slug];
 
   // Navegación superior y encabezado de la lección
   const encabezado = (
@@ -42,7 +43,8 @@ export default async function LessonDetailPage({ params }: { params: Promise<{ s
         </>
       }
       titulo={lesson.title}
-      texto={lesson.summary}
+      // En la versión visual, el resumen abre la lección completa
+      texto={contenido ? undefined : lesson.summary}
     />
   );
 
@@ -63,7 +65,7 @@ export default async function LessonDetailPage({ params }: { params: Promise<{ s
       className="flex min-w-0 max-w-[640px] flex-col gap-3 md:flex-row md:justify-between"
     >
       {prev ? (
-        <Link href={`/curso/${prev.slug}`} className="btn-secundario">
+        <Link href={`/curso/${prev.slug}`} className="btn-secundario gap-[8px] px-[12px] md:px-5">
           <ArrowLeft className="h-5 w-5 shrink-0" aria-hidden="true" />
           Anterior: {prev.shortTitle}
         </Link>
@@ -72,7 +74,7 @@ export default async function LessonDetailPage({ params }: { params: Promise<{ s
       )}
 
       {next && (
-        <Link href={`/curso/${next.slug}`} className="btn-secundario">
+        <Link href={`/curso/${next.slug}`} className="btn-secundario gap-[8px] px-[12px] md:px-5">
           Siguiente: {next.shortTitle}
           <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
         </Link>
@@ -80,7 +82,6 @@ export default async function LessonDetailPage({ params }: { params: Promise<{ s
     </nav>
   );
 
-  const contenido = CONTENIDO_VISUAL[lesson.slug];
   if (contenido) {
     return (
       <LeccionVisual
@@ -95,7 +96,7 @@ export default async function LessonDetailPage({ params }: { params: Promise<{ s
 
   return (
     // Desde 1024 px el glosario pasa a la derecha sin cambiar el orden de lectura
-    <article className="grid grid-cols-1 gap-y-9 md:gap-y-[52px] lg:grid-cols-[minmax(0,640px)_300px] lg:gap-x-[36px]">
+    <article className="grid grid-cols-1 gap-y-12 md:gap-y-[4.5rem] lg:grid-cols-[minmax(0,640px)_300px] lg:gap-x-[36px]">
       <LessonProgressTracker slug={lesson.slug} />
 
       <div className="min-w-0 lg:col-span-2 lg:row-start-1">{encabezado}</div>

@@ -55,42 +55,44 @@ export function VideoLeccion({ carpeta, segundos, nombre, descritoPor }: VideoLe
 
   return (
     <div>
-      {/* El ancho también depende del alto libre entre las barras fijas, para que el video quepa entero */}
+      {/* El ancho también depende del alto libre entre las barras fijas, para que el video quepa
+          entero. Se descuentan 24 px de aire, 22 del marco y el pie; el video mide 4 × 5 */}
       <div
         ref={marcoRef}
-        className="relative w-[max(240px,min(100%,440px,(100svh_-_var(--alto-encabezado)_-_var(--alto-menu)_-_var(--hueco-sello)_-_28px)_*_0.8))] max-w-full overflow-hidden rounded-panel border-2 border-principal bg-suave"
+        className="w-[max(262px,min(100%,440px,(100svh_-_var(--alto-encabezado)_-_var(--alto-menu)_-_var(--hueco-sello)_-_46px_-_1.95rem)_*_0.8_+_22px))] max-w-full rounded-panel border border-borde bg-superficie p-[10px]"
       >
-        <video
-          ref={videoRef}
-          poster={`/lecciones/${carpeta}/portada.jpg`}
-          width={1080}
-          height={1350}
-          preload="none"
-          playsInline
-          controls={estado === "iniciado"}
-          tabIndex={estado === "iniciado" ? 0 : undefined}
-          onError={avisarError}
-          aria-label={`Video: ${nombre}`}
-          aria-describedby={descritoPor}
-          className="block aspect-[4/5] w-full focus-visible:-outline-offset-4"
-        />
-        {estado !== "iniciado" && (
-          // Toda la portada se toca, no solo el letrero
-          <button
-            ref={botonRef}
-            type="button"
-            onClick={reproducir}
-            className="absolute inset-0 grid place-items-center rounded-panel p-4 focus-visible:-outline-offset-4"
-          >
-            <span className="btn-principal min-h-[56px] ring-4 ring-superficie">
-              <Play className="h-5 w-5 shrink-0 fill-current" aria-hidden="true" />
-              Reproducir video
-            </span>
-          </button>
-        )}
+        <div className="relative overflow-hidden rounded-[6px] bg-suave">
+          <video
+            ref={videoRef}
+            poster={`/lecciones/${carpeta}/portada.jpg`}
+            width={1080}
+            height={1350}
+            preload="none"
+            playsInline
+            controls={estado === "iniciado"}
+            tabIndex={estado === "iniciado" ? 0 : undefined}
+            onError={avisarError}
+            aria-label={`Video: ${nombre}`}
+            aria-describedby={descritoPor}
+            className="block aspect-[4/5] w-full focus-visible:-outline-offset-4"
+          />
+          {estado !== "iniciado" && (
+            // Toda la portada se toca, no solo el letrero
+            <button
+              ref={botonRef}
+              type="button"
+              onClick={reproducir}
+              className="absolute inset-0 flex items-end rounded-[6px] p-[12px] focus-visible:-outline-offset-4"
+            >
+              <span className="btn-principal gap-[8px] px-[12px] md:px-5">
+                <Play className="h-5 w-5 shrink-0 fill-current" aria-hidden="true" />
+                Reproducir video
+              </span>
+            </button>
+          )}
+        </div>
+        <p className="px-1 pt-2 text-apoyo text-tinta-suave">{segundos} segundos · sin sonido</p>
       </div>
-
-      <p className="mt-2 text-apoyo text-tinta-suave">{segundos} segundos · sin sonido</p>
 
       {estado === "error" && (
         <div className="mt-3 max-w-[440px]">

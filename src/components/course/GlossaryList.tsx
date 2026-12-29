@@ -1,6 +1,5 @@
-import { BookMarked, Info } from "lucide-react";
+import { Info } from "lucide-react";
 import type { GlossaryItem } from "@/types/course";
-import { Ficha } from "@/components/ui/Ficha";
 
 interface GlossaryListProps {
   items: GlossaryItem[];
@@ -13,20 +12,15 @@ export function GlossaryList({ items }: GlossaryListProps) {
       aria-labelledby="glosario-heading"
       className="min-w-0 max-w-[640px] lg:col-start-2 lg:row-span-5 lg:row-start-2 lg:self-start lg:[@media(min-height:52.5rem)]:sticky lg:[@media(min-height:52.5rem)]:top-24"
     >
-      <div className="flex flex-wrap items-start gap-3">
-        <Ficha icono={BookMarked} tono="adorno" chica />
-        <div className="min-w-0 flex-1 basis-36">
-          <h2
-            id="glosario-heading"
-            className="text-seccion text-principal-fuerte md:text-seccion-ancha"
-          >
-            Glosario en español de México
-          </h2>
-          <p className="mt-1 text-apoyo text-tinta-suave">
-            Palabras que escucharás en el taller explicadas sin rodeos
-          </p>
-        </div>
-      </div>
+      <h2
+        id="glosario-heading"
+        className="text-seccion text-principal-fuerte md:text-seccion-ancha"
+      >
+        Glosario en español de México
+      </h2>
+      <p className="mt-1 text-apoyo text-tinta-suave">
+        Palabras que escucharás en el taller explicadas sin rodeos
+      </p>
 
       <dl className="mt-3 divide-y divide-borde">
         {items.map((item) => (

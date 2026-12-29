@@ -21,14 +21,9 @@ export function ContextualTutorDrawer({
     <section className="min-w-0 max-w-[640px] overflow-hidden rounded-panel bg-suave p-4 md:p-6">
       <div className="flex flex-wrap items-start gap-3">
         <Ficha icono={MessageCircleQuestion} tono="adorno" chica />
-        <div className="min-w-0 flex-1 basis-36">
-          <h2 className="text-seccion text-principal-fuerte md:text-seccion-ancha">
-            ¿Tienes dudas sobre &ldquo;{lessonShortTitle}&rdquo;?
-          </h2>
-          <p className="mt-1 text-cuerpo">
-            Pregúntale al Tutor IA aquí mismo sin salir de tu lección.
-          </p>
-        </div>
+        <h2 className="min-w-0 flex-1 basis-36 text-seccion text-principal-fuerte md:text-seccion-ancha">
+          ¿Tienes dudas sobre &ldquo;{lessonShortTitle}&rdquo;?
+        </h2>
       </div>
 
       {/* Relleno en px en celular: con el texto al 200 % los botones siguen cabiendo en el panel */}
