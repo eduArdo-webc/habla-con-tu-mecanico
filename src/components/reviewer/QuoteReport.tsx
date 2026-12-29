@@ -1,22 +1,21 @@
 import { CircleAlert } from "lucide-react";
 import type { QuoteReviewResponse } from "@/types/reviewer";
 import { Semaforo, TITULOS_SEMAFORO } from "@/components/reviewer/Semaforo";
-import { MarkdownBlocks, MarkdownPliegues } from "@/components/tutor/MarkdownBlocks";
+import {
+  MarkdownBlocks,
+  MarkdownPliegues,
+  quitaAsteriscos,
+} from "@/components/tutor/MarkdownBlocks";
 
 /** La línea llega como "🟢 Precio razonable: frase". Devuelve la frase, o todo el texto sin emoji si no coincide. */
 function fraseDelVeredicto(verdict: string, titulo: string): string {
   const inicio = verdict.search(/🟢|🟡|🔴/u);
-  const texto = verdict
-    .slice(Math.max(inicio, 0))
-    .replace(/^(?:🟢|🟡|🔴)\s*/u, "")
-    .replaceAll("**", "")
-    .trim();
+  const texto = quitaAsteriscos(
+    verdict.slice(Math.max(inicio, 0)).replace(/^(?:🟢|🟡|🔴)\s*/u, "")
+  ).trim();
   const resto = texto.slice(titulo.length);
   if (!texto.toLowerCase().startsWith(titulo.toLowerCase()) || /^\p{L}/u.test(resto)) {
-    return verdict
-      .replace(/(?:🟢|🟡|🔴)\s*/gu, "")
-      .replaceAll("**", "")
-      .trim();
+    return quitaAsteriscos(verdict.replace(/(?:🟢|🟡|🔴)\s*/gu, "")).trim();
   }
   return resto.replace(/^[\s:.,–—-]+/u, "");
 }

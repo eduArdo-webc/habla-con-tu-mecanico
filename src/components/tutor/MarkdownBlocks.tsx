@@ -26,18 +26,40 @@ function separaRenglones(content: string): string[] {
   return content.replace(/\r\n/g, "\n").split("\n");
 }
 
-function renderInlineBold(text: string): React.ReactNode[] {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return parts.map((part, idx) => {
-    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
-      return (
-        <strong key={idx} className="font-bold">
-          {part.slice(2, -2)}
-        </strong>
-      );
-    }
-    return <React.Fragment key={idx}>{part}</React.Fragment>;
-  });
+/** "**negritas**", que pueden llevar cursivas dentro. */
+const NEGRITAS = /(\*\*(?:[^*]|\*[^*]+\*)+\*\*)/;
+
+/** "*cursivas*". No cuentan "2 * 3 * 4" ni un asterisco de nota, como "$800*". */
+const CURSIVAS = /\*(?=[\p{L}\p{N}¿¡("“«$])([^*]*[^\s*])\*(?![\p{L}\p{N}*])/u;
+
+/** Para textos que se muestran sin formato, como los títulos. */
+export function quitaAsteriscos(texto: string): string {
+  return texto.replaceAll("**", "").replace(new RegExp(CURSIVAS, "gu"), "$1");
+}
+
+function renderCursivas(text: string): React.ReactNode[] {
+  // Con un grupo en la expresión, split deja las cursivas en los lugares impares
+  return text
+    .split(CURSIVAS)
+    .map((part, idx) =>
+      idx % 2 === 1 ? (
+        <em key={idx}>{part}</em>
+      ) : (
+        <React.Fragment key={idx}>{part.replaceAll("**", "")}</React.Fragment>
+      )
+    );
+}
+
+function renderInline(text: string): React.ReactNode[] {
+  return text.split(NEGRITAS).map((part, idx) =>
+    idx % 2 === 1 ? (
+      <strong key={idx} className="font-bold">
+        {renderCursivas(part.slice(2, -2))}
+      </strong>
+    ) : (
+      <React.Fragment key={idx}>{renderCursivas(part)}</React.Fragment>
+    )
+  );
 }
 
 export function MarkdownBlocks({
@@ -64,7 +86,7 @@ export function MarkdownBlocks({
               }`}
               aria-hidden="true"
             />
-            <span className="min-w-0">{renderInlineBold(item)}</span>
+            <span className="min-w-0">{renderInline(item)}</span>
           </li>
         ))}
       </ul>
@@ -92,7 +114,7 @@ export function MarkdownBlocks({
       if (/^\*\*[^*]+\*\*$/.test(numberedMatch[2])) {
         elements.push(
           <h3 key={`num-line-${index}`} className={SUBTITULO}>
-            {numberedMatch[1]} {renderInlineBold(numberedMatch[2])}
+            {numberedMatch[1]} {renderInline(numberedMatch[2])}
           </h3>
         );
         return;
@@ -100,7 +122,7 @@ export function MarkdownBlocks({
       elements.push(
         <div key={`num-line-${index}`} className="flex items-start gap-2 text-cuerpo">
           <span className="shrink-0 font-bold text-principal-fuerte">{numberedMatch[1]}</span>
-          <span className="min-w-0">{renderInlineBold(numberedMatch[2])}</span>
+          <span className="min-w-0">{renderInline(numberedMatch[2])}</span>
         </div>
       );
       return;
@@ -111,13 +133,13 @@ export function MarkdownBlocks({
     if (esSubtitulo(line)) {
       elements.push(
         <h3 key={`h-${index}`} className={SUBTITULO}>
-          {renderInlineBold(line.replace(RENGLON_CON_GATOS, ""))}
+          {renderInline(line.replace(RENGLON_CON_GATOS, ""))}
         </h3>
       );
     } else {
       elements.push(
         <p key={`p-${index}`} className="text-cuerpo">
-          {renderInlineBold(line)}
+          {renderInline(line)}
         </p>
       );
     }
@@ -153,7 +175,7 @@ function tipoDeSeccion(titulo: string) {
 
 /** "📋 **Tu cotización:**" queda "Tu cotización". */
 function limpiaTitulo(renglon: string): string {
-  const sinMarcas = renglon.replace(RENGLON_CON_GATOS, "").replaceAll("**", "").trim();
+  const sinMarcas = quitaAsteriscos(renglon.replace(RENGLON_CON_GATOS, "")).trim();
   const limpio = sinMarcas
     .replace(/^(?:\p{Extended_Pictographic}|\p{Emoji_Modifier}|\uFE0F|\u200D|\s)+/u, "")
     .replace(/[\s:]+$/, "");
@@ -191,7 +213,7 @@ function BloquesConPrecios({ content }: { content: string }) {
             <div key={i} className="min-w-0 rounded-[0.625rem] bg-suave p-3.5">
               <dt className="text-apoyo">{etiqueta}</dt>
               <dd className="mt-1 text-subtitulo font-bold text-principal-fuerte">
-                {renderInlineBold(precio)}
+                {renderInline(precio)}
               </dd>
             </div>
           ))}
