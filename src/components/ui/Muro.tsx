@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 /** Encabezado de página con fondo suave, de orilla a orilla. */
 export function Muro({ children }: { children: ReactNode }) {
   return (
-    <div className="-mt-6 md:-mt-8 [&_.btn-discreto]:text-principal-fuerte [&_:focus-visible]:outline-principal-fuerte">
+    <div className="-mt-6 md:-mt-8 [&_.btn-discreto:active]:bg-superficie [&_.btn-discreto:hover]:bg-superficie [&_.btn-discreto]:text-principal-fuerte [&_:focus-visible]:outline-principal-fuerte">
       <div className="muro-completo text-tinta [--muro:rgb(var(--suave))]">{children}</div>
     </div>
   );

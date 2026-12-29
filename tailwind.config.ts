@@ -68,8 +68,6 @@ const config: Config = {
         burbuja: "1.125rem",
       },
       keyframes: {
-        estacionar: { from: { transform: "translateX(56px)" }, to: { transform: "translateX(0)" } },
-        rodar: { from: { transform: "rotate(115deg)" }, to: { transform: "rotate(0deg)" } },
         girar: { to: { transform: "rotate(360deg)" } },
         aparecer: {
           from: { opacity: "0", transform: "translateY(6px)" },
@@ -85,8 +83,6 @@ const config: Config = {
         },
       },
       animation: {
-        estacionar: "estacionar 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both",
-        rodar: "rodar 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both",
         girar: "girar 1.1s linear infinite",
         aparecer: "aparecer 180ms ease-out both",
         desplegar: "desplegar 220ms ease-out both",
