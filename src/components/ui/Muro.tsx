@@ -1,21 +1,10 @@
 import type { ReactNode } from "react";
 
 /** Encabezado de página con fondo suave, de orilla a orilla. */
-export function Muro({
-  children,
-  guarda,
-}: {
-  children: ReactNode;
-  /** Franja oscura opcional debajo. */ guarda?: ReactNode;
-}) {
+export function Muro({ children }: { children: ReactNode }) {
   return (
     <div className="-mt-6 md:-mt-8 [&_.btn-discreto]:text-principal-fuerte [&_:focus-visible]:outline-principal-fuerte">
       <div className="muro-completo text-tinta [--muro:rgb(var(--suave))]">{children}</div>
-      {guarda && (
-        <div className="muro-completo text-white [--muro:rgb(var(--principal-fuerte))]">
-          {guarda}
-        </div>
-      )}
     </div>
   );
 }

@@ -2,26 +2,25 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, MessageCircleQuestion, FileSearch, CarFront } from "lucide-react";
 import { LogoMark } from "@/components/layout/LogoMark";
 
 const NAV_ITEMS = [
-  { href: "/curso", label: "Curso", icon: BookOpen },
-  { href: "/tutor", label: "Tutor IA", icon: MessageCircleQuestion },
-  { href: "/revisor", label: "Revisor", icon: FileSearch },
-  { href: "/carro", label: "Tu carro", icon: CarFront },
+  { href: "/curso", label: "Curso" },
+  { href: "/tutor", label: "Tutor IA" },
+  { href: "/revisor", label: "Revisor" },
+  { href: "/carro", label: "Tu carro" },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-borde bg-superficie md:barra-fija">
+    <header className="sticky top-0 z-40 border-b border-borde bg-superficie">
       <div className="mx-auto flex min-h-[60px] max-w-[65rem] items-center justify-between gap-3 px-4 md:min-h-[68px] md:px-8 md:py-1">
         <Link href="/" className="flex min-h-[44px] min-w-0 items-center gap-2.5 rounded-campo">
-          <LogoMark className="h-[40px] w-[40px] shrink-0 md:h-[44px] md:w-[44px]" />
+          <LogoMark className="h-[42px] w-[42px] shrink-0" />
           <div className="min-w-0 [overflow-wrap:anywhere]">
-            <span className="block font-rotulo text-marca text-principal-fuerte">
+            <span className="block text-marca font-bold text-principal-fuerte">
               Habla con tu Mecánico
             </span>
             <span className="block text-nota text-tinta-suave">
@@ -30,27 +29,20 @@ export function Navbar() {
           </div>
         </Link>
 
-        <nav
-          aria-label="Navegación principal"
-          className="hidden flex-wrap items-center gap-0.5 md:flex lg:gap-1"
-        >
-          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+        <nav aria-label="Navegación principal" className="hidden flex-wrap items-center md:flex">
+          {NAV_ITEMS.map(({ href, label }) => {
             const isActive = pathname === href || pathname.startsWith(`${href}/`);
             return (
               <Link
                 key={href}
                 href={href}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-campo px-2.5 text-[1rem] font-semibold transition-colors duration-200 lg:gap-2 lg:px-3.5 lg:text-cuerpo ${
+                className={`relative flex min-h-[44px] items-center whitespace-nowrap rounded-campo px-3.5 text-cuerpo font-semibold transition-colors duration-200 hover:bg-suave active:bg-suave ${
                   isActive
-                    ? "bg-principal-fuerte text-white"
-                    : "text-tinta hover:bg-suave active:bg-suave"
+                    ? "text-principal after:absolute after:inset-x-3.5 after:bottom-[2px] after:h-[3px] after:rounded-[2px] after:bg-principal after:content-['']"
+                    : "text-tinta"
                 }`}
               >
-                <Icon
-                  className={`h-[1.125rem] w-[1.125rem] shrink-0 lg:h-5 lg:w-5 ${isActive ? "text-acento" : ""}`}
-                  aria-hidden="true"
-                />
                 {label}
               </Link>
             );

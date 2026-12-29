@@ -37,7 +37,7 @@ export function MobileBottomNav() {
                 }`}
               >
                 <span
-                  className={`flex h-[28px] w-[52px] items-center justify-center rounded-control transition-colors duration-200 ${isActive ? "bg-principal-fuerte text-acento" : "group-active:bg-suave"}`}
+                  className={`flex h-[28px] w-[52px] items-center justify-center rounded-control transition-colors duration-200 ${isActive ? "bg-principal text-white" : "group-active:bg-suave"}`}
                 >
                   <Icon className="h-[22px] w-[22px]" aria-hidden="true" />
                 </span>
