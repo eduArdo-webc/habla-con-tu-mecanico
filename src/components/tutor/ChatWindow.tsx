@@ -1,7 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronRight, Send, Trash2 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import {
+  Car,
+  ChevronDown,
+  Disc3,
+  FileText,
+  Gauge,
+  Package,
+  Send,
+  ShieldCheck,
+  Trash2,
+  Wrench,
+} from "lucide-react";
 import { ALL_LESSONS, getLessonBySlug } from "@/lib/course/lessons";
 import { progressRepository } from "@/lib/storage/progress";
 import { buildProtectedHeaders } from "@/lib/security/app-check-client";
@@ -10,39 +22,51 @@ import { MarkdownBlocks } from "@/components/tutor/MarkdownBlocks";
 import { EmergencyAlert } from "@/components/tutor/EmergencyAlert";
 import { LogoMark } from "@/components/layout/LogoMark";
 import { AvisoServicio } from "@/components/ui/AvisoServicio";
+import { Ficha } from "@/components/ui/Ficha";
 import { Rueda } from "@/components/ui/Rueda";
 
-const GENERAL_SUGGESTIONS = [
-  "Mi carro hace un chillido agudo al frenar, ¿qué puede ser?",
-  "Se prendió el testigo amarillo de Check Engine, ¿qué le pregunto al mecánico?",
-  "¿Qué diferencia hay entre afinación menor y mayor?",
-  "¿Cómo pido mis refacciones viejas sin verme grosero?",
+type Sugerencia = { icono: LucideIcon; texto: string };
+
+const GENERAL_SUGGESTIONS: Sugerencia[] = [
+  { icono: Disc3, texto: "Mi carro hace un chillido agudo al frenar, ¿qué puede ser?" },
+  {
+    icono: Gauge,
+    texto: "Se prendió el testigo amarillo de Check Engine, ¿qué le pregunto al mecánico?",
+  },
+  { icono: Wrench, texto: "¿Qué diferencia hay entre afinación menor y mayor?" },
+  { icono: Package, texto: "¿Cómo pido mis refacciones viejas sin verme grosero?" },
 ];
 
-const LESSON_SUGGESTIONS: Record<string, string[]> = {
+const LESSON_SUGGESTIONS: Record<string, Sugerencia[]> = {
   "partes-basicas-del-carro": [
-    "¿Cómo sé si falla la batería o el alternador?",
-    "¿Para qué sirve el anticongelante y cada cuándo se revisa?",
+    { icono: Car, texto: "¿Cómo sé si falla la batería o el alternador?" },
+    { icono: Car, texto: "¿Para qué sirve el anticongelante y cada cuándo se revisa?" },
   ],
   "testigos-del-tablero": [
-    "¿Puedo manejar si el testigo de Check Engine está fijo en amarillo?",
-    "Se prendió el testigo rojo de temperatura, ¿qué hago ahorita?",
+    { icono: Gauge, texto: "¿Puedo manejar si el testigo de Check Engine está fijo en amarillo?" },
+    { icono: Gauge, texto: "Se prendió el testigo rojo de temperatura, ¿qué hago ahorita?" },
   ],
   "frenos-balatas-discos-rectificado": [
-    "¿Cuándo sí es necesario rectificar los discos y cuándo no?",
-    "¿Por qué no debo cambiar balatas de una sola rueda?",
+    { icono: Disc3, texto: "¿Cuándo sí es necesario rectificar los discos y cuándo no?" },
+    { icono: Disc3, texto: "¿Por qué no debo cambiar balatas de una sola rueda?" },
   ],
   "servicio-y-afinacion": [
-    "Me quieren cobrar lavado de inyectores y 3 aditivos en mi servicio, ¿conviene?",
-    "¿Qué diferencia hay entre aceite mineral y sintético?",
+    {
+      icono: Wrench,
+      texto: "Me quieren cobrar lavado de inyectores y 3 aditivos en mi servicio, ¿conviene?",
+    },
+    { icono: Wrench, texto: "¿Qué diferencia hay entre aceite mineral y sintético?" },
   ],
   "como-leer-una-cotizacion": [
-    "¿Cómo detecto si me están cobrando doble mano de obra?",
-    "Mi cotización dice 'Insumos varios $850', ¿qué debo preguntar?",
+    { icono: FileText, texto: "¿Cómo detecto si me están cobrando doble mano de obra?" },
+    { icono: FileText, texto: "Mi cotización dice 'Insumos varios $850', ¿qué debo preguntar?" },
   ],
   "tus-derechos-como-cliente": [
-    "El taller hizo un trabajo extra sin avisarme, ¿estoy obligado a pagarlo?",
-    "¿Qué papeles necesito guardar por si debo acudir a PROFECO?",
+    {
+      icono: ShieldCheck,
+      texto: "El taller hizo un trabajo extra sin avisarme, ¿estoy obligado a pagarlo?",
+    },
+    { icono: ShieldCheck, texto: "¿Qué papeles necesito guardar por si debo acudir a PROFECO?" },
   ],
 };
 
@@ -72,6 +96,8 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
   }, [initialLessonSlug]);
 
   useEffect(() => {
+    // Al abrir la página no se baja: taparía el título
+    if (messages.length === 0 && !compact) return;
     const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Una alerta de emergencia se lee desde su título; lo demás baja al último mensaje
     const alerta = loading ? null : alertaRef.current;
@@ -79,7 +105,7 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
       behavior: sinMovimiento ? "auto" : "smooth",
       block: alerta ? "start" : "nearest",
     });
-  }, [messages, loading]);
+  }, [messages, loading, compact]);
 
   const activeLesson = selectedSlug ? getLessonBySlug(selectedSlug) : undefined;
   const suggestions = (selectedSlug && LESSON_SUGGESTIONS[selectedSlug]) || GENERAL_SUGGESTIONS;
@@ -153,20 +179,18 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
   return (
     // En celular llega a las orillas: de la pantalla en /tutor y del panel en la lección
     <div
-      className={`-mx-4 bg-superficie text-cuerpo md:mx-0 md:overflow-hidden md:border md:border-borde ${
-        compact
-          ? "md:rounded-control"
-          : "md:rounded-panel lg:grid lg:grid-cols-[320px_minmax(0,1fr)]"
+      className={`-mx-4 bg-superficie text-cuerpo md:mx-0 md:overflow-hidden md:rounded-panel md:border md:border-borde ${
+        compact ? "" : "lg:grid lg:grid-cols-[320px_minmax(0,1fr)]"
       }`}
     >
-      {/* Contexto de lección: arriba y, en el tutor de computadora, a la izquierda */}
+      {/* Tema: arriba y, en el tutor de computadora, a la izquierda */}
       <div
         className={`border-b border-borde px-4 py-3.5 md:px-5 md:py-4 ${
-          compact ? "" : "lg:border-b-0 lg:border-r lg:bg-fondo lg:py-5"
+          compact ? "" : "lg:border-b-0 lg:border-r lg:py-5"
         }`}
       >
         <label htmlFor="tutor-lesson-select" className="mb-1.5 block font-bold">
-          Contexto de lección:
+          Tema
         </label>
         <div className="relative">
           <select
@@ -206,58 +230,55 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
       <div className="min-w-0">
         {/* Área de mensajes */}
         <div
-          className={`space-y-[22px] overflow-y-auto px-4 pb-1 pt-5 focus-visible:-outline-offset-4 md:px-6 md:pt-6 ${
+          className={`space-y-7 overflow-y-auto px-4 pb-1 pt-5 focus-visible:-outline-offset-4 md:px-6 md:pt-6 ${
             compact ? "max-h-[420px] min-h-[280px]" : "max-h-[540px] min-h-[360px] lg:px-8 lg:pt-7"
           }`}
         >
           {messages.length === 0 ? (
-            <div className="space-y-[22px]">
-              <div className="flex flex-wrap items-start gap-2.5">
-                <LogoMark className="h-9 w-9 shrink-0" />
-                <div className="min-w-0 flex-1 basis-36">
-                  <p className="text-subtitulo font-bold">
-                    ¡Hola! Soy tu Tutor de mecánica en español claro.
+            <div className="space-y-7">
+              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
+                <LogoMark className="h-11 w-11 shrink-0" />
+                <div className="min-w-0 flex-1 basis-36 [overflow-wrap:anywhere]">
+                  <p className="text-subtitulo font-bold text-principal-fuerte">
+                    ¡Hola! ¿Qué le pasa a tu carro?
                   </p>
                   <p className="mt-1 max-w-[62ch]">
                     {activeLesson ? (
                       <>
-                        Veo que estás en la{" "}
+                        Estás en la{" "}
                         <strong className="font-bold">
                           Lección {activeLesson.order}: {activeLesson.title}
                         </strong>
-                        . Pregúntame cualquier término, síntoma o duda antes de ir al taller.
+                        .
                       </>
                     ) : (
-                      <>
-                        Pregúntame sobre ruidos, testigos del tablero o qué pedir en el taller. No
-                        uso palabras complicadas.
-                      </>
+                      "Cuéntamelo con tus palabras."
                     )}
                   </p>
                 </div>
               </div>
 
               <div>
-                <p className="mb-2 font-bold">Preguntas sugeridas para empezar</p>
+                <p className="mb-3 text-fila font-bold text-principal-fuerte">Toca una pregunta</p>
+                {/* Dos columnas en computadora; con el texto agrandado, una */}
                 <div
-                  className={`grid gap-px border-y border-borde bg-borde ${
-                    compact ? "" : "md:grid-cols-2"
+                  className={`grid gap-3 ${
+                    compact
+                      ? ""
+                      : "md:grid-cols-[repeat(auto-fit,minmax(min(100%,max(15rem,40%)),1fr))]"
                   }`}
                 >
-                  {suggestions.map((suggestion) => (
+                  {suggestions.map(({ icono, texto }) => (
                     <button
-                      key={suggestion}
+                      key={texto}
                       type="button"
-                      onClick={() => void sendQuestion(suggestion)}
-                      className="fila min-h-[52px] flex-nowrap items-center gap-3 px-2 py-2.5 leading-[1.4] md:px-3"
+                      onClick={() => void sendQuestion(texto)}
+                      className="flex min-h-[60px] min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-panel border-[1.5px] border-borde bg-superficie px-[14px] py-2.5 text-left font-semibold leading-[1.35] transition-colors duration-200 hover:border-principal active:bg-suave"
                     >
-                      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-                        &ldquo;{suggestion}&rdquo;
+                      <Ficha icono={icono} tono="adorno" />
+                      <span className="min-w-0 flex-1 basis-36 [overflow-wrap:anywhere]">
+                        {texto}
                       </span>
-                      <ChevronRight
-                        className="fila-flecha h-5 w-5 shrink-0 text-principal"
-                        aria-hidden="true"
-                      />
                     </button>
                   ))}
                 </div>
@@ -278,12 +299,12 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
                   <div
                     className={
                       isUser
-                        ? "min-w-0 max-w-[86%] rounded-burbuja rounded-br-[5px] bg-principal px-[15px] py-[11px] text-white md:max-w-[min(86%,480px)]"
+                        ? "min-w-0 max-w-[max(86%,min(18rem,100%))] rounded-burbuja rounded-br-[4px] bg-principal px-[18px] py-3 text-fila font-semibold text-white md:max-w-[min(86%,480px)]"
                         : "w-full min-w-0 max-w-[640px]"
                     }
                   >
                     {isUser ? (
-                      <p className="whitespace-pre-wrap leading-[1.45] [overflow-wrap:anywhere]">
+                      <p className="whitespace-pre-wrap leading-[1.35] [overflow-wrap:anywhere]">
                         {msg.content}
                       </p>
                     ) : isEmergency ? (
@@ -325,8 +346,7 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
             <label htmlFor="tutor-chat-input" className="sr-only">
               Escribe tu duda de mecánica
             </label>
-            {/* Vacío, crece con la letra agrandada para que el ejemplo se lea completo. El relleno va en
-                px para dejarle más lugar */}
+            {/* Vacío, crece con la letra agrandada para que el ejemplo se lea completo */}
             <textarea
               id="tutor-chat-input"
               rows={2}
@@ -339,8 +359,8 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
                   void sendQuestion(input);
                 }
               }}
-              placeholder="Escribe tu duda (ej. ¿Qué significa si huele a gasolina o rechina al frenar?)"
-              className="block h-[5.9rem] min-w-0 flex-1 resize-none rounded-campo border-[1.5px] border-borde-fuerte bg-superficie px-[12px] py-2.5 leading-[1.35] text-tinta transition-colors duration-200 [overflow-wrap:anywhere] placeholder:text-tinta-suave placeholder-shown:h-auto placeholder-shown:min-h-[5.9rem] placeholder-shown:[field-sizing:content] hover:border-principal focus:border-principal md:h-[4.4rem] md:placeholder-shown:min-h-[4.4rem]"
+              placeholder="Escribe tu duda. Ej. rechina al frenar"
+              className="block h-[4.6rem] min-w-0 flex-1 resize-none rounded-campo border-[1.5px] border-borde-fuerte bg-superficie px-[12px] py-2.5 leading-[1.35] text-tinta transition-colors duration-200 [overflow-wrap:anywhere] placeholder:text-tinta-suave placeholder-shown:h-auto placeholder-shown:min-h-[4.6rem] placeholder-shown:[field-sizing:content] hover:border-principal focus:border-principal"
             />
             <button
               type="submit"

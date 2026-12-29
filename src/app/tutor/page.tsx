@@ -18,15 +18,14 @@ export default function TutorPage() {
   return (
     <>
       <CabeceraMuro
-        etiqueta="Tutor IA · Vocabulario de México · Adaptado a tu lección"
-        titulo="Resuelve tus dudas de mecánica sin tecnicismos"
-        texto="Cuéntame qué ruido hace tu carro, qué luz prendió en el tablero o qué te dijo tu mecánico. Te explico las posibilidades, qué tan urgente es y qué preguntar en el taller."
+        titulo="Resuelve tu duda del carro"
+        texto="Un ruido, una luz del tablero o lo que te dijo el mecánico."
         lateral={
           <div className="flex max-w-[62ch] flex-wrap items-start gap-x-2.5 gap-y-1 text-apoyo">
             <ShieldAlert className="mt-px h-5 w-5 shrink-0" aria-hidden="true" />
             <span className="min-w-0 flex-1 basis-36">
-              Por tu seguridad, no damos instrucciones para hacer reparaciones peligrosas en casa ni
-              diagnósticos definitivos sin revisión física.
+              Por tu seguridad, no explico reparaciones peligrosas ni doy diagnósticos definitivos
+              sin revisión física.
             </span>
           </div>
         }
