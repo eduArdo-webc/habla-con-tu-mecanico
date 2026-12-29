@@ -5,16 +5,16 @@
 @layer base {
   /* Colores de la página (rojo verde azul). Nombrados por su uso, no por su tono. */
   :root {
-    --fondo: 252 247 249; /* #FCF7F9 */
+    --fondo: 246 250 251; /* #F6FAFB */
     --superficie: 255 255 255; /* #FFFFFF */
-    --suave: 240 227 242; /* #F0E3F2 */
-    --tinta: 33 20 51; /* #211433 */
-    --tinta-suave: 94 79 99; /* #5E4F63 */
-    --principal: 45 28 123; /* #2D1C7B */
-    --principal-fuerte: 26 15 82; /* #1A0F52 */
-    --acento: 245 168 204; /* #F5A8CC */
-    --borde: 222 207 225; /* #DECFE1 */
-    --borde-fuerte: 131 109 138; /* #836D8A */
+    --suave: 225 240 243; /* #E1F0F3 */
+    --tinta: 20 38 45; /* #14262D */
+    --tinta-suave: 72 96 106; /* #48606A */
+    --principal: 11 95 117; /* #0B5F75 */
+    --principal-fuerte: 8 63 79; /* #083F4F */
+    --acento: 185 222 231; /* #B9DEE7 */
+    --borde: 201 220 225; /* #C9DCE1 */
+    --borde-fuerte: 107 133 143; /* #6B858F */
     --bien: 27 122 61; /* #1B7A3D */
     --bien-suave: 230 245 232; /* #E6F5E8 */
     --bien-borde: 79 154 103; /* #4F9A67 */
@@ -27,8 +27,9 @@
     --peligro-suave: 254 232 228; /* #FEE8E4 */
     --peligro-borde: 212 87 76; /* #D4574C */
     --peligro-fuerte: 138 20 14; /* #8A140E */
-    --apagado: 212 197 216; /* #D4C5D8 */
-    --apagado-texto: 85 72 90; /* #55485A */
+    --apagado: 207 220 224; /* #CFDCE0 */
+    --apagado-texto: 66 86 95; /* #42565F */
+    --arena: 251 239 224; /* #FBEFE0: solo consejos y ejemplos, nunca avisos */
 
     /* Alto de las barras fijas; sirve para que nada quede tapado */
     --alto-encabezado: 61px;
@@ -70,11 +71,7 @@
     @apply bg-fondo font-texto text-tinta antialiased;
   }
 
-  h1 {
-    @apply font-rotulo font-normal;
-    text-wrap: balance;
-  }
-
+  h1,
   h2 {
     @apply font-texto font-bold;
     text-wrap: balance;
@@ -111,7 +108,7 @@
   .btn-principal,
   .btn-secundario,
   .btn-discreto {
-    @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-control border-2 px-5 py-2.5 text-center text-cuerpo font-bold leading-tight transition duration-200 active:scale-[0.97] active:duration-[120ms];
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-control border-2 px-5 py-2.5 text-center text-cuerpo font-bold leading-tight transition-colors duration-200;
   }
 
   .btn-principal {
@@ -123,26 +120,22 @@
   }
 
   .btn-discreto {
-    @apply min-h-[44px] border-transparent px-3 text-principal underline decoration-2 underline-offset-[5px] hover:bg-suave active:scale-100 active:bg-suave;
+    @apply min-h-[44px] border-transparent px-3 text-principal underline decoration-2 underline-offset-[5px] hover:bg-suave active:bg-suave;
   }
 
   /* Deshabilitado. Con aria-busy="true" el botón está trabajando y conserva su color */
   .btn-principal:disabled:not([aria-busy="true"]),
   .btn-secundario:disabled {
-    @apply cursor-not-allowed border-apagado bg-apagado text-apagado-texto active:scale-100;
+    @apply cursor-not-allowed border-apagado bg-apagado text-apagado-texto;
   }
 
   .btn-principal[aria-busy="true"] {
-    @apply cursor-progress active:scale-100;
+    @apply cursor-progress;
   }
 
   /* Fila que se toca: tablero, lecciones, escenarios, sugerencias e ideas */
   .fila {
     @apply flex flex-wrap items-start bg-superficie text-left transition-colors duration-200 hover:bg-suave focus-visible:-outline-offset-4 active:bg-suave;
-  }
-
-  .fila:active:not(:disabled) {
-    box-shadow: inset 6px 0 0 rgb(var(--principal));
   }
 
   .fila-flecha {
@@ -157,24 +150,9 @@
     @apply cursor-not-allowed bg-superficie text-apagado-texto;
   }
 
-  /* Barras fijas: sólidas por omisión, translúcidas solo si se puede */
+  /* Barras fijas: blanco sólido, sin transparencia */
   .barra-fija {
     @apply bg-superficie;
-  }
-
-  @media (prefers-reduced-transparency: no-preference) {
-    @supports (backdrop-filter: blur(1px)) {
-      .barra-fija {
-        @apply bg-superficie/[0.94] backdrop-blur-[14px];
-      }
-    }
-  }
-
-  /* Letra con sombra pintada, como en los rótulos de taller */
-  .rotulo-sombra {
-    text-shadow:
-      0.03em 0.03em 0 rgb(var(--fondo)),
-      0.06em 0.06em 0 rgb(var(--fondo));
   }
 
   /* Pinta el fondo de orilla a orilla sin provocar desplazamiento horizontal */
