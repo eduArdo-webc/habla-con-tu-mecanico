@@ -15,6 +15,7 @@ import {
 import dynamic from "next/dynamic";
 import {
   ArrowUpDown,
+  Car,
   CircleStop,
   Cog,
   Droplets,
@@ -51,6 +52,13 @@ const ICONOS: Record<SistemaId, LucideIcon> = {
   frenos: CircleStop,
   caja: Cog,
 };
+
+/** Botones para elegir sistema o pieza. */
+const OPCION =
+  "flex min-h-[48px] min-w-0 items-center gap-2 rounded-control border-[1.5px] px-[10px] py-2 text-left font-bold leading-tight transition-colors duration-200";
+const OPCION_ELEGIDA = "border-principal bg-principal text-white";
+const OPCION_LIBRE =
+  "border-borde-fuerte bg-superficie text-principal-fuerte hover:border-principal hover:bg-suave active:bg-suave";
 
 const MENOS_MOVIMIENTO = "(prefers-reduced-motion: reduce)";
 const useMenosMovimiento = () =>
@@ -99,7 +107,7 @@ function Medidor({ ref }: { ref: Ref<(carga: number) => void> }) {
   useImperativeHandle(ref, () => (nueva) => setCarga(Math.ceil(nueva * 100)), []);
   const color = carga < 20 ? "bg-peligro" : carga < 50 ? "bg-cuidado" : "bg-principal";
   return (
-    <div className="rounded-control border-2 border-principal bg-superficie px-3 py-1.5 sm:ml-auto">
+    <div className="rounded-control border-[1.5px] border-borde-fuerte bg-superficie px-3 py-1.5 sm:ml-auto">
       <p aria-hidden="true" className="text-apoyo font-bold tabular-nums text-principal-fuerte">
         Batería {carga} %
       </p>
@@ -231,7 +239,7 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
                 tabIndex={0}
                 aria-label="Carro en 3D. Usa las flechas izquierda y derecha para girarlo."
                 onKeyDown={girarConTeclas}
-                className="h-[max(240px,min(430px,84vw,100svh_-_var(--alto-encabezado)_-_var(--alto-menu)_-_var(--hueco-sello)_-_100px))] overflow-hidden rounded-panel border-2 border-principal bg-suave"
+                className="h-[max(240px,min(430px,84vw,100svh_-_var(--alto-encabezado)_-_var(--alto-menu)_-_var(--hueco-sello)_-_100px))] overflow-hidden rounded-panel border border-borde bg-suave"
               >
                 {estado !== "revisando" && (
                   <SiFalla alFallar={alFallar}>
@@ -257,7 +265,7 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
               </div>
 
               {estado !== "listo" && (
-                <div className="pointer-events-none absolute inset-0 grid place-content-center justify-items-center gap-3 rounded-panel border-2 border-principal bg-suave p-4 text-center">
+                <div className="pointer-events-none absolute inset-0 grid place-content-center justify-items-center gap-3 rounded-panel border border-borde bg-suave p-4 text-center">
                   <p role="status" className="text-cuerpo font-bold text-principal-fuerte">
                     Armando el carro…
                   </p>
@@ -291,22 +299,23 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
               )}
             </div>
 
-            <div className="mt-3 flex gap-2">
+            {/* Con el texto agrandado, los botones de girar bajan a otro renglón */}
+            <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={accionar}
-                className="btn-principal min-w-0 flex-1 px-3 sm:flex-none sm:px-6"
+                className="btn-principal min-w-0 flex-1 basis-[12.5rem] px-[12px] sm:flex-none sm:basis-auto sm:px-6"
               >
                 {/* El otro texto también ocupa su lugar: así el botón no cambia de tamaño */}
                 <span className="grid items-center">
                   {[...new Set([accion.empezar, accion.terminar, textoAccion])].map((texto) => (
                     <span
                       key={texto}
-                      className={`flex items-center justify-center gap-2 [grid-area:1/1] ${
+                      className={`flex items-center justify-center gap-[8px] text-[min(1.125rem,7vw)] [grid-area:1/1] ${
                         texto === textoAccion ? "" : "invisible"
                       }`}
                     >
-                      <IconoAccion className="h-5 w-5 shrink-0" aria-hidden="true" />
+                      <IconoAccion className="h-[20px] w-[20px] shrink-0" aria-hidden="true" />
                       {texto}
                     </span>
                   ))}
@@ -374,29 +383,34 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
       </div>
 
       <div className="min-w-0">
-        {/* Las líneas entre los botones son el fondo, que se asoma por los huecos */}
+        {/* Dos columnas (tres en tableta). Si el nombre más largo no cabe con su ícono, una */}
         <div
           role="group"
           aria-label="Qué parte ver"
-          className={`mb-6 grid grid-cols-2 gap-0.5 overflow-hidden rounded-control border-2 border-principal bg-principal lg:grid-cols-2 ${
-            con3D ? "md:grid-cols-3" : ""
-          }`}
+          className="mb-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(6.7rem_+_51px,40%)),1fr))] gap-2 md:grid-cols-[repeat(auto-fit,minmax(min(100%,max(6.7rem_+_51px,30%)),1fr))] lg:grid-cols-[repeat(auto-fit,minmax(min(100%,max(6.7rem_+_51px,40%)),1fr))]"
         >
-          {(con3D ? VISTAS : LOS_SISTEMAS).map((id) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={vista === id}
-              onClick={() => verVista(id)}
-              className={`min-h-[48px] px-2 py-2 text-cuerpo font-bold leading-tight transition-colors duration-200 last:odd:col-span-2 md:last:odd:col-span-3 lg:last:odd:col-span-2 focus-visible:-outline-offset-4 ${
-                vista === id
-                  ? "bg-principal text-white focus-visible:outline-white"
-                  : "bg-superficie text-principal hover:bg-suave"
-              }`}
-            >
-              {id === "carro" ? "Carro completo" : SISTEMAS[id].nombre}
-            </button>
-          ))}
+          {(con3D ? VISTAS : LOS_SISTEMAS).map((id) => {
+            const Icono = id === "carro" ? Car : ICONOS[id];
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={vista === id}
+                onClick={() => verVista(id)}
+                className={`${OPCION} text-cuerpo ${id === "carro" ? "col-span-full" : ""} ${
+                  vista === id ? OPCION_ELEGIDA : OPCION_LIBRE
+                }`}
+              >
+                <Icono
+                  className={`h-[20px] w-[20px] shrink-0 ${vista === id ? "" : "text-principal"}`}
+                  aria-hidden="true"
+                />
+                <span className="min-w-0 break-words">
+                  {id === "carro" ? "Carro completo" : SISTEMAS[id].nombre}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         {sistema && (
@@ -404,20 +418,18 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
             <h2 className="text-seccion text-principal-fuerte md:text-seccion-ancha">
               {sistema.tituloPiezas}
             </h2>
-            <div className="mb-4 mt-3 grid grid-cols-2 gap-2">
+            <div className="mb-4 mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(6.9rem_+_23px,40%)),1fr))] gap-2">
               {sistema.piezas.map(({ id, nombre }) => (
                 <button
                   key={id}
                   type="button"
                   aria-pressed={id === piezaId}
                   onClick={() => elegir(id)}
-                  className={`min-h-[48px] rounded-control border-2 border-principal px-2 py-2 text-apoyo font-bold leading-tight transition-colors duration-200 ${
-                    id === piezaId
-                      ? "bg-principal text-white"
-                      : "bg-superficie text-principal hover:bg-suave hover:text-principal-fuerte active:bg-suave"
+                  className={`${OPCION} text-apoyo ${
+                    id === piezaId ? OPCION_ELEGIDA : OPCION_LIBRE
                   }`}
                 >
-                  {nombre}
+                  <span className="min-w-0 break-words">{nombre}</span>
                 </button>
               ))}
             </div>
@@ -428,18 +440,25 @@ export function CarroInteractivo({ video }: CarroInteractivoProps) {
           ref={fichaRef}
           tabIndex={-1}
           aria-live="polite"
-          className="rounded-panel bg-suave p-4 md:p-5"
+          className="rounded-panel border border-borde bg-superficie p-[16px] md:p-5"
         >
           {!sistema ? (
             <p className="text-cuerpo">Elige un sistema para ver sus piezas y cómo trabaja.</p>
           ) : pieza ? (
-            <>
+            <div className="relative break-words pl-[24px]">
+              {/* El sello de la página: del punto junto al nombre baja la línea que explica */}
+              <span
+                aria-hidden="true"
+                className="absolute bottom-0 left-[5.5px] top-[0.742rem] -ml-[0.75px] w-[1.5px] bg-principal after:absolute after:left-1/2 after:top-0 after:h-[11px] after:w-[11px] after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-full after:border-[2.5px] after:border-principal-fuerte after:bg-superficie after:content-['']"
+              />
               <h3 className="text-fila font-bold text-principal-fuerte">{pieza.nombre}</h3>
               <p className="mt-3 text-apoyo font-bold">Qué hace</p>
               <p className="text-cuerpo">{pieza.queHace}</p>
               <p className="mt-3 text-apoyo font-bold">Pregúntale a tu mecánico</p>
-              <p className="text-cuerpo">&ldquo;{pieza.pregunta}&rdquo;</p>
-            </>
+              <p className="mt-1.5 w-fit max-w-full rounded-burbuja rounded-bl-[4px] bg-principal px-[18px] py-3 text-fila font-semibold leading-[1.35] text-white">
+                {pieza.pregunta}
+              </p>
+            </div>
           ) : (
             <p className="text-cuerpo">
               {con3D ? "Toca una pieza del carro o elige una aquí." : "Elige una pieza aquí."}

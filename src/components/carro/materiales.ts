@@ -22,13 +22,13 @@ export type Mascara = keyof typeof MASCARAS;
 /** En qué turno se dibuja cada cosa. Tiene que ser este orden para que sirvan las marcas. */
 export const TURNO: Record<Mascara, number> = { pone: -2, respeta: -1, ninguna: 0 };
 
-/** La pieza elegida: los tonos claros pasan a morado para que se distinga de lo apagado. */
+/** La pieza elegida: los tonos claros pasan a petróleo para que se distinga de lo apagado. */
 export const ELEGIDA: Paleta = { ...ENCENDIDO, detalle: COLOR.liquido };
 /** El aceite va del color de los líquidos del curso; si no, se pierde contra el cárter. */
 export const CON_ACEITE: Paleta = { ...ENCENDIDO, hule: COLOR.liquido };
 /** Pistones y bielas sin nada elegido: claros, para que se vean moverse dentro del bloque. */
 export const EN_EL_CORTE: Paleta = { ...ENCENDIDO, cuerpo: COLOR.corte, oscuro: COLOR.liquido };
-/** Las marcas que caminan por las mangueras y los cables: blancas, para distinguirse del añil. */
+/** Las marcas que caminan por las mangueras y los cables: blancas, para distinguirse del petróleo. */
 export const CON_MARCAS: Paleta = { ...ENCENDIDO, detalle: COLOR.blanco };
 export { APAGADO, ENCENDIDO };
 
@@ -44,7 +44,7 @@ export const mate = (color: string, aspereza: number, mascara: Mascara) => {
   return material;
 };
 
-const [LUZ, SIN_LUZ] = [new Color("#FFF6E8"), new Color(APAGADO.oscuro)]; // blanco cálido y lila
+const [LUZ, SIN_LUZ] = [new Color("#FFF6E8"), new Color(APAGADO.oscuro)]; // blanco cálido y petróleo claro
 /** Los focos: dan luz, así que se ven igual de claros por todos lados. */
 export const foco = unaVez(
   () => new MeshStandardMaterial({ color: COLOR.blanco, roughness: 0.4, ...MASCARAS.pone })
@@ -80,14 +80,14 @@ const cristal = (centro: number, orilla: number, tinte: string, mezcla = 0.2) =>
   return material;
 };
 
-const ORILLA = "#8A75CC"; // entre "corte" y "liquido": dibuja la silueta
+const ORILLA = "#5FA3B5"; // entre "corte" y "liquido": dibuja la silueta
 
 /** El carro transparente. */
 export const cristales = unaVez(() => ({
   // Paredes de adentro y piso: fondo claro para que se distinga el sistema
   fondo: new MeshStandardMaterial({
-    color: "#7D7592",
-    emissive: "#C9BCEB",
+    color: "#6F8C95",
+    emissive: "#BCDDE6",
     emissiveIntensity: 0.72,
     roughness: 0.8,
     side: BackSide,

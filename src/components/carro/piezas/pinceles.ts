@@ -1,19 +1,19 @@
 import type { BufferGeometry } from "three";
 import { unir } from "./formas";
 
-/** Colores de la maqueta: los mismos de src/app/globals.css y de los videos de las lecciones. */
+/** Colores de la maqueta: salen de los de src/app/globals.css. */
 export const COLOR = {
-  principal: "#2D1C7B",
-  principalFuerte: "#1A0F52",
-  acento: "#F5A8CC", // solo para la pasta de la balata
+  principal: "#0B5F75",
+  principalFuerte: "#083F4F",
+  acento: "#E3B98F", // solo para la pasta de la balata
   blanco: "#FFFFFF",
-  bordeFuerte: "#836D8A",
+  bordeFuerte: "#6B858F",
   // Mezclas de "principal" con blanco: la cara del corte y los líquidos
-  corte: "#B0A2E2",
-  liquido: "#6048C4",
-  campana: "#EFE6EF",
-  tinta: "#211433", // hule
-  rin: "#E9DFEC",
+  corte: "#9CCBD8",
+  liquido: "#2F8CA6",
+  campana: "#E8F1F3",
+  tinta: "#14262D", // hule
+  rin: "#DFE9EC",
 } as const;
 
 /** Pinceles: cada trozo dice qué papel tiene y el color sale de la paleta que se esté usando. */
@@ -30,23 +30,23 @@ export const NATURAL: Paleta = {
   hule: COLOR.tinta,
   pasta: COLOR.acento,
 };
-/** El sistema del que se está hablando: añil sólido. */
+/** El sistema del que se está hablando: petróleo sólido. */
 export const ENCENDIDO: Paleta = {
   cuerpo: COLOR.principal,
-  tapa: "#45309F", // entre "principal" y "liquido"
+  tapa: "#2A7A90", // entre "principal" y "liquido"
   detalle: COLOR.corte,
   oscuro: COLOR.principalFuerte,
   hule: COLOR.tinta,
   pasta: COLOR.acento,
 };
-/** Los demás sistemas: lila claro. */
+/** Los demás sistemas: petróleo claro. */
 export const APAGADO: Paleta = {
-  cuerpo: "#DACBEA",
-  tapa: "#CDBBE2",
-  detalle: "#EBE1F4",
-  oscuro: "#BDAAD3",
-  hule: "#A48FC0",
-  pasta: "#F3CFE0",
+  cuerpo: "#C4DDE4",
+  tapa: "#B3D1DA",
+  detalle: "#DCECF0",
+  oscuro: "#9DC0CB",
+  hule: "#7FA6B3",
+  pasta: "#E9D3BD",
 };
 /** Llantas del carro. */
 export const DE_LLANTA: Paleta = { ...NATURAL, detalle: COLOR.rin };

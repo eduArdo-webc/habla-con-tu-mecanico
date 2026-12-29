@@ -34,7 +34,7 @@ import type { PiezaId, SistemaId, Vista } from "./contenido";
 import { COLOR, LUGAR_MOTOR, TAREAS } from "./piezas";
 import { TAREAS_DE, type Aviso } from "./sistemas";
 
-const FONDO = "#F0E3F2"; // --suave
+const FONDO = "#E1F0F3"; // --suave
 const PASO_DE_GIRO = 30; // grados de cada botón o flecha del teclado
 
 /** Lo que se le puede pedir a la escena desde afuera. */
@@ -227,9 +227,9 @@ function Luces({ vista }: { vista: Vista }) {
 
   return (
     <>
-      <hemisphereLight args={["#FFFFFF", "#BFA8D6", FUERZA.ambiente * Math.PI]} />
+      <hemisphereLight args={["#FFFFFF", "#A6C8D2", FUERZA.ambiente * Math.PI]} />
       {/* El reflejo del piso va más fuerte que en los videos: aquí también se ve el lado de sombra */}
-      <hemisphereLight args={["#FFFFFF", "#A897D0", FUERZA.cielo * Math.PI]} />
+      <hemisphereLight args={["#FFFFFF", "#97BECB", FUERZA.cielo * Math.PI]} />
       <directionalLight position={luzDe(vista, RELLENO)} intensity={FUERZA.relleno * Math.PI} />
       <directionalLight
         ref={luz}

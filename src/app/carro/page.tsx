@@ -16,7 +16,7 @@ export default function CarroPage() {
     <>
       <CabeceraMuro
         titulo="Cómo funciona tu carro"
-        texto="Gira el carro, elige un sistema y toca sus piezas para saber qué hacen."
+        texto="Gíralo, elige un sistema y toca sus piezas."
       />
       <CarroInteractivo video={{ carpeta, segundos, nombre, texto }} />
     </>

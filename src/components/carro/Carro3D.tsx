@@ -134,7 +134,7 @@ function ParteEnCarro({ parte, lugares, moviles, paleta, mascara }: PropsParte) 
 /** Partes con sus propios colores: sin nada elegido, cuando eligen su pieza y cuando eligen otra. */
 type Propios = { suelta: Paleta; elegida?: Paleta; otra?: Paleta };
 const LIQUIDO: Propios = { suelta: CON_ACEITE, elegida: CON_ACEITE };
-/** Al elegir el anticongelante, lo demás queda pálido: ahí se distingue mejor de morado. */
+/** Al elegir el anticongelante, lo demás queda pálido: ahí se distingue mejor su petróleo. */
 const ANTICONGELANTE: Propios = { suelta: CON_MARCAS };
 /** La energía se sigue viendo aunque elijan una pieza. */
 const ENERGIA: Propios = { suelta: CON_MARCAS, otra: CON_MARCAS };
