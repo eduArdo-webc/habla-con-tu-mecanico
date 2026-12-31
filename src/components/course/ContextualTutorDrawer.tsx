@@ -6,15 +6,7 @@ import { MessageCircleQuestion, ChevronDown, ChevronUp, ExternalLink } from "luc
 import { ChatWindow } from "@/components/tutor/ChatWindow";
 import { Ficha } from "@/components/ui/Ficha";
 
-interface ContextualTutorDrawerProps {
-  lessonSlug: string;
-  lessonShortTitle: string;
-}
-
-export function ContextualTutorDrawer({
-  lessonSlug,
-  lessonShortTitle,
-}: ContextualTutorDrawerProps) {
+export function ContextualTutorDrawer() {
   const [open, setOpen] = useState(false);
 
   return (
@@ -22,7 +14,7 @@ export function ContextualTutorDrawer({
       <div className="flex flex-wrap items-start gap-3">
         <Ficha icono={MessageCircleQuestion} tono="adorno" chica />
         <h2 className="min-w-0 flex-1 basis-36 text-seccion text-principal-fuerte md:text-seccion-ancha">
-          ¿Tienes dudas sobre &ldquo;{lessonShortTitle}&rdquo;?
+          ¿Tienes una duda de tu carro?
         </h2>
       </div>
 
@@ -48,7 +40,7 @@ export function ContextualTutorDrawer({
 
         {/* El panel ya es `suave`: al pasar el cursor el fondo cambia a blanco para que se note */}
         <Link
-          href={`/tutor?leccion=${lessonSlug}`}
+          href="/tutor"
           className="btn-discreto gap-[8px] px-[12px] hover:bg-superficie active:bg-superficie"
         >
           Pantalla completa
@@ -58,7 +50,7 @@ export function ContextualTutorDrawer({
 
       {open && (
         <div className="-mb-4 mt-4 animate-desplegar md:mb-0">
-          <ChatWindow initialLessonSlug={lessonSlug} compact />
+          <ChatWindow compact />
         </div>
       )}
     </section>

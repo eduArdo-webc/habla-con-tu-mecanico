@@ -1,18 +1,6 @@
-"use client";
-
-import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
 import { ShieldAlert } from "lucide-react";
 import { ChatWindow } from "@/components/tutor/ChatWindow";
 import { CabeceraMuro } from "@/components/ui/Muro";
-import { Rueda } from "@/components/ui/Rueda";
-
-function TutorContent() {
-  const searchParams = useSearchParams();
-  const leccion = searchParams.get("leccion");
-
-  return <ChatWindow initialLessonSlug={leccion} />;
-}
 
 export default function TutorPage() {
   return (
@@ -33,19 +21,7 @@ export default function TutorPage() {
 
       {/* En celular el chat va pegado al muro, sin marco */}
       <div className="md:mt-8">
-        <Suspense
-          fallback={
-            <div
-              role="status"
-              className="-mx-4 flex min-h-[360px] flex-wrap content-center items-center justify-center gap-2.5 bg-superficie px-4 text-center text-cuerpo font-medium text-tinta-suave md:mx-0 md:rounded-panel md:border md:border-borde"
-            >
-              <Rueda className="h-9 w-9 text-principal-fuerte" />
-              Cargando Tutor IA...
-            </div>
-          }
-        >
-          <TutorContent />
-        </Suspense>
+        <ChatWindow />
       </div>
     </>
   );

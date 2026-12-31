@@ -185,7 +185,7 @@ export function LeccionVisual({
         </div>
       </details>
 
-      <ContextualTutorDrawer lessonSlug={lesson.slug} lessonShortTitle={lesson.shortTitle} />
+      <ContextualTutorDrawer />
 
       {paginacion}
     </article>

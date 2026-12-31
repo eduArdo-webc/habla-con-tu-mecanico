@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getGeminiClient, getGeminiModelName } from "@/lib/ai/gemini";
 import { buildTutorSystemPrompt } from "@/lib/ai/prompts";
-import { getLessonBySlug } from "@/lib/course/lessons";
 import { verifyAppCheckRequest } from "@/lib/security/app-check";
 import { checkRateLimit } from "@/lib/security/rate-limit";
 import { MAX_CHAT_BODY_BYTES, readJsonBody, tutorRequestSchema } from "@/lib/security/request";
@@ -46,9 +45,6 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const lesson = body.lessonSlug ? getLessonBySlug(body.lessonSlug) : undefined;
-  const systemInstruction = buildTutorSystemPrompt(lesson);
-
   const safeHistory = (body.history ?? [])
     .slice(-MAX_HISTORY_TURNS)
     .filter((item) => item.content.trim().length > 0)
@@ -69,7 +65,7 @@ export async function POST(req: NextRequest) {
         },
       ],
       config: {
-        systemInstruction,
+        systemInstruction: buildTutorSystemPrompt(),
         temperature: 0.4,
         maxOutputTokens: 900,
       },
@@ -84,7 +80,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       reply,
       isEmergency,
-      lessonContext: lesson ? { slug: lesson.slug, title: lesson.title } : null,
       remainingRequests: rate.remaining,
     });
   } catch (err) {

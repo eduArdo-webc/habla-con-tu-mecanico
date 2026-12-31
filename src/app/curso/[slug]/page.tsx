@@ -108,8 +108,8 @@ export default async function LessonDetailPage({ params }: { params: Promise<{ s
       {/* Glosario */}
       <GlossaryList items={lesson.glossary} />
 
-      {/* Tutor IA integrado con el contexto de esta lección */}
-      <ContextualTutorDrawer lessonSlug={lesson.slug} lessonShortTitle={lesson.shortTitle} />
+      {/* El mismo Tutor general de /tutor */}
+      <ContextualTutorDrawer />
 
       {quiz}
 

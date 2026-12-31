@@ -14,11 +14,11 @@ Plataforma web educativa gratuita, _mobile-first_ y en **español de México**, 
      4. _Servicio y afinación: qué incluyen_
      5. _Cómo leer una cotización_
      6. _Tus derechos como cliente (PROFECO, garantía, pedir las piezas viejas)_
-   - Cada lección incluye explicación sencilla, ejemplo real en México, glosario de términos locales, mini quiz interactivo de 3 preguntas y acceso contextual al Tutor IA.
+   - Cada lección incluye explicación sencilla, ejemplo real en México, glosario de términos locales, mini quiz interactivo de 3 preguntas y un botón para preguntarle al Tutor IA.
    - El avance se guarda automáticamente en `localStorage` sin obligar al usuario a registrarse.
 
 2. **Tutor IA (`/tutor` y cajón dentro de cada lección):**
-   - Chat en lenguaje sencillo que detecta en qué lección está el usuario.
+   - Chat general en lenguaje sencillo: contesta cualquier duda del carro con respuestas cortas, sin depender de las lecciones.
    - Incluye reglas estrictas de seguridad: inicia con `🛑 No manejes el carro` ante síntomas peligrosos, nunca da instrucciones de reparaciones riesgosas, no emite diagnósticos definitivos, no recomienda marcas comerciales ni talleres específicos y redirige con amabilidad consultas fuera de tema.
 
 3. **Revisor de cotizaciones (`/revisor`):**

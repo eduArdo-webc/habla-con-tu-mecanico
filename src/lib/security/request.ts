@@ -86,9 +86,9 @@ const chatTurnSchema = z.object({
   content: z.string().max(8000),
 });
 
+// Las pestañas viejas todavía mandan `lessonSlug`: zod descarta los campos que no están aquí
 export const tutorRequestSchema = z.object({
   message: z.string().max(5000),
-  lessonSlug: z.string().max(100).nullish(),
   history: z.array(chatTurnSchema).max(20).optional(),
 });
 

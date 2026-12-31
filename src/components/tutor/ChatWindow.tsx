@@ -2,20 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
-import {
-  Car,
-  ChevronDown,
-  Disc3,
-  FileText,
-  Gauge,
-  Package,
-  Send,
-  ShieldCheck,
-  Trash2,
-  Wrench,
-} from "lucide-react";
-import { ALL_LESSONS, getLessonBySlug } from "@/lib/course/lessons";
-import { progressRepository } from "@/lib/storage/progress";
+import { Car, Disc3, Droplet, FileText, Send, Trash2 } from "lucide-react";
 import { buildProtectedHeaders } from "@/lib/security/app-check-client";
 import type { ChatMessage } from "@/types/simulator";
 import { MarkdownBlocks } from "@/components/tutor/MarkdownBlocks";
@@ -27,56 +14,18 @@ import { Rueda } from "@/components/ui/Rueda";
 
 type Sugerencia = { icono: LucideIcon; texto: string };
 
-const GENERAL_SUGGESTIONS: Sugerencia[] = [
-  { icono: Disc3, texto: "Mi carro hace un chillido agudo al frenar, ¿qué puede ser?" },
-  {
-    icono: Gauge,
-    texto: "Se prendió el testigo amarillo de Check Engine, ¿qué le pregunto al mecánico?",
-  },
-  { icono: Wrench, texto: "¿Qué diferencia hay entre afinación menor y mayor?" },
-  { icono: Package, texto: "¿Cómo pido mis refacciones viejas sin verme grosero?" },
+const SUGERENCIAS: Sugerencia[] = [
+  { icono: Disc3, texto: "Mi carro rechina al frenar, ¿qué puede ser?" },
+  { icono: Droplet, texto: "¿Cada cuánto se cambia el aceite?" },
+  { icono: Car, texto: "¿Qué reviso antes de comprar un carro usado?" },
+  { icono: FileText, texto: "¿Cómo sé si una cotización es justa?" },
 ];
 
-const LESSON_SUGGESTIONS: Record<string, Sugerencia[]> = {
-  "partes-basicas-del-carro": [
-    { icono: Car, texto: "¿Cómo sé si falla la batería o el alternador?" },
-    { icono: Car, texto: "¿Para qué sirve el anticongelante y cada cuándo se revisa?" },
-  ],
-  "testigos-del-tablero": [
-    { icono: Gauge, texto: "¿Puedo manejar si el testigo de Check Engine está fijo en amarillo?" },
-    { icono: Gauge, texto: "Se prendió el testigo rojo de temperatura, ¿qué hago ahorita?" },
-  ],
-  "frenos-balatas-discos-rectificado": [
-    { icono: Disc3, texto: "¿Cuándo sí es necesario rectificar los discos y cuándo no?" },
-    { icono: Disc3, texto: "¿Por qué no debo cambiar balatas de una sola rueda?" },
-  ],
-  "servicio-y-afinacion": [
-    {
-      icono: Wrench,
-      texto: "Me quieren cobrar lavado de inyectores y 3 aditivos en mi servicio, ¿conviene?",
-    },
-    { icono: Wrench, texto: "¿Qué diferencia hay entre aceite mineral y sintético?" },
-  ],
-  "como-leer-una-cotizacion": [
-    { icono: FileText, texto: "¿Cómo detecto si me están cobrando doble mano de obra?" },
-    { icono: FileText, texto: "Mi cotización dice 'Insumos varios $850', ¿qué debo preguntar?" },
-  ],
-  "tus-derechos-como-cliente": [
-    {
-      icono: ShieldCheck,
-      texto: "El taller hizo un trabajo extra sin avisarme, ¿estoy obligado a pagarlo?",
-    },
-    { icono: ShieldCheck, texto: "¿Qué papeles necesito guardar por si debo acudir a PROFECO?" },
-  ],
-};
-
 interface ChatWindowProps {
-  initialLessonSlug?: string | null;
   compact?: boolean;
 }
 
-export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowProps) {
-  const [selectedSlug, setSelectedSlug] = useState<string>("");
+export function ChatWindow({ compact = false }: ChatWindowProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -85,19 +34,8 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
   const alertaRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (initialLessonSlug && getLessonBySlug(initialLessonSlug)) {
-      setSelectedSlug(initialLessonSlug);
-      return;
-    }
-    const saved = progressRepository.getState().currentLessonSlug;
-    if (saved && getLessonBySlug(saved)) {
-      setSelectedSlug(saved);
-    }
-  }, [initialLessonSlug]);
-
-  useEffect(() => {
-    // Al abrir la página no se baja: taparía el título
-    if (messages.length === 0 && !compact) return;
+    // Al abrir no se baja: taparía el título y el saludo
+    if (messages.length === 0) return;
     const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Una alerta de emergencia se lee desde su título; lo demás baja al último mensaje
     const alerta = loading ? null : alertaRef.current;
@@ -105,10 +43,7 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
       behavior: sinMovimiento ? "auto" : "smooth",
       block: alerta ? "start" : "nearest",
     });
-  }, [messages, loading, compact]);
-
-  const activeLesson = selectedSlug ? getLessonBySlug(selectedSlug) : undefined;
-  const suggestions = (selectedSlug && LESSON_SUGGESTIONS[selectedSlug]) || GENERAL_SUGGESTIONS;
+  }, [messages, loading]);
 
   async function sendQuestion(questionText: string) {
     const trimmed = questionText.trim();
@@ -139,7 +74,6 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
         headers,
         body: JSON.stringify({
           message: trimmed,
-          lessonSlug: selectedSlug || null,
           history: historyForApi,
         }),
       });
@@ -178,54 +112,22 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
 
   return (
     // En celular llega a las orillas: de la pantalla en /tutor y del panel en la lección
-    <div
-      className={`-mx-4 bg-superficie text-cuerpo md:mx-0 md:overflow-hidden md:rounded-panel md:border md:border-borde ${
-        compact ? "" : "lg:grid lg:grid-cols-[320px_minmax(0,1fr)]"
-      }`}
-    >
-      {/* Tema: arriba y, en el tutor de computadora, a la izquierda */}
-      <div
-        className={`border-b border-borde px-4 py-3.5 md:px-5 md:py-4 ${
-          compact ? "" : "lg:border-b-0 lg:border-r lg:py-5"
-        }`}
-      >
-        <label htmlFor="tutor-lesson-select" className="mb-1.5 block font-bold">
-          Tema
-        </label>
-        <div className="relative">
-          <select
-            id="tutor-lesson-select"
-            value={selectedSlug}
-            onChange={(e) => setSelectedSlug(e.target.value)}
-            className="block min-h-[48px] w-full appearance-none truncate rounded-campo border-[1.5px] border-borde-fuerte bg-superficie py-2.5 pl-3 pr-9 font-medium leading-snug text-tinta transition-colors duration-200 hover:border-principal focus:border-principal"
-          >
-            <option value="">Consulta general de mecánica</option>
-            {ALL_LESSONS.map((lesson) => (
-              <option key={lesson.slug} value={lesson.slug}>
-                Lección {lesson.order}: {lesson.shortTitle}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-principal"
-            aria-hidden="true"
-          />
-        </div>
-
-        {messages.length > 0 && (
+    <div className="-mx-4 bg-superficie text-cuerpo md:mx-0 md:overflow-hidden md:rounded-panel md:border md:border-borde">
+      {messages.length > 0 && (
+        <div className="flex justify-end border-b border-borde px-[4px] py-1 md:px-2">
           <button
             type="button"
             onClick={() => {
               setMessages([]);
               setError(null);
             }}
-            className="btn-discreto -ml-[11px] mt-2"
+            className="btn-discreto"
           >
             <Trash2 className="h-5 w-5 shrink-0" aria-hidden="true" />
             Limpiar chat
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       <div className="min-w-0">
         {/* Área de mensajes */}
@@ -240,21 +142,9 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
                 <LogoMark className="h-11 w-11 shrink-0" />
                 <div className="min-w-0 flex-1 basis-36 [overflow-wrap:anywhere]">
                   <p className="text-subtitulo font-bold text-principal-fuerte">
-                    ¡Hola! ¿Qué le pasa a tu carro?
+                    ¡Hola! Pregúntame lo que sea de tu carro
                   </p>
-                  <p className="mt-1 max-w-[62ch]">
-                    {activeLesson ? (
-                      <>
-                        Estás en la{" "}
-                        <strong className="font-bold">
-                          Lección {activeLesson.order}: {activeLesson.title}
-                        </strong>
-                        .
-                      </>
-                    ) : (
-                      "Cuéntamelo con tus palabras."
-                    )}
-                  </p>
+                  <p className="mt-1 max-w-[62ch]">Cuéntamelo con tus palabras.</p>
                 </div>
               </div>
 
@@ -268,7 +158,7 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
                       : "md:grid-cols-[repeat(auto-fit,minmax(min(100%,max(15rem,40%)),1fr))]"
                   }`}
                 >
-                  {suggestions.map(({ icono, texto }) => (
+                  {SUGERENCIAS.map(({ icono, texto }) => (
                     <button
                       key={texto}
                       type="button"
@@ -344,7 +234,7 @@ export function ChatWindow({ initialLessonSlug, compact = false }: ChatWindowPro
         >
           <div className="flex items-end gap-[12px]">
             <label htmlFor="tutor-chat-input" className="sr-only">
-              Escribe tu duda de mecánica
+              Escribe tu duda del carro
             </label>
             {/* Vacío, crece con la letra agrandada para que el ejemplo se lea completo */}
             <textarea
